@@ -9,6 +9,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>100 Essential Blueprint Nodes (Unreal Engine 5) — HAN Documentation</title>
     <meta name="description" content="Comprehensive reference guide for 100 essential Unreal Engine 5 Blueprint nodes. Interactive visual node graphs, copyable UE clipboard codes, and YouTube video series.">
+    <meta name="author" content="HAN">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://han.emirhangungormez.com.tr/docs/blueprint/">
+    <link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/blueprint/">
+    <link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/blueprint/">
+    <link rel="alternate" hreflang="x-default" href="https://han.emirhangungormez.com.tr/docs/blueprint/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="HAN">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://han.emirhangungormez.com.tr/docs/blueprint/">
+    <meta property="og:title" content="100 Essential Blueprint Nodes (Unreal Engine 5) — HAN Documentation">
+    <meta property="og:description" content="Comprehensive reference guide for 100 essential Unreal Engine 5 Blueprint nodes. Interactive visual node graphs, copyable UE clipboard codes, and YouTube video series.">
+    <meta property="og:image" content="https://han.emirhangungormez.com.tr/img/background.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@emirhangngrmz">
     <link rel="stylesheet" href="/docs/style.css?v=11.0">
     <link rel="stylesheet" href="/docs/blueprint/render.css?v=11.0">
     <link rel="stylesheet" href="/docs/blueprint/blueprint-wrapper.css?v=1.0">
@@ -22,10 +37,10 @@
         .bp-card {
             display: flex;
             flex-direction: column;
-            padding: 16px;
+            padding: 16px 18px;
             background: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 6px;
+            border-radius: 8px;
             text-decoration: none;
             color: inherit;
             transition: all 0.15s ease;
@@ -33,37 +48,32 @@
         .bp-card:hover {
             border-color: var(--border-hover);
             background: var(--bg-hover);
-            transform: translateY(-2px);
         }
         .bp-card-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
         .bp-tag {
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 2px 6px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            padding: 2px 8px;
             border-radius: 4px;
-            text-transform: uppercase;
+            background: var(--bg-muted);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
         }
-        .bp-tag.flow { background: #334155; color: #fff; }
-        .bp-tag.event { background: #991b1b; color: #fff; }
-        .bp-tag.actor { background: #0284c7; color: #fff; }
-        .bp-tag.timer { background: #0f766e; color: #fff; }
-        .bp-tag.collision { background: #d97706; color: #fff; }
-        
         .bp-card-title {
             font-size: 0.95rem;
             font-weight: 400;
-            margin-bottom: 4px;
+            margin-bottom: 5px;
             color: var(--text-primary);
         }
         .bp-card-desc {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             color: var(--text-secondary);
-            line-height: 1.4;
+            line-height: 1.5;
             flex: 1;
         }
         .bp-card-footer {
@@ -73,31 +83,28 @@
             margin-top: 12px;
             padding-top: 8px;
             border-top: 1px solid var(--border-color);
-            font-size: 0.72rem;
+            font-size: 0.74rem;
             color: var(--text-muted);
-        }
-        .bp-category-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 8px;
-            margin-top: 30px;
-            border-bottom: 1px solid var(--border-color);
         }
         .bp-search-box {
             width: 100%;
-            padding: 10px 14px;
+            padding: 9px 12px;
             border-radius: 6px;
             border: 1px solid var(--border-color);
             background: var(--bg-input);
             color: var(--text-primary);
-            font-size: 0.9rem;
-            margin-bottom: 20px;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
             outline: none;
+            transition: border-color 0.15s ease;
+        }
+        .bp-search-box:focus {
+            border-color: var(--border-hover);
         }
     </style>
 </head>
 <body>
+    <!-- Top Header -->
     <header class="docs-header">
         <div class="docs-header-left">
             <a href="/" class="docs-brand" aria-label="HAN Interactive Entertainment">
@@ -143,14 +150,16 @@
         </div>
     </header>
 
+    <!-- Shell -->
     <div class="docs-shell">
+        <!-- Sidebar Navigation -->
         <aside class="docs-sidebar">
             <div class="docs-sidebar-top">
                 <!-- Section 1: Documentation -->
                 <div class="docs-sidebar-section">
                     <div class="docs-sidebar-section-title">Documentation</div>
                     <a href="/docs/" class="docs-sidebar-link">Welcome</a>
-                    <a href="/docs/intro/" class="docs-sidebar-link">Introduction</a>
+                    <a href="/docs/intro/" class="docs-sidebar-link">Studio &amp; Vision</a>
                     <a href="/docs/support/" class="docs-sidebar-link">Support &amp; Inquiries</a>
                 </div>
 
@@ -159,13 +168,15 @@
                     <div class="docs-sidebar-section-title">YouTube Series</div>
                     <div class="docs-sidebar-folder">
                         <div class="docs-sidebar-folder-title">
-                            <span>100 Blueprint Nodes</span>
+                            <span>100 Essential Blueprint Nodes</span>
                         </div>
                         <div class="docs-sidebar-nested">
                             <a href="/docs/blueprint/" class="docs-sidebar-link active">Overview (Index)</a>
                             <a href="/docs/tr/blueprint/flow-control/branch/" class="docs-sidebar-link">01. Branch</a>
                             <a href="/docs/tr/blueprint/flow-control/sequence/" class="docs-sidebar-link">02. Sequence</a>
-                            <a href="/docs/tr/blueprint/sandbox/" class="docs-sidebar-link">Live Visualizer</a>
+                            <a href="/docs/tr/blueprint/flow-control/do-once/" class="docs-sidebar-link">Do Once</a>
+                            <a href="/docs/tr/blueprint/timers/delay/" class="docs-sidebar-link">Delay</a>
+                            <a href="/docs/tr/blueprint/sandbox/" class="docs-sidebar-link">Blueprint Encoder</a>
                         </div>
                     </div>
                 </div>
@@ -175,13 +186,12 @@
                     <div class="docs-sidebar-section-title">Fab Products</div>
                     <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-sidebar-link" style="display: flex; justify-content: space-between; align-items: center;">
                         <span>Fab Store</span>
-                        <span style="font-size: 0.72rem; color: var(--text-muted); background: var(--bg-muted); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border-color);">Soon</span>
+                        <span style="font-size: 0.72rem; color: var(--text-muted); background: var(--bg-muted); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border-color);">Coming Soon</span>
                     </a>
                 </div>
             </div>
 
-                                    <!-- Sidebar Footer -->
-                        <!-- Sidebar Footer -->
+            <!-- Sidebar Footer -->
             <div class="docs-sidebar-footer">
                 <div class="docs-theme-toggle-pill" role="radiogroup" aria-label="Theme selector">
                     <button type="button" class="docs-theme-btn" data-theme="system" title="System">
@@ -197,7 +207,7 @@
 
                 <div class="docs-lang-wrap">
                     <div class="docs-lang-pill" role="button" aria-haspopup="true">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"/></svg>
                         <span>English</span>
                     </div>
                     <div class="docs-lang-dropdown">
@@ -208,6 +218,7 @@
             </div>
         </aside>
 
+        <!-- Main Content -->
         <main class="docs-main">
             <article class="docs-article">
                 <div class="docs-breadcrumb">
@@ -218,23 +229,23 @@
 
                 <h1 id="blueprint-hub" class="docs-title">100 Essential Blueprint Nodes</h1>
                 <p class="docs-lead">
-                    Companion reference directory for our YouTube series covering 100 essential Unreal Engine 5 Blueprint nodes with practical game development scenarios, pin analysis, and video walkthroughs.
+                    Comprehensive reference index covering 100 fundamental Blueprint nodes featured in our YouTube video series. Includes interactive visual node graphs, pin specs, and game architecture best practices.
                 </p>
 
                 <div style="margin: 25px 0 25px;">
-                    <input type="text" id="bp-filter" class="bp-search-box" placeholder="Filter lessons and nodes (Branch, Sequence, Timer)...">
+                    <input type="text" id="bp-filter" class="bp-search-box" placeholder="Filter lessons and nodes (Branch, Sequence, Do Once, Delay)...">
                 </div>
 
                 <!-- Lessons & Node Cards Grid -->
-                <h2 id="cat-flow">Lesson Directory</h2>
+                <h2 id="cat-flow">Lesson Directory &amp; Node Cards</h2>
                 <div class="bp-grid">
                     <a href="/docs/tr/blueprint/flow-control/branch/" class="bp-card">
                         <div class="bp-card-top">
                             <span class="bp-tag">Flow Control</span>
                             <span style="font-size: 0.74rem; color: var(--text-muted);">#01</span>
                         </div>
-                        <div class="bp-card-title">01. Branch (Condition Branch)</div>
-                        <div class="bp-card-desc">Evaluates a Boolean condition and directs execution flow into True or False branches.</div>
+                        <div class="bp-card-title">01. Branch (Conditional)</div>
+                        <div class="bp-card-desc">Splits execution flow into True or False branches based on an incoming Boolean condition.</div>
                     </a>
 
                     <a href="/docs/tr/blueprint/flow-control/sequence/" class="bp-card">
@@ -243,7 +254,25 @@
                             <span style="font-size: 0.74rem; color: var(--text-muted);">#02</span>
                         </div>
                         <div class="bp-card-title">02. Sequence (Sequential Execution)</div>
-                        <div class="bp-card-desc">Executes multiple operations in order within the same frame on a single execution trigger.</div>
+                        <div class="bp-card-desc">Executes multiple operations in order within the same frame from a single trigger input.</div>
+                    </a>
+
+                    <a href="/docs/tr/blueprint/flow-control/do-once/" class="bp-card">
+                        <div class="bp-card-top">
+                            <span class="bp-tag">Flow Control</span>
+                            <span style="font-size: 0.74rem; color: var(--text-muted);">Macro</span>
+                        </div>
+                        <div class="bp-card-title">Do Once</div>
+                        <div class="bp-card-desc">Allows execution to pass only once until reset, preventing duplicate trigger events or spam.</div>
+                    </a>
+
+                    <a href="/docs/tr/blueprint/timers/delay/" class="bp-card">
+                        <div class="bp-card-top">
+                            <span class="bp-tag">Timers &amp; Latent</span>
+                            <span style="font-size: 0.74rem; color: var(--text-muted);">Latent</span>
+                        </div>
+                        <div class="bp-card-title">Delay</div>
+                        <div class="bp-card-desc">Pauses execution flow for a specified duration without blocking the main game thread.</div>
                     </a>
 
                     <a href="/docs/tr/blueprint/sandbox/" class="bp-card">
@@ -272,22 +301,8 @@
                 </button>
             </div>
         </aside>
-                <li><a href="#overview" class="docs-toc-link">Series Overview</a></li>
-                <li><a href="#interactive-preview" class="docs-toc-link">Interactive Engine</a></li>
-                <li><a href="#featured-nodes" class="docs-toc-link">Featured Nodes</a></li>
-            </ul>
-            <div class="docs-toc-actions">
-                <button type="button" class="docs-copy-page-btn" aria-label="Copy page URL">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                    <span>Copy Link</span>
-                </button>
-            </div>
-        </aside>
     </div>
 
-    <script src="/docs/docs.js?v=11.0"></script>
-    <script src="/docs/blueprint/render.js?v=11.0"></script>
-    <script src="/docs/blueprint/blueprint-init.js?v=11.0"></script>
     <!-- Search Modal -->
     <div class="docs-modal-backdrop" id="docs-search-modal">
         <div class="docs-search-modal">
@@ -296,7 +311,7 @@
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
-                <input type="text" class="docs-modal-input" placeholder="Dokümanlarda ara..." aria-label="Arama sorgusu">
+                <input type="text" class="docs-modal-input" placeholder="Search documentation..." aria-label="Search query">
                 <span class="docs-kbd">ESC</span>
             </div>
             <div class="docs-modal-results">
@@ -304,5 +319,22 @@
             </div>
         </div>
     </div>
+
+    <script src="/docs/docs.js?v=11.0"></script>
+    <script src="/docs/blueprint/render.js?v=11.0"></script>
+    <script src="/docs/blueprint/blueprint-init.js?v=11.0"></script>
+    <script>
+        // Live client-side filtering of node cards
+        const filterInput = document.getElementById('bp-filter');
+        if (filterInput) {
+            filterInput.addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase().trim();
+                document.querySelectorAll('.bp-card').forEach(card => {
+                    const text = card.textContent.toLowerCase();
+                    card.style.display = (!term || text.includes(term)) ? 'flex' : 'none';
+                });
+            });
+        }
+    </script>
 </body>
 </html>

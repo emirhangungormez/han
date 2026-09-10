@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delay (Gecikme) Node Rehberi — 100 Blueprint Node #04 — HAN Dokümantasyon</title>
+    <meta name="description" content="Unreal Engine 5 Delay node'u video anlatımı, örnek Blueprint akışı, Duration ayarı ve kopyalanabilir UE kodu.">
+    <link rel="stylesheet" href="/docs/style.css?v=11.0">
+    <link rel="stylesheet" href="/docs/blueprint/render.css?v=11.0">
+    <link rel="stylesheet" href="/docs/blueprint/blueprint-wrapper.css?v=1.0">
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="docs-header">
+        <div class="docs-header-left">
+            <a href="/" class="docs-brand" aria-label="HAN Interactive Entertainment">
+                <img src="/img/logo.svg" alt="HAN" class="docs-brand-logo">
+            </a>
+
+            <nav class="docs-nav-links">
+                <a href="/docs/tr/" class="docs-nav-link active">Dokümantasyon</a>
+                <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-nav-link">Fab Mağazası</a>
+                <a href="/docs/tr/support/" class="docs-nav-link">Destek</a>
+            </nav>
+        </div>
+
+        <div class="docs-header-center">
+            <button type="button" class="docs-search-btn" aria-label="Dokümanlarda ara">
+                <div class="docs-search-btn-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <span>Dokümanlarda ara...</span>
+                </div>
+                <span class="docs-kbd">⌘K</span>
+            </button>
+        </div>
+
+        <div class="docs-header-right">
+            <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-btn-fab">
+                <span>Fab Mağazası</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+            </a>
+            <button type="button" class="docs-menu-toggle" aria-label="Menüyü Aç/Kapat">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="docs-shell">
+        <aside class="docs-sidebar">
+            <div class="docs-sidebar-top">
+                <!-- Section 1: Dokümantasyon -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">Dokümantasyon</div>
+                    <a href="/docs/tr/" class="docs-sidebar-link">Giriş</a>
+                    <a href="/docs/tr/intro/" class="docs-sidebar-link">Stüdyo &amp; Vizyon</a>
+                    <a href="/docs/tr/support/" class="docs-sidebar-link">Destek &amp; İletişim</a>
+                </div>
+
+                <!-- Section 2: YouTube Serileri -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">YouTube Serileri</div>
+                    <div class="docs-sidebar-folder">
+                        <div class="docs-sidebar-folder-title">
+                            <span>100 Temel Blueprint Node</span>
+                        </div>
+                        <div class="docs-sidebar-nested">
+                            <a href="/docs/tr/blueprint/" class="docs-sidebar-link">Genel Bakış (İndeks)</a>
+                            <a href="/docs/tr/blueprint/flow-control/branch/" class="docs-sidebar-link">01. Branch</a>
+                            <a href="/docs/tr/blueprint/flow-control/sequence/" class="docs-sidebar-link">02. Sequence</a>
+                            <a href="/docs/tr/blueprint/flow-control/do-once/" class="docs-sidebar-link">Do Once</a>
+                            <a href="/docs/tr/blueprint/timers/delay/" class="docs-sidebar-link active">Delay</a>
+                            <a href="/docs/tr/blueprint/sandbox/" class="docs-sidebar-link">Blueprint Kodlayıcı</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Fab Ürünleri -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">Fab Ürünleri</div>
+                    <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-sidebar-link" style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>Fab Mağazası</span>
+                        <span style="font-size: 0.72rem; color: var(--text-muted); background: var(--bg-muted); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border-color);">Yakında</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="docs-sidebar-footer">
+                <div class="docs-theme-toggle-pill" role="radiogroup" aria-label="Tema seçici">
+                    <button type="button" class="docs-theme-btn" data-theme="system" title="Sistem">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </button>
+                    <button type="button" class="docs-theme-btn active" data-theme="light" title="Açık">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    </button>
+                    <button type="button" class="docs-theme-btn" data-theme="dark" title="Koyu">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </button>
+                </div>
+
+                <div class="docs-lang-wrap">
+                    <div class="docs-lang-pill" role="button" aria-haspopup="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        <span>Türkçe</span>
+                    </div>
+                    <div class="docs-lang-dropdown">
+                        <a href="/docs/blueprint/" class="docs-lang-option"><span>English</span></a>
+                        <a href="/docs/tr/blueprint/timers/delay/" class="docs-lang-option active"><span>Türkçe</span></a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="docs-main">
+            <article class="docs-article">
+                <div class="docs-breadcrumb">
+                    <a href="/docs/tr/">Dokümanlar</a>
+                    <span>/</span>
+                    <a href="/docs/tr/blueprint/">100 Temel Blueprint Node</a>
+                    <span>/</span>
+                    <a href="/docs/tr/blueprint/#cat-timers">Zamanlayıcılar &amp; Yardımcılar</a>
+                    <span>/</span>
+                    <span>Delay</span>
+                </div>
+
+                <h1 id="delay" class="docs-title">Delay (Gecikme)</h1>
+                <p class="docs-lead">
+                    Unreal Engine oyunlarında yürütme akışını (execution flow) ana oyun iş parçacığını dondurmadan (asenkron olarak) belirli bir süre duraklatan ve süre dolduğunda <code>Completed</code> çıkışından devam ettiren temel <strong>Latent Action</strong> (gecikmeli eylem) düğümüdür.
+                </p>
+
+                <!-- Metadata badges -->
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px;">
+                    <span style="background: var(--bg-muted); color: var(--text-primary); font-size: 0.75rem; font-weight: 450; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border-color);">Kategori: Timers &amp; Utilities</span>
+                    <span style="background: var(--bg-muted); color: var(--text-primary); font-size: 0.75rem; font-weight: 450; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border-color);">Zorluk: Başlangıç</span>
+                    <span style="background: var(--bg-muted); color: var(--text-secondary); font-size: 0.75rem; font-family: var(--font-mono); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border-color);">C++: UKismetSystemLibrary::Delay</span>
+                </div>
+
+                <!-- Video Showcase -->
+                <h2 id="video-lesson">YouTube Video Dersi (#04)</h2>
+                <div class="video-container">
+                    <iframe src="https://www.youtube-nocookie.com/embed/nOyk9rjOi7s" title="100 Temel Blueprint Node'u — #04 Delay (Gecikme)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+
+                <!-- Interactive Blueprint Visualizer -->
+                <h2 id="interactive-graph">İnteraktif Blueprint Grafiği &amp; Kopyalanabilir Kod</h2>
+                <p>
+                    Aşağıdaki grafikteki node'ları sağ üstteki "Copy Nodes" butonuna basarak kopyalayabilir ve doğrudan Unreal Engine 5 editörünüzde Blueprint Graph içerisine <code>Ctrl+V</code> ile yapıştırabilirsiniz:
+                </p>
+
+                <div data-ue-blueprint data-title="Delay: Oyun Başlangıcında (BeginPlay) Gecikmeli Mesaj (2.0s)">
+                    <script type="text/plain">
+Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name="K2Node_Event_0"
+   EventReference=(MemberParent="/Script/CoreUObject.Package'/Script/Engine'",MemberName="ReceiveBeginPlay")
+   bOverrideFunction=True
+   NodePosX=100
+   NodePosY=100
+   NodeGuid=3E2A1B0C4D5E6F7A8B9C0D1E2F3A4B5C
+   CustomProperties Pin (PinId=A1,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=A2,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_0 B1,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_0"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+   NodePosX=380
+   NodePosY=100
+   NodeGuid=B1C2D3E4F5A6B7C8D9E0F1A2B3C4D5E6
+   CustomProperties Pin (PinId=B1,PinName="execute",PinToolTip="\nExec",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_Event_0 A2,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=B2,PinName="WorldContextObject",PinToolTip="World Context Object\nObject Reference",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/CoreUObject.Object'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=True,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=True,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=B3,PinName="Duration",PinToolTip="Duration\nFloat (single-precision)\n\nLength of delay (in seconds).",PinType.PinCategory="real",PinType.PinSubCategory="float",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="2.000000",AutogeneratedDefaultValue="0.200000",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=B4,PinName="LatentInfo",PinToolTip="Latent Info\nLatent Action Info Structure",PinType.PinCategory="struct",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.LatentActionInfo'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=True,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=B5,PinName="then",PinFriendlyName=NSLOCTEXT("K2Node", "Completed", "Completed"),PinToolTip="Completed\nExec",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_1 C1,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_1"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="PrintString")
+   NodePosX=680
+   NodePosY=100
+   AdvancedPinDisplay=Hidden
+   EnabledState=DevelopmentOnly
+   NodeGuid=C1D2E3F4A5B6C7D8E9F0123456789ABC
+   CustomProperties Pin (PinId=C1,PinName="execute",PinToolTip="\nExec",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_0 B5,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=C2,PinName="then",PinToolTip="\nExec",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=C3,PinName="self",PinFriendlyName=NSLOCTEXT("K2Node", "Target", "Target"),PinToolTip="Target\nKismet System Library Object Reference",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultObject="/Script/Engine.Default__KismetSystemLibrary",PersistentGuid=00000000000000000000000000000000,bHidden=True,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=C4,PinName="WorldContextObject",PinToolTip="World Context Object\nObject Reference",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/CoreUObject.Object'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=True,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=True,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=C5,PinName="InString",PinToolTip="In String\nString\n\nThe string to log out",PinType.PinCategory="string",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="2 saniye geçti",AutogeneratedDefaultValue="Hello",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=C6,PinName="bPrintToScreen",PinToolTip="Print to Screen\nBoolean\n\nWhether or not to print the output to the screen",PinType.PinCategory="bool",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="true",AutogeneratedDefaultValue="true",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=True,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=C7,PinName="bPrintToLog",PinToolTip="Print to Log\nBoolean\n\nWhether or not to print the output to the log",PinType.PinCategory="bool",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="true",AutogeneratedDefaultValue="true",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=True,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=C8,PinName="TextColor",PinToolTip="Text Color\nLinear Color Structure\n\nThe color of the text to display",PinType.PinCategory="struct",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.LinearColor'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="(R=0.000000,G=0.660000,B=1.000000,A=1.000000)",AutogeneratedDefaultValue="(R=0.000000,G=0.660000,B=1.000000,A=1.000000)",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=True,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=C9,PinName="Duration",PinToolTip="Duration\nFloat (single-precision)\n\nThe display duration (if Print to Screen is True). Using negative number will result in loading the duration time from the config.",PinType.PinCategory="real",PinType.PinSubCategory="float",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="2.000000",AutogeneratedDefaultValue="2.000000",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=True,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=C10,PinName="Key",PinToolTip="Key\nName\n\nIf a non-empty key is provided, the message will replace any existing on-screen messages with the same key.",PinType.PinCategory="name",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=True,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="None",AutogeneratedDefaultValue="None",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=True,bOrphanedPin=False,)
+End Object
+                    </script>
+                </div>
+
+                <!-- Pin Breakdown -->
+                <h2 id="pin-breakdown">Giriş ve Çıkış Pinleri</h2>
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.85rem;">
+                        <thead>
+                            <tr style="background: var(--bg-hover); text-align: left;">
+                                <th style="padding: 8px 12px; border: 1px solid var(--border-color);">Pin Adı</th>
+                                <th style="padding: 8px 12px; border: 1px solid var(--border-color);">Yön</th>
+                                <th style="padding: 8px 12px; border: 1px solid var(--border-color);">Veri Tipi</th>
+                                <th style="padding: 8px 12px; border: 1px solid var(--border-color);">Varsayılan</th>
+                                <th style="padding: 8px 12px; border: 1px solid var(--border-color);">Açıklama</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 8px 12px; border: 1px solid var(--border-color);"><strong>(Exec In)</strong></td>
+                                <td style="padding: 8px 12px; border: 1px solid var(--border-color); color: #38bdf8;">Giriş</td>
+                                <td style="padding: 8px 12px; border: 1px solid var(--border-color);">Exec (Beyaz)</td>
+                                <td style="padding: 8px 12px; border: 1px solid var(--border-color);">-</td>
+                                <td style="padding: 8px 12px; border: 1px solid var(--border-color);">Gecikme sayacını başlatan yürütme sinyali.</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px 12px; border: 1px solid var(--border-color);"><strong>Duration</strong></td>
+                                <td style="padding: 8px 12px; border: 1px solid var(--border-color); color: #38bdf8;">Giriş</td>
+                                <td style="padding: 8px 12px; border: 1px solid var(--border-color); color: #34d399;">Float / Real (Açık Yeşil)</td>
+                                <td style="padding: 8px 12px; border: 1px solid var(--border-color);">0.2 s</td>
+                                <td style="padding: 8px 12px; border: 1px solid var(--border-color);">Beklenecek süre uzunluğu (saniye cinsinden, örn: <code>2.0</code>).</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px 12px; border: 1px solid var(--border-color);"><strong>Completed</strong></td>
+                                <td style="padding: 8px 12px; border: 1px solid var(--border-color); color: #10b981;">Çıkış</td>
+                                <td style="padding: 8px 12px; border: 1px solid var(--border-color);">Exec (Beyaz)</td>
+                                <td style="padding: 8px 12px; border: 1px solid var(--border-color);">-</td>
+                                <td style="padding: 8px 12px; border: 1px solid var(--border-color);">Belirtilen saniye tamamlandığında tetiklenen devam yürütme akışı.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Video Example -->
+                <h2 id="example-flow">Videodaki Blueprint Akışı</h2>
+                <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-left: 4px solid #38bdf8; border-radius: 8px; padding: 18px 20px; margin: 20px 0;">
+                    <h3 style="margin-top: 0; margin-bottom: 8px; font-size: 1.05rem; color: var(--text-primary);">BeginPlay Sonrası 2 Saniye Bekleme</h3>
+                    <p style="margin-bottom: 10px; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
+                        Oyun başladığında <code>Event BeginPlay</code> tetiklenir ve yürütme akışı <code>Delay</code> düğümüne gider. <code>Duration</code> değeri <code>2.0</code> olduğu için düğüm, akışın bu kolunu iki saniye bekletir. Bu sırada oyun çalışmaya devam eder.
+                    </p>
+                    <p style="margin-bottom: 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
+                        Süre dolduktan sonraki uygun oyun güncellemesinde <code>Completed</code> çıkışı çalışır. Bağlı <code>Print String</code> düğümü ekrana <strong>&quot;2 saniye geçti&quot;</strong> mesajını yazdırır. Videodaki örnek yalnızca bu gecikmeli mesaj akışını gösterir.
+                    </p>
+                </div>
+
+                <!-- Pagination -->
+                <div class="docs-pagination">
+                    <a href="/docs/tr/blueprint/flow-control/do-once/" class="docs-page-nav-card">
+                        <span class="docs-page-nav-sub">Önceki Node</span>
+                        <span class="docs-page-nav-title">← Do Once (Bir Kez Çalıştır)</span>
+                    </a>
+                    <a href="/docs/tr/blueprint/sandbox/" class="docs-page-nav-card" style="text-align: right;">
+                        <span class="docs-page-nav-sub">Sonraki Bölüm</span>
+                        <span class="docs-page-nav-title">Blueprint Kodlayıcı →</span>
+                    </a>
+                </div>
+            </article>
+        </main>
+
+        <aside class="docs-toc">
+            <div class="docs-toc-title">Bu Sayfada</div>
+            <ul class="docs-toc-list">
+                <li><a href="#delay" class="docs-toc-link active">Delay (Gecikme)</a></li>
+                <li><a href="#video-lesson" class="docs-toc-link">YouTube Video Dersi (04)</a></li>
+                <li><a href="#interactive-graph" class="docs-toc-link">İnteraktif Blueprint Grafiği &amp; Kopyalanabilir Kod</a></li>
+                <li><a href="#pin-breakdown" class="docs-toc-link">Giriş ve Çıkış Pinleri</a></li>
+                <li><a href="#example-flow" class="docs-toc-link">Videodaki Blueprint Akışı</a></li>
+            </ul>
+            <div class="docs-toc-actions">
+                <button type="button" class="docs-copy-page-btn" aria-label="Bu Sayfayı Kopyala">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <span>Bu Sayfayı Kopyala</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Search Modal -->
+    <div class="docs-modal-backdrop" id="docs-search-modal">
+        <div class="docs-search-modal">
+            <div class="docs-modal-input-wrap">
+                <svg class="docs-modal-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" class="docs-modal-input" placeholder="Dokümanlarda ara..." aria-label="Arama sorgusu">
+                <span class="docs-kbd">ESC</span>
+            </div>
+            <div class="docs-modal-results">
+                <!-- Injected by docs.js -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/docs/docs.js?v=11.0"></script>
+    <script src="/docs/blueprint/render.js?v=11.0"></script>
+    <script src="/docs/blueprint/blueprint-init.js?v=11.0"></script>
+</body>
+</html>
