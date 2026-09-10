@@ -143,32 +143,82 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/blueprint/flow-control/branch/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/blueprint/flow-control/branch/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/blueprint/flow-control/branch/" />
+    <lastmod>2026-09-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://han.emirhangungormez.com.tr/docs/tr/blueprint/flow-control/branch/</loc>
-    <lastmod>2026-09-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/blueprint/flow-control/branch/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/blueprint/flow-control/branch/" />
+    <lastmod>2026-09-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/blueprint/flow-control/sequence/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/blueprint/flow-control/sequence/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/blueprint/flow-control/sequence/" />
+    <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://han.emirhangungormez.com.tr/docs/tr/blueprint/flow-control/sequence/</loc>
-    <lastmod>2026-09-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/blueprint/flow-control/sequence/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/blueprint/flow-control/sequence/" />
+    <lastmod>2026-09-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/blueprint/flow-control/do-once/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/blueprint/flow-control/do-once/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/blueprint/flow-control/do-once/" />
+    <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://han.emirhangungormez.com.tr/docs/tr/blueprint/flow-control/do-once/</loc>
-    <lastmod>2026-09-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/blueprint/flow-control/do-once/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/blueprint/flow-control/do-once/" />
+    <lastmod>2026-09-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/blueprint/timers/delay/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/blueprint/timers/delay/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/blueprint/timers/delay/" />
+    <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://han.emirhangungormez.com.tr/docs/tr/blueprint/timers/delay/</loc>
-    <lastmod>2026-09-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/blueprint/timers/delay/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/blueprint/timers/delay/" />
+    <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/blueprint/sandbox/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/blueprint/sandbox/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/blueprint/sandbox/" />
+    <lastmod>2026-09-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://han.emirhangungormez.com.tr/docs/tr/blueprint/sandbox/</loc>
-    <lastmod>2026-09-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/blueprint/sandbox/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/blueprint/sandbox/" />
+    <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

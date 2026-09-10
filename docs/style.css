@@ -223,7 +223,7 @@ strong, b,
     height: 32px;
     background-color: var(--bg-input);
     border: 1px solid var(--border-color);
-    border-radius: 6px;
+    border-radius: 8px;
     color: var(--text-muted);
     font-family: var(--font-sans);
     font-size: 0.82rem;
@@ -232,11 +232,12 @@ strong, b,
     align-items: center;
     justify-content: space-between;
     cursor: pointer;
-    transition: border-color 0.15s ease;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 .docs-search-btn:hover {
     border-color: var(--border-hover);
+    background-color: var(--bg-hover);
     color: var(--text-secondary);
 }
 
@@ -271,13 +272,15 @@ strong, b,
     color: var(--btn-primary-text);
     background-color: var(--btn-primary-bg);
     padding: 0.35rem 0.85rem;
-    border-radius: 6px;
+    border-radius: 8px;
     text-decoration: none;
-    transition: opacity 0.15s ease;
+    border: 1px solid transparent;
+    transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
 .docs-btn-fab:hover {
     opacity: 0.85;
+    transform: translateY(-1px);
 }
 
 .docs-menu-toggle {
@@ -897,6 +900,33 @@ code, :not(pre) > code {
     font-weight: 400;
 }
 
+/* Lesson summaries: neutral, editorial treatment without decorative accents. */
+.docs-example-summary {
+    margin: 1.5rem 0;
+    padding: 1.1rem 1.2rem;
+    background: var(--bg-muted);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.docs-example-summary h3 {
+    margin: 0 0 0.65rem;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.docs-example-summary p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.65;
+}
+
+.docs-example-summary p + p {
+    margin-top: 0.65rem;
+}
+
 /* Pagination */
 .docs-pagination {
     display: flex;
@@ -913,7 +943,7 @@ code, :not(pre) > code {
     gap: 0.25rem;
     text-decoration: none;
     padding: 0.85rem 1rem;
-    border-radius: 6px;
+    border-radius: 8px;
     border: 1px solid var(--border-color);
     background-color: var(--bg-card);
     transition: all 0.15s ease;
@@ -922,7 +952,8 @@ code, :not(pre) > code {
 }
 
 .docs-page-nav-card:hover {
-    border-color: var(--text-primary);
+    border-color: var(--border-hover);
+    background-color: var(--bg-hover);
 }
 
 .docs-page-nav-sub {
@@ -1032,8 +1063,8 @@ code, :not(pre) > code {
     gap: 0.45rem;
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
-    border-radius: 6px;
-    padding: 0.35rem 0.65rem;
+    border-radius: 8px;
+    padding: 0.45rem 0.7rem;
     color: var(--text-secondary);
     font-family: var(--font-sans);
     font-size: 0.78rem;
@@ -1041,6 +1072,14 @@ code, :not(pre) > code {
     cursor: pointer;
     transition: all 0.15s ease;
     width: fit-content;
+}
+
+.docs-search-btn:focus-visible,
+.docs-btn-fab:focus-visible,
+.docs-page-nav-card:focus-visible,
+.docs-copy-page-btn:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
 }
 
 .docs-copy-page-btn svg {

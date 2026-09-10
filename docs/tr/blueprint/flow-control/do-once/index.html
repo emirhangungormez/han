@@ -118,7 +118,7 @@
                         <span>Türkçe</span>
                     </div>
                     <div class="docs-lang-dropdown">
-                        <a href="/docs/blueprint/" class="docs-lang-option"><span>English</span></a>
+                        <a href="/docs/blueprint/flow-control/do-once/" class="docs-lang-option"><span>English</span></a>
                         <a href="/docs/tr/blueprint/flow-control/do-once/" class="docs-lang-option active"><span>Türkçe</span></a>
                     </div>
                 </div>
@@ -293,12 +293,12 @@ End Object
 
                 <!-- Video Example -->
                 <h2 id="example-flow">Videodaki Blueprint Akışı</h2>
-                <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-left: 4px solid #38bdf8; border-radius: 8px; padding: 18px 20px; margin: 20px 0;">
-                    <h3 style="margin-top: 0; margin-bottom: 8px; font-size: 1.05rem; color: var(--text-primary);">Box Overlap ile Mesajı Bir Kez Yazdırma</h3>
-                    <p style="margin-bottom: 10px; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
+                <div class="docs-example-summary">
+                    <h3>Box Overlap ile Mesajı Bir Kez Yazdırma</h3>
+                    <p>
                         Oyuncu <code>Box</code> alanına girdiğinde <code>On Component Begin Overlap</code> tetiklenir. Olayın <code>Other Actor</code> çıkışı, <code>Get Player Pawn</code> ile karşılaştırılır. Sonuç <code>true</code> ise <code>Branch</code>, yürütme akışını <code>Do Once</code> girişine gönderir.
                     </p>
-                    <p style="margin-bottom: 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
+                    <p>
                         İlk girişte <code>Completed</code> çalışır ve <code>Print String</code> ekrana <strong>&quot;Emir, içeriye girdi.&quot;</strong> mesajını yazar. <code>Do Once</code> bundan sonra kapanır; oyuncu alandan çıkıp yeniden girse bile mesaj tekrar yazdırılmaz. Bu örnekte <code>Reset</code> bağlı olmadığı için düğüm yeniden açılmaz.
                     </p>
                 </div>

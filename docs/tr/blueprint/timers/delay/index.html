@@ -118,7 +118,7 @@
                         <span>Türkçe</span>
                     </div>
                     <div class="docs-lang-dropdown">
-                        <a href="/docs/blueprint/" class="docs-lang-option"><span>English</span></a>
+                        <a href="/docs/blueprint/timers/delay/" class="docs-lang-option"><span>English</span></a>
                         <a href="/docs/tr/blueprint/timers/delay/" class="docs-lang-option active"><span>Türkçe</span></a>
                     </div>
                 </div>
@@ -245,12 +245,12 @@ End Object
 
                 <!-- Video Example -->
                 <h2 id="example-flow">Videodaki Blueprint Akışı</h2>
-                <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-left: 4px solid #38bdf8; border-radius: 8px; padding: 18px 20px; margin: 20px 0;">
-                    <h3 style="margin-top: 0; margin-bottom: 8px; font-size: 1.05rem; color: var(--text-primary);">BeginPlay Sonrası 2 Saniye Bekleme</h3>
-                    <p style="margin-bottom: 10px; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
+                <div class="docs-example-summary">
+                    <h3>BeginPlay Sonrası 2 Saniye Bekleme</h3>
+                    <p>
                         Oyun başladığında <code>Event BeginPlay</code> tetiklenir ve yürütme akışı <code>Delay</code> düğümüne gider. <code>Duration</code> değeri <code>2.0</code> olduğu için düğüm, akışın bu kolunu iki saniye bekletir. Bu sırada oyun çalışmaya devam eder.
                     </p>
-                    <p style="margin-bottom: 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
+                    <p>
                         Süre dolduktan sonraki uygun oyun güncellemesinde <code>Completed</code> çıkışı çalışır. Bağlı <code>Print String</code> düğümü ekrana <strong>&quot;2 saniye geçti&quot;</strong> mesajını yazdırır. Videodaki örnek yalnızca bu gecikmeli mesaj akışını gösterir.
                     </p>
                 </div>
