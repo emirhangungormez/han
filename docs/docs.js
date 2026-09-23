@@ -73,25 +73,205 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Collapsible Sidebar Folders (Tree Navigation & Accordion)
-    const sidebarFolders = document.querySelectorAll('.docs-sidebar-folder, .docs-sidebar-group');
-    sidebarFolders.forEach(folder => {
-        const title = folder.querySelector('.docs-sidebar-folder-title, .docs-sidebar-title');
-        if (!title) return;
+    // --- Central Unified Sidebar Engine ---
+    const SIDEBAR_CONFIG = {
+        en: [
+            {
+                title: 'Documentation',
+                items: [
+                    { title: 'Welcome', href: '/docs/' },
+                    { title: 'Studio & Vision', href: '/docs/intro/' },
+                    { title: 'Support & Inquiries', href: '/docs/support/' }
+                ]
+            },
+            {
+                title: 'YouTube Series',
+                folders: [
+                    {
+                        title: '100 Essential Blueprint Nodes',
+                        items: [
+                            { title: 'Overview (Index)', href: '/docs/blueprint/' },
+                            { title: '01. Branch', href: '/docs/blueprint/flow-control/branch/' },
+                            { title: '02. Sequence', href: '/docs/blueprint/flow-control/sequence/' },
+                            { title: '03. Do Once', href: '/docs/blueprint/flow-control/do-once/' },
+                            { title: '04. Delay', href: '/docs/blueprint/timers/delay/' },
+                            { title: '05. Do N', href: '/docs/blueprint/flow-control/do-n/' },
+                            { title: '06. Gate', href: '/docs/blueprint/flow-control/gate/' },
+                            { title: 'Blueprint Encoder', href: '/docs/blueprint/sandbox/' }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: 'Fab Products',
+                folders: [
+                    {
+                        title: 'Guides & Integration',
+                        items: [
+                            { title: 'Download & Setup', href: '/docs/fab/getting-started/' },
+                            { title: 'Unreal Engine 5', href: '/docs/fab/unreal-engine/' },
+                            { title: 'Unity Engine', href: '/docs/fab/unity/' },
+                            { title: 'Optimization Guide', href: '/docs/fab/optimization/' }
+                        ]
+                    }
+                ],
+                customLinks: [
+                    {
+                        title: 'Fab Store',
+                        href: 'https://www.fab.com/sellers/Han%20Interactive%20Entertaiment',
+                        badge: 'Store',
+                        external: true
+                    }
+                ]
+            }
+        ],
+        tr: [
+            {
+                title: 'Dokümantasyon',
+                items: [
+                    { title: 'Giriş', href: '/docs/tr/' },
+                    { title: 'Stüdyo & Vizyon', href: '/docs/tr/intro/' },
+                    { title: 'Destek & İletişim', href: '/docs/tr/support/' }
+                ]
+            },
+            {
+                title: 'YouTube Serileri',
+                folders: [
+                    {
+                        title: '100 Temel Blueprint Node',
+                        items: [
+                            { title: 'Genel Bakış (İndeks)', href: '/docs/tr/blueprint/' },
+                            { title: '01. Branch', href: '/docs/tr/blueprint/flow-control/branch/' },
+                            { title: '02. Sequence', href: '/docs/tr/blueprint/flow-control/sequence/' },
+                            { title: '03. Do Once', href: '/docs/tr/blueprint/flow-control/do-once/' },
+                            { title: '04. Delay', href: '/docs/tr/blueprint/timers/delay/' },
+                            { title: '05. Do N', href: '/docs/tr/blueprint/flow-control/do-n/' },
+                            { title: '06. Gate', href: '/docs/tr/blueprint/flow-control/gate/' },
+                            { title: 'Blueprint Kodlayıcı', href: '/docs/tr/blueprint/sandbox/' }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: 'Fab Ürünleri',
+                folders: [
+                    {
+                        title: 'Kılavuzlar & Entegrasyon',
+                        items: [
+                            { title: 'İndirme ve Kurulum', href: '/docs/tr/fab/getting-started/' },
+                            { title: 'Unreal Engine 5', href: '/docs/tr/fab/unreal-engine/' },
+                            { title: 'Unity Motoru', href: '/docs/tr/fab/unity/' },
+                            { title: 'Optimizasyon Kılavuzu', href: '/docs/tr/fab/optimization/' }
+                        ]
+                    }
+                ],
+                customLinks: [
+                    {
+                        title: 'Fab Mağazası',
+                        href: 'https://www.fab.com/sellers/Han%20Interactive%20Entertaiment',
+                        badge: 'Mağaza',
+                        external: true
+                    }
+                ]
+            }
+        ]
+    };
 
-        // Add subtle chevron arrow if not present
-        if (!title.querySelector('.docs-sidebar-chevron')) {
-            const chevron = document.createElement('span');
-            chevron.className = 'docs-sidebar-chevron';
-            chevron.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
-            title.appendChild(chevron);
+    function renderUnifiedSidebar() {
+        const sidebarTop = document.querySelector('.docs-sidebar-top');
+        if (!sidebarTop) return;
+
+        const currentPath = window.location.pathname.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
+        const config = isTurkish ? SIDEBAR_CONFIG.tr : SIDEBAR_CONFIG.en;
+
+        let html = '';
+        config.forEach(section => {
+            html += `<div class="docs-sidebar-section">`;
+            html += `<div class="docs-sidebar-section-title">${section.title}</div>`;
+
+            if (section.items) {
+                section.items.forEach(item => {
+                    const itemPath = item.href.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
+                    const isActive = currentPath === itemPath;
+                    html += `<a href="${item.href}" class="docs-sidebar-link${isActive ? ' active' : ''}">${item.title}</a>`;
+                });
+            }
+
+            if (section.folders) {
+                section.folders.forEach(folder => {
+                    html += `<div class="docs-sidebar-folder">`;
+                    html += `  <div class="docs-sidebar-folder-title">`;
+                    html += `    <span>${folder.title}</span>`;
+                    html += `    <span class="docs-sidebar-chevron"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>`;
+                    html += `  </div>`;
+                    html += `  <div class="docs-sidebar-nested">`;
+
+                    folder.items.forEach(item => {
+                        const itemPath = item.href.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
+                        const isActive = currentPath === itemPath;
+                        html += `<a href="${item.href}" class="docs-sidebar-link${isActive ? ' active' : ''}">${item.title}</a>`;
+                    });
+
+                    html += `  </div>`;
+                    html += `</div>`;
+                });
+            }
+
+            if (section.customLinks) {
+                section.customLinks.forEach(link => {
+                    html += `<a href="${link.href}" ${link.external ? 'target="_blank" rel="noopener noreferrer"' : ''} class="docs-sidebar-link" style="display: flex; justify-content: space-between; align-items: center;">`;
+                    html += `  <span>${link.title}</span>`;
+                    if (link.badge) {
+                        html += `  <span style="font-size: 0.72rem; color: var(--text-muted); background: var(--bg-muted); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border-color);">${link.badge}</span>`;
+                    }
+                    html += `</a>`;
+                });
+            }
+
+            html += `</div>`;
+        });
+
+        sidebarTop.innerHTML = html;
+
+        // Re-bind accordion clicks
+        const folders = sidebarTop.querySelectorAll('.docs-sidebar-folder');
+        folders.forEach(folder => {
+            const title = folder.querySelector('.docs-sidebar-folder-title');
+            if (title) {
+                title.addEventListener('click', () => {
+                    folder.classList.toggle('collapsed');
+                });
+            }
+        });
+
+        // Sync Language Dropdown links automatically based on current page
+        syncLanguageSwitcher(currentPath);
+    }
+
+    function syncLanguageSwitcher(currentPath) {
+        const langDropdown = document.querySelector('.docs-lang-dropdown');
+        if (!langDropdown) return;
+
+        let enPath, trPath;
+        if (currentPath.startsWith('/docs/tr/')) {
+            trPath = currentPath;
+            enPath = currentPath.replace(/^\/docs\/tr\//, '/docs/');
+        } else if (currentPath.startsWith('/docs/')) {
+            enPath = currentPath;
+            trPath = currentPath.replace(/^\/docs\//, '/docs/tr/');
+        } else {
+            enPath = '/docs/';
+            trPath = '/docs/tr/';
         }
 
-        // Toggle accordion on folder header click
-        title.addEventListener('click', () => {
-            folder.classList.toggle('collapsed');
-        });
-    });
+        langDropdown.innerHTML = `
+            <a href="${enPath}" class="docs-lang-option${!isTurkish ? ' active' : ''}"><span>English</span></a>
+            <a href="${trPath}" class="docs-lang-option${isTurkish ? ' active' : ''}"><span>Türkçe</span></a>
+        `;
+    }
+
+    // Run unified sidebar rendering
+    renderUnifiedSidebar();
 
     // TOC: Copy Page Action
     document.addEventListener('click', async (e) => {
@@ -125,6 +305,8 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'Sequence (Sıralı Akış)', desc: 'Birden fazla çıkışı aynı karede sırayla ve senkron çalıştıran node.', href: '/docs/tr/blueprint/flow-control/sequence/' },
         { title: 'Do Once (Bir Kez Çalıştır)', desc: 'Akışı yalnızca tek bir kez geçiren, Reset pini ile sıfırlanabilen flow control makrosu.', href: '/docs/tr/blueprint/flow-control/do-once/' },
         { title: 'Delay (Gecikme)', desc: 'İş parçacığını dondurmadan akışı belirli süre duraklatan latent (asenkron) zamanlayıcı düğümü.', href: '/docs/tr/blueprint/timers/delay/' },
+        { title: 'Do N (N Kez Çalıştır)', desc: 'Yürütme akışını belirlenen N adet sınırıyla kısıtlayan ve sayaç tutan flow control düğümü.', href: '/docs/tr/blueprint/flow-control/do-n/' },
+        { title: 'Gate (Kapı)', desc: 'Akışı Open, Close ve Toggle pinleri ile kontrol eden, yürütme akış kapısı.', href: '/docs/tr/blueprint/flow-control/gate/' },
         { title: 'Canlı Blueprint Kodlayıcı (Playground)', desc: 'Panodan kopyalanan Unreal Engine blueprint kodlarını canlı grafik olarak render eden araç.', href: '/docs/tr/blueprint/sandbox/' },
         { title: 'Giriş & Vizyon', desc: 'Stüdyomuz, üretim felsefemiz ve dijital deneyimler.', href: '/docs/tr/intro/' },
         { title: 'Destek & İletişim', desc: 'Teknik destek, ortaklıklar ve doğrudan iletişim kanalları.', href: '/docs/tr/support/' },
@@ -135,11 +317,13 @@ document.addEventListener('DOMContentLoaded', () => {
     ] : [
         { title: 'Welcome', desc: 'Main hub for HAN Interactive Entertainment official documentation.', href: '/docs/' },
         { title: '100 Essential Blueprint Nodes (UE5)', desc: 'YouTube series: Unreal Engine 5 core blueprint nodes index and reference.', href: '/docs/blueprint/' },
-        { title: 'Branch', desc: 'Conditional execution node evaluating boolean expressions.', href: '/docs/tr/blueprint/flow-control/branch/' },
-        { title: 'Sequence', desc: 'Linear multi-execution node running pins consecutively in same frame.', href: '/docs/tr/blueprint/flow-control/sequence/' },
-        { title: 'Do Once', desc: 'Flow control macro that allows execution to fire only once until explicitly reset.', href: '/docs/tr/blueprint/flow-control/do-once/' },
-        { title: 'Delay', desc: 'Latent action node that pauses execution for a specified duration without blocking the main game thread.', href: '/docs/tr/blueprint/timers/delay/' },
-        { title: 'Live Blueprint Sandbox', desc: 'Interactive visualizer parsing UE clipboard text.', href: '/docs/tr/blueprint/sandbox/' },
+        { title: 'Branch', desc: 'Conditional execution node evaluating boolean expressions.', href: '/docs/blueprint/flow-control/branch/' },
+        { title: 'Sequence', desc: 'Linear multi-execution node running pins consecutively in same frame.', href: '/docs/blueprint/flow-control/sequence/' },
+        { title: 'Do Once', desc: 'Flow control macro that allows execution to fire only once until explicitly reset.', href: '/docs/blueprint/flow-control/do-once/' },
+        { title: 'Delay', desc: 'Latent action node that pauses execution for a specified duration without blocking the main game thread.', href: '/docs/blueprint/timers/delay/' },
+        { title: 'Do N', desc: 'Flow control macro that limits execution to N times before blocking until reset.', href: '/docs/blueprint/flow-control/do-n/' },
+        { title: 'Gate', desc: 'Controllable execution gate with Open, Close, and Toggle inputs.', href: '/docs/blueprint/flow-control/gate/' },
+        { title: 'Live Blueprint Sandbox', desc: 'Interactive visualizer parsing UE clipboard text.', href: '/docs/blueprint/sandbox/' },
         { title: 'Introduction & Vision', desc: 'Studio overview, creative philosophy and digital experiences.', href: '/docs/intro/' },
         { title: 'Support & Inquiries', desc: 'Direct technical assistance, commercial licensing and partnerships.', href: '/docs/support/' },
         { title: 'Fab: Download & Installation', desc: 'Step-by-step guide to acquiring and importing assets from Fab.', href: '/docs/fab/getting-started/' },
