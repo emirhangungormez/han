@@ -222,4 +222,100 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/fab/graphkit/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/graphkit/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/graphkit/" />
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/tr/fab/graphkit/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/graphkit/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/graphkit/" />
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/fab/graphkit/cables/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/graphkit/cables/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/graphkit/cables/" />
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/tr/fab/graphkit/cables/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/graphkit/cables/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/graphkit/cables/" />
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/fab/graphkit/nodes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/graphkit/nodes/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/graphkit/nodes/" />
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/tr/fab/graphkit/nodes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/graphkit/nodes/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/graphkit/nodes/" />
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/fab/graphkit/format-graph/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/graphkit/format-graph/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/graphkit/format-graph/" />
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/tr/fab/graphkit/format-graph/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/graphkit/format-graph/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/graphkit/format-graph/" />
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/fab/graphkit/settings/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/graphkit/settings/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/graphkit/settings/" />
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/tr/fab/graphkit/settings/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/graphkit/settings/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/graphkit/settings/" />
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/fab/graphkit/changelog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/graphkit/changelog/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/graphkit/changelog/" />
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/tr/fab/graphkit/changelog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/graphkit/changelog/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/graphkit/changelog/" />
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

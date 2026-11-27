@@ -1,34 +1,37 @@
 <!DOCTYPE html>
-<html lang="en" class="cursorgothic_71ba3fd8-module__Sj65MG__variable">
+<html lang="en">
 <head>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>HAN — Creative Video Games Studio of Digital Experiences</title>
-    <meta name="description" content="HAN is an independent video games studio and real-time 3D graphics technology creator, author of Barzakh and Truck Up.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAN — Play Your Own Game!</title>
+    <meta name="description" content="HAN is an independent game studio based in Bursa, Türkiye, developing Barzakh: Star Gardener and Truck Up, and publishing Unreal Engine Blueprint lessons.">
     <meta name="author" content="HAN">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="han-logo" content="/img/logo.svg">
     <link rel="canonical" href="https://han.emirhangungormez.com.tr/en/">
-    <link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/en/">
     <link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/">
+    <link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/en/">
     <link rel="alternate" hreflang="x-default" href="https://han.emirhangungormez.com.tr/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="HAN">
     <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://han.emirhangungormez.com.tr/en/">
-    <meta property="og:title" content="HAN — Creative Video Games Studio of Digital Experiences">
-    <meta property="og:description" content="HAN is an independent video games studio and real-time 3D graphics technology creator, author of Barzakh and Truck Up.">
+    <meta property="og:title" content="HAN — Play Your Own Game!">
+    <meta property="og:description" content="HAN is an independent game studio based in Bursa, Türkiye, developing Barzakh: Star Gardener and Truck Up, and publishing Unreal Engine Blueprint lessons.">
     <meta property="og:image" content="https://han.emirhangungormez.com.tr/img/background.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@emirhangngrmz">
-    <meta name="twitter:title" content="HAN — Creative Video Games Studio of Digital Experiences">
-    <meta name="twitter:description" content="HAN is an independent video games studio and real-time 3D graphics technology creator, author of Barzakh and Truck Up.">
+    <meta name="twitter:title" content="HAN — Play Your Own Game!">
+    <meta name="twitter:description" content="HAN is an independent game studio based in Bursa, Türkiye, developing Barzakh: Star Gardener and Truck Up, and publishing Unreal Engine Blueprint lessons.">
     <meta name="twitter:image" content="https://han.emirhangungormez.com.tr/img/background.png">
-    <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
-    <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../style.css?v=185.0">
+    <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site.css?v=12.8">
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -61,67 +64,79 @@
     </script>
 </head>
 <body>
-    <!-- Background Artwork & Overlay Layer -->
-    <div class="origin-bg-layer" aria-hidden="true">
-        <img class="origin-bg-image" src="../img/background.png?v=2" alt="" draggable="false">
-        <div class="origin-bg-overlay"></div>
-
-        <!-- Spiral & Orbital Guide Curve (Desktop & Mobile Responsive) -->
-        <svg class="origin-curves-svg" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Desktop Full Orbital Ellipse -->
-            <path class="origin-curve-solid origin-curve-desktop" d="M 165 -60 C 120 320 160 700 360 815 C 560 930 840 760 1120 500 C 1280 350 1380 160 1460 -40" />
-            <!-- Mobile Lower Orbital Arc (Positioned Above Bottom Links) -->
-            <path class="origin-curve-solid origin-curve-mobile" d="M -50 740 C 420 740 920 660 1500 520" />
-        </svg>
+    <div class="pill-nav">
+        <div class="pill" data-brand="HAN">
+            <button type="button" class="pill-bar" aria-expanded="false"><span class="pill-label">HAN</span><span class="pill-icon"></span></button>
+            <nav class="pill-list"><a href="#top" data-sec="top" data-name="HAN">HAN<span>01</span></a><a href="#games" data-sec="games" data-name="Games">Games<span>02</span></a><a href="#roadmap" data-sec="roadmap" data-name="Roadmap">Roadmap<span>03</span></a><a href="#contact" data-sec="contact" data-name="Console">Console<span>04</span></a><div class="pill-sep"></div><a href="/docs/">Documentation<span>↗</span></a><a href="/">Türkçe<span>↗</span></a><a class="pill-cta" href="mailto:han23studio@gmail.com">Contact</a></nav>
+        </div>
     </div>
 
-    <!-- Main Grid and Content -->
-    <main id="main" class="origin-main-grid">
-        <div class="origin-content-col">
-            <div class="origin-content-wrap">
-                <!-- Precision Grid Lines -->
-                <div class="origin-line-v" aria-hidden="true"></div>
-                <div class="origin-line-h" aria-hidden="true"></div>
-
-                <!-- HAN Brand Logo -->
-                <div class="origin-hero-logo-lockup">
-                    <a href="/en/" aria-label="HAN Interactive Entertainment" class="origin-hero-han-logo-link">
-                        <img src="../img/logo.svg" alt="HAN" class="origin-hero-han-logo">
-                    </a>
+    <main>
+        <section class="hero" id="top">
+            <div class="wrap">
+                <p class="kicker reveal">HAN Interactive Entertainment</p>
+                <h1 class="reveal">Play Your <span>Own Game!</span></h1>
+                <p class="lead reveal">An independent game studio in Bursa. We make our own games and publish Blueprint lessons for Unreal Engine.</p>
+                <div class="pad-wrap">
+                    <canvas id="pad3d" class="blur-in" data-buttons="[{&quot;at&quot;: &quot;left&quot;, &quot;color&quot;: &quot;#2fb56b&quot;, &quot;go&quot;: &quot;#games&quot;}, {&quot;at&quot;: &quot;top&quot;, &quot;color&quot;: &quot;#3f62e6&quot;, &quot;go&quot;: &quot;#roadmap&quot;}, {&quot;at&quot;: &quot;bottom&quot;, &quot;color&quot;: &quot;#e9b81c&quot;, &quot;go&quot;: &quot;/docs/&quot;}, {&quot;at&quot;: &quot;right&quot;, &quot;color&quot;: &quot;#e5453b&quot;, &quot;go&quot;: &quot;#contact&quot;}]" data-pills="[{&quot;label&quot;: &quot;Team&quot;, &quot;go&quot;: &quot;/en/team.html&quot;}, {&quot;label&quot;: &quot;Pitch&quot;, &quot;go&quot;: &quot;/en/pitch.html&quot;}]" aria-label="3D gamepad"></canvas>
                 </div>
-
-                <!-- Hero Heading -->
-                <h1 class="origin-hero-heading">
-                    Creative <em>*video games*</em> studio of digital experiences.
-                </h1>
-
-                <!-- Hero Description -->
-                <p class="origin-hero-desc">
-                    Code and interactive worlds are moving faster than any infrastructure was built to handle.<br>
-                    HAN was designed for this moment.
-                </p>
-
-                <!-- CTA Link -->
-                <p class="origin-hero-cta">
-                    <a href="mailto:han23studio@gmail.com" class="origin-hero-link">Get in touch</a> for pitches and publishing partnerships.
-                </p>
+                <p class="pad-hint reveal">Press the buttons — sound on.</p>
             </div>
-        </div>
+        </section>
+
+        <div class="gap" data-gap></div>
+
+        <section class="games" id="games">
+            <div class="wrap">
+                <div class="sec-head reveal"><h2 class="two-tone">Our games<span>In development.</span></h2><p>We will share visuals when they are ready. The polar and maze games at Steam Next Fest, March 2027.</p></div>
+                <div class="reveal"><div class="slices four"><article class="slice soon-card" tabindex="0"><div class="soon-bg" style="background: radial-gradient(60% 70% at 25% 30%, #eef9ff, transparent 70%), radial-gradient(70% 80% at 80% 75%, #8fd3ff, transparent 70%), #2c6c9c;"></div><img class="soon-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Iceberg_in_the_Arctic_with_its_underside_exposed.jpg/960px-Iceberg_in_the_Arctic_with_its_underside_exposed.jpg" alt="" loading="lazy" style="object-position: 50% 50%"><div class="slice-body"><small>Name coming soon · In design</small><h3>Co-op polar game</h3><div class="slice-more"><div><p>Four-player co-op: together you try to melt the entire pole.</p></div></div><span class="soon-when">Steam Next Fest · March 2027</span></div></article><article class="slice soon-card" tabindex="0"><div class="soon-bg" style="background: radial-gradient(60% 70% at 25% 30%, #d0ab78, transparent 70%), radial-gradient(70% 80% at 80% 75%, #6e8f4c, transparent 70%), #3a2a1c;"></div><img class="soon-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Hedge_maze_in_Parque_S%C3%A3o_Roque_da_Lameira_4.jpg/960px-Hedge_maze_in_Parque_S%C3%A3o_Roque_da_Lameira_4.jpg" alt="" loading="lazy" style="object-position: 50% 50%"><div class="slice-body"><small>Name coming soon</small><h3>Maze strategy game</h3><div class="slice-more"><div><p>A strategy game where you build a worm farm inside mazes. Played in FPS, TPS and a strategic camera.</p></div></div><span class="soon-when">Steam Next Fest · March 2027</span></div></article><article class="slice soon-card" tabindex="0"><div class="soon-bg" style="background: radial-gradient(60% 70% at 25% 30%, #e4ebf1, transparent 70%), radial-gradient(70% 80% at 80% 75%, #8399b0, transparent 70%), #2b3a4d;"></div><img class="soon-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Erzurum_and_Palandoken_Mount.jpg/960px-Erzurum_and_Palandoken_Mount.jpg" alt="" loading="lazy" style="object-position: 50% 40%"><div class="slice-body"><small>Survival</small><h3>Erzurum Remastered</h3><div class="slice-more"><div><p>A realistic survival game set in Erzurum in the 2070s.</p></div></div><span class="soon-when">Date TBA</span></div></article><article class="slice soon-card" tabindex="0"><div class="soon-bg" style="background: radial-gradient(60% 70% at 25% 30%, #1a1f4a, transparent 70%), radial-gradient(70% 80% at 80% 75%, #5b3fa6, transparent 70%), #d36ad8;"></div><img class="soon-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Eta_Carinae_Nebula_1.jpg/960px-Eta_Carinae_Nebula_1.jpg" alt="" loading="lazy" style="object-position: 40% 50%"><div class="slice-body"><small>Name coming soon</small><h3>Space game</h3><div class="slice-more"><div><p>A space game in development. Details coming soon.</p></div></div><span class="soon-when">Summer 2027</span></div></article></div>
+                <p class="soon-credit">Images set the mood only and are not from the games: <a href="https://commons.wikimedia.org/wiki/File:Iceberg_in_the_Arctic_with_its_underside_exposed.jpg" target="_blank" rel="noopener noreferrer">AWeith, CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Hedge_maze_in_Parque_S%C3%A3o_Roque_da_Lameira_4.jpg" target="_blank" rel="noopener noreferrer">Joseolgon, CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Erzurum_and_Palandoken_Mount.jpg" target="_blank" rel="noopener noreferrer">Ootsukarcı, CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Eta_Carinae_Nebula_1.jpg" target="_blank" rel="noopener noreferrer">NASA, ESA, Hubble, public domain</a></p>
+                <div class="early"><div class="early-head"><b>Our first projects</b><span>Learning and practice projects. Their Steam pages are live; there are no demos.</span></div><div class="early-row"><a class="early-card" href="https://store.steampowered.com/app/3849950/Barzakh_Star_Gardener/" target="_blank" rel="noopener noreferrer"><img src="/img/site/barzakh-cinematic.webp" alt="" loading="lazy"><span><b>Barzakh: Star Gardener</b><small>Atmospheric puzzle adventure</small></span><em>Steam page ↗</em></a><a class="early-card" href="https://store.steampowered.com/app/3411890/Truck_Up_Catch_Me_If_You_Can/" target="_blank" rel="noopener noreferrer"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3411890/library_hero.jpg" alt="" loading="lazy"><span><b>Truck Up: Catch Me If You Can</b><small>Vehicle combat survival</small></span><em>Steam page ↗</em></a></div></div></div>
+            </div>
+        </section>
+
+        <div class="gap" data-gap></div>
+
+        <section class="roadmap" id="roadmap">
+            <div class="wrap">
+                <div class="sec-head reveal"><h2 class="two-tone">Roadmap<span>The road to our destination.</span></h2><p>Drag and turn the map, click the stops.</p></div>
+                <div class="reveal"><div class="map3d" data-map="{&quot;route&quot;: [[-430, 250], [-330, 190], [-220, 200], [-110, 130], [0, 70], [110, 40], [220, -20], [300, -110], [380, -190], [440, -270]], &quot;roads&quot;: [{&quot;pts&quot;: [[-520, 290], [-430, 250], [-330, 190], [-220, 200], [-110, 130], [0, 70], [110, 40], [220, -20], [300, -110], [380, -190], [440, -270], [500, -340]], &quot;w&quot;: 15}, {&quot;pts&quot;: [[-520, -40], [-300, -20], [-60, -70], [160, -130], [520, -110]], &quot;w&quot;: 12}, {&quot;pts&quot;: [[-360, -340], [-280, -120], [-230, 60], [-200, 340]], &quot;w&quot;: 10}, {&quot;pts&quot;: [[40, -340], [70, -120], [110, 120], [90, 340]], &quot;w&quot;: 12}, {&quot;pts&quot;: [[-520, 330], [-160, 310], [200, 250], [520, 190]], &quot;w&quot;: 10}, {&quot;pts&quot;: [[250, -340], [330, -60], [390, 150], [420, 340]], &quot;w&quot;: 10}, {&quot;pts&quot;: [[-520, 120], [-300, 80], [-120, -10]], &quot;w&quot;: 8}, {&quot;pts&quot;: [[150, 340], [260, 120], [520, 60]], &quot;w&quot;: 8}, {&quot;pts&quot;: [[-470, -330], [-420, -150], [-500, 40]], &quot;w&quot;: 8}, {&quot;pts&quot;: [[-100, -340], [-140, -180], [-60, -70]], &quot;w&quot;: 8}, {&quot;pts&quot;: [[-20, 340], [-60, 200], [0, 70]], &quot;w&quot;: 8}, {&quot;pts&quot;: [[110, 40], [230, 70], [330, 30], [520, -20]], &quot;w&quot;: 8}], &quot;river&quot;: [[-600, -230], [-300, -205], [-80, -265], [180, -215], [420, -300], [620, -255]], &quot;parks&quot;: [[-140, 262, 70, 34], [240, 140, 58, 40], [-380, -250, 60, 34], [470, 260, 46, 50], [-420, 60, 44, 40], [130, -250, 70, 30], [-250, -110, 36, 30], [360, -250, 40, 28], [-40, 300, 40, 24], [480, -40, 34, 40]], &quot;downtown&quot;: [60, 10], &quot;focus&quot;: [-20, 0, 20], &quot;cam&quot;: [0, 760, 520], &quot;here&quot;: 0.22}">
+        <canvas aria-label="HAN roadmap"></canvas>
+        <div class="m-layer"><button type="button" class="m-pin start" data-t="0.0" data-stop='{"small": "Start", "title": "HAN Studio, Bursa", "text": "Our studio opened in Bursa.", "when": "Bursa", "step": "Stop 1 / 8"}' style="--c:#2f7bf5" aria-label="HAN Studio, Bursa"><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg></span><b>Studio opened<small>Bursa</small></b></button><button type="button" class="m-pin done" data-t="0.1" data-stop='{"small": "Done", "title": "Barzakh and Truck Up Steam pages", "text": "The Steam pages of our first two practice projects are live.", "when": "Done", "step": "Stop 2 / 8"}' style="--c:#30b45a" aria-label="Barzakh and Truck Up Steam pages"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><b>Steam pages<small>Done</small></b></button><button type="button" class="m-pin soon" data-t="0.27" data-stop='{"small": "Next", "title": "Steam Next Fest", "text": "The co-op polar game and the maze strategy game, together.", "when": "March 2027", "step": "Stop 3 / 8"}' style="--c:#ff9500" aria-label="Steam Next Fest"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><b>Steam Next Fest<small>March 2027</small></b></button><button type="button" class="m-pin soon" data-t="0.42" data-stop='{"small": "Next game", "title": "Erzurum Remastered", "text": "A realistic survival game set in Erzurum in the 2070s.", "when": "Date TBA", "step": "Stop 4 / 8"}' style="--c:#ff9500" aria-label="Erzurum Remastered"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><b>Erzurum Remastered<small>Date TBA</small></b></button><button type="button" class="m-pin soon" data-t="0.56" data-stop='{"small": "Next game", "title": "Space game", "text": "Name and details coming soon.", "when": "Summer 2027", "step": "Stop 5 / 8"}' style="--c:#ff9500" aria-label="Space game"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><b>Space game<small>Summer 2027</small></b></button><button type="button" class="m-pin next" data-t="0.7" data-stop='{"small": "Later", "title": "Company founded", "text": "HAN Interactive Entertainment becomes official.", "when": "Later", "step": "Stop 6 / 8"}' style="--c:#8e8e93" aria-label="Company founded"><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span><b>Company founded<small>Later</small></b></button><button type="button" class="m-pin next" data-t="0.85" data-stop='{"small": "Later", "title": "Office at Bilişim Vadisi", "text": "The studio&#39;s first office opens at Bilişim Vadisi.", "when": "Later", "step": "Stop 7 / 8"}' style="--c:#8e8e93" aria-label="Office at Bilişim Vadisi"><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span><b>Bilişim Vadisi office<small>Later</small></b></button><button type="button" class="m-pin goal on" data-t="1.0" data-stop='{"small": "Destination", "title": "A historical war game about Turkish history", "text": "The last stop on our roadmap.", "when": "Goal", "step": "Stop 8 / 8"}' style="--c:#ff3b30" aria-label="A historical war game about Turkish history"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/></svg></span><b>Destination<small>Goal</small></b></button><span class="m-here" title="You are here"><i></i></span></div>
+        <div class="m-badge">HAN Studio <span>→ Historical war game</span></div>
+        <div class="m-ctrl"><div><button type="button" data-zoom="in" aria-label="+">+</button><button type="button" data-zoom="out" aria-label="−">−</button></div><div><button type="button" data-reset aria-label="Re-center map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 4 9-4-2-4 2z" fill="currentColor"/><path d="M12 21v-6"/></svg></button></div></div>
+        <div class="m-card" aria-live="polite"><small data-c="small">Destination</small><strong data-c="title">A historical war game about Turkish history</strong><p data-c="text">The last stop on our roadmap.</p><div class="chips"><span data-c="state">Goal</span><span data-c="step">Stop 8 / 8</span></div></div>
+    </div></div>
+            </div>
+        </section>
+
+        <div class="gap" data-gap></div>
     </main>
 
-    <!-- Bottom Right Links Bar -->
-    <div class="origin-bottom-right-bar" aria-label="Studio links">
-        <a href="mailto:han23studio@gmail.com" class="origin-bottom-link">han23studio@gmail.com</a>
-        <span class="origin-bottom-sep" aria-hidden="true">/</span>
-        <a href="https://barzakh.emirhangungormez.com.tr/" target="_blank" rel="noopener noreferrer" class="origin-bottom-link">Barzakh</a>
-        <span class="origin-bottom-sep" aria-hidden="true">/</span>
-        <a href="https://store.steampowered.com/app/3411890/Truck_Up_Catch_Me_If_You_Can/" target="_blank" rel="noopener noreferrer" class="origin-bottom-link">Truck Up</a>
-        <span class="origin-bottom-sep" aria-hidden="true">/</span>
-        <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="origin-bottom-link">Fab</a>
-        <span class="origin-bottom-sep" aria-hidden="true">/</span>
-        <a href="../docs/" class="origin-bottom-link">Docs</a>
-        <span class="origin-bottom-sep" aria-hidden="true">/</span>
-        <a href="../" class="origin-bottom-link" title="Türkçe'ye Geç">TR</a>
+    <footer class="console-foot" id="contact">
+        <div class="wrap">
+            <div class="sec-head reveal"><h2 class="two-tone">What's in the disc?<span>The games we are making now.</span></h2><p>Click the disc; use the arrows to see the other games.</p></div>
+            <div class="foot-links"><span>©2026 HAN Interactive Entertainment · <a href="mailto:han23studio@gmail.com">han23studio@gmail.com</a></span><nav><a href="/en/games.html">Games</a><a href="/en/team.html">Team</a><a href="/en/pitch.html">Pitch</a><a href="/en/fab.html">Fab</a><a href="/docs/">Docs</a><a href="/en/privacy.html">Privacy</a><a href="/en/terms.html">Terms</a><a href="/">TR</a></nav></div>
+        </div>
+        <div class="console-stage">
+            <canvas id="console3d" class="blur-in" data-disc-json="{&quot;title&quot;: &quot;Co-op polar game&quot;, &quot;genre&quot;: &quot;Name coming soon · In design&quot;, &quot;when&quot;: &quot;Steam Next Fest · March 2027&quot;, &quot;colors&quot;: [&quot;#eef9ff&quot;, &quot;#8fd3ff&quot;, &quot;#2c6c9c&quot;], &quot;photo&quot;: &quot;https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Iceberg_in_the_Arctic_with_its_underside_exposed.jpg/960px-Iceberg_in_the_Arctic_with_its_underside_exposed.jpg&quot;, &quot;link&quot;: &quot;&quot;, &quot;linkLabel&quot;: &quot;&quot;}" aria-label="3D console"></canvas>
+            <div class="disc-tip" data-disc-tip>Click the disc</div>
+        </div>
+    </footer>
+
+    <div class="viewer" hidden role="dialog" aria-modal="true" aria-label="Disc viewer" data-discs="[{&quot;title&quot;: &quot;Co-op polar game&quot;, &quot;genre&quot;: &quot;Name coming soon · In design&quot;, &quot;when&quot;: &quot;Steam Next Fest · March 2027&quot;, &quot;colors&quot;: [&quot;#eef9ff&quot;, &quot;#8fd3ff&quot;, &quot;#2c6c9c&quot;], &quot;photo&quot;: &quot;https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Iceberg_in_the_Arctic_with_its_underside_exposed.jpg/960px-Iceberg_in_the_Arctic_with_its_underside_exposed.jpg&quot;, &quot;link&quot;: &quot;&quot;, &quot;linkLabel&quot;: &quot;&quot;}, {&quot;title&quot;: &quot;Maze strategy game&quot;, &quot;genre&quot;: &quot;Name coming soon&quot;, &quot;when&quot;: &quot;Steam Next Fest · March 2027&quot;, &quot;colors&quot;: [&quot;#d0ab78&quot;, &quot;#6e8f4c&quot;, &quot;#3a2a1c&quot;], &quot;photo&quot;: &quot;https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Hedge_maze_in_Parque_S%C3%A3o_Roque_da_Lameira_4.jpg/960px-Hedge_maze_in_Parque_S%C3%A3o_Roque_da_Lameira_4.jpg&quot;, &quot;link&quot;: &quot;&quot;, &quot;linkLabel&quot;: &quot;&quot;}, {&quot;title&quot;: &quot;Erzurum Remastered&quot;, &quot;genre&quot;: &quot;Survival · Erzurum in the 2070s&quot;, &quot;when&quot;: &quot;Date TBA&quot;, &quot;colors&quot;: [&quot;#e4ebf1&quot;, &quot;#8399b0&quot;, &quot;#2b3a4d&quot;], &quot;photo&quot;: &quot;https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Erzurum_and_Palandoken_Mount.jpg/960px-Erzurum_and_Palandoken_Mount.jpg&quot;, &quot;link&quot;: &quot;&quot;, &quot;linkLabel&quot;: &quot;&quot;}, {&quot;title&quot;: &quot;Space game&quot;, &quot;genre&quot;: &quot;Name coming soon&quot;, &quot;when&quot;: &quot;Summer 2027&quot;, &quot;colors&quot;: [&quot;#1a1f4a&quot;, &quot;#5b3fa6&quot;, &quot;#d36ad8&quot;], &quot;photo&quot;: &quot;https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Eta_Carinae_Nebula_1.jpg/960px-Eta_Carinae_Nebula_1.jpg&quot;, &quot;link&quot;: &quot;&quot;, &quot;linkLabel&quot;: &quot;&quot;}, {&quot;title&quot;: &quot;Barzakh: Star Gardener&quot;, &quot;genre&quot;: &quot;Atmospheric puzzle adventure&quot;, &quot;when&quot;: &quot;In development · Q1 2027&quot;, &quot;img&quot;: &quot;/img/site/barzakh-disc.webp&quot;, &quot;link&quot;: &quot;https://barzakh.emirhangungormez.com.tr/&quot;, &quot;linkLabel&quot;: &quot;Explore Barzakh&quot;}, {&quot;title&quot;: &quot;Truck Up: Catch Me If You Can&quot;, &quot;genre&quot;: &quot;Vehicle combat survival&quot;, &quot;when&quot;: &quot;Coming soon&quot;, &quot;img&quot;: &quot;https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3411890/library_600x900_2x.jpg&quot;, &quot;logo&quot;: &quot;/img/truck-up-logo.png&quot;, &quot;bg&quot;: &quot;#1b1e23&quot;, &quot;focusY&quot;: 0.3, &quot;link&quot;: &quot;https://store.steampowered.com/app/3411890/Truck_Up_Catch_Me_If_You_Can/&quot;, &quot;linkLabel&quot;: &quot;Steam page&quot;}]">
+        <div class="v-bg"></div>
+        <canvas></canvas>
+        <div class="v-ui">
+            <p class="v-hint">Drag to turn · ← → other disc · Esc to close</p>
+            <button type="button" class="v-close" aria-label="Close">×</button>
+            <button type="button" class="v-arrow v-prev" aria-label="Previous disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" class="v-arrow v-next" aria-label="Next disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+            <div class="v-info" aria-live="polite"><small data-v="when"></small><strong data-v="title"></strong><p data-v="genre"></p><a data-v="link" target="_blank" rel="noopener noreferrer"></a><div class="v-dots"></div></div>
+        </div>
     </div>
+
+    <script src="/site.js?v=12.8" defer></script>
+    <script type="module" src="/scenes.js?v=12.8"></script>
 </body>
 </html>

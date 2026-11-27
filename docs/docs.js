@@ -106,12 +106,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 title: 'Fab Products',
                 folders: [
                     {
-                        title: 'Guides & Integration',
+                        title: 'GraphKit',
                         items: [
-                            { title: 'Download & Setup', href: '/docs/fab/getting-started/' },
-                            { title: 'Unreal Engine 5', href: '/docs/fab/unreal-engine/' },
-                            { title: 'Unity Engine', href: '/docs/fab/unity/' },
-                            { title: 'Optimization Guide', href: '/docs/fab/optimization/' }
+                            { title: 'Overview', href: '/docs/fab/graphkit/' },
+                            { title: 'Cables', href: '/docs/fab/graphkit/cables/' },
+                            { title: 'Node Look', href: '/docs/fab/graphkit/nodes/' },
+                            { title: 'Format Graph', href: '/docs/fab/graphkit/format-graph/' },
+                            { title: 'Settings & Compatibility', href: '/docs/fab/graphkit/settings/' },
+                            { title: 'Changelog', href: '/docs/fab/graphkit/changelog/' }
                         ]
                     }
                 ],
@@ -156,12 +158,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 title: 'Fab Ürünleri',
                 folders: [
                     {
-                        title: 'Kılavuzlar & Entegrasyon',
+                        title: 'GraphKit',
                         items: [
-                            { title: 'İndirme ve Kurulum', href: '/docs/tr/fab/getting-started/' },
-                            { title: 'Unreal Engine 5', href: '/docs/tr/fab/unreal-engine/' },
-                            { title: 'Unity Motoru', href: '/docs/tr/fab/unity/' },
-                            { title: 'Optimizasyon Kılavuzu', href: '/docs/tr/fab/optimization/' }
+                            { title: 'Genel Bakış', href: '/docs/tr/fab/graphkit/' },
+                            { title: 'Kablolar', href: '/docs/tr/fab/graphkit/cables/' },
+                            { title: 'Node Görünümü', href: '/docs/tr/fab/graphkit/nodes/' },
+                            { title: 'Format Graph', href: '/docs/tr/fab/graphkit/format-graph/' },
+                            { title: 'Ayarlar ve Uyumluluk', href: '/docs/tr/fab/graphkit/settings/' },
+                            { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/graphkit/changelog/' }
                         ]
                     }
                 ],
@@ -219,10 +223,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (section.customLinks) {
                 section.customLinks.forEach(link => {
-                    html += `<a href="${link.href}" ${link.external ? 'target="_blank" rel="noopener noreferrer"' : ''} class="docs-sidebar-link" style="display: flex; justify-content: space-between; align-items: center;">`;
+                    html += `<a href="${link.href}" ${link.external ? 'target="_blank" rel="noopener noreferrer"' : ''} class="docs-sidebar-link">`;
                     html += `  <span>${link.title}</span>`;
                     if (link.badge) {
-                        html += `  <span style="font-size: 0.72rem; color: var(--text-muted); background: var(--bg-muted); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border-color);">${link.badge}</span>`;
+                        html += `  <span class="docs-sidebar-badge">${link.badge} ↗</span>`;
                     }
                     html += `</a>`;
                 });
@@ -310,10 +314,11 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'Canlı Blueprint Kodlayıcı (Playground)', desc: 'Panodan kopyalanan Unreal Engine blueprint kodlarını canlı grafik olarak render eden araç.', href: '/docs/tr/blueprint/sandbox/' },
         { title: 'Giriş & Vizyon', desc: 'Stüdyomuz, üretim felsefemiz ve dijital deneyimler.', href: '/docs/tr/intro/' },
         { title: 'Destek & İletişim', desc: 'Teknik destek, ortaklıklar ve doğrudan iletişim kanalları.', href: '/docs/tr/support/' },
-        { title: 'Fab: İndirme ve Kurulum', desc: 'Fab mağazasından ürünleri indirme ve projelere aktarma kılavuzu.', href: '/docs/tr/fab/getting-started/' },
-        { title: 'Fab: Unreal Engine 5 Entegrasyonu', desc: 'Nanite, Lumen, Virtual Texture ve Master Material kurulumları.', href: '/docs/tr/fab/unreal-engine/' },
-        { title: 'Fab: Unity Entegrasyonu', desc: 'URP ve HDRP materyal dönüşümleri ve Prefab entegrasyonu.', href: '/docs/tr/fab/unity/' },
-        { title: 'Fab: Optimizasyon Standartları', desc: 'Draw call, LOD, çarpışma (collision) ve doku paketleme standartları.', href: '/docs/tr/fab/optimization/' }
+        { title: 'GraphKit', desc: 'Unreal Engine graf editörleri için fizikli kablolar, modern node görünümü ve tek tuşla düzen.', href: '/docs/tr/fab/graphkit/' },
+        { title: 'GraphKit: Kablolar', desc: 'Fizikli kablolar, zip tie, Draw as One Cable ve RGB kablolar.', href: '/docs/tr/fab/graphkit/cables/' },
+        { title: 'GraphKit: Node Görünümü', desc: 'Modern node kartları, fonksiyon etiketleri, yorum stilleri.', href: '/docs/tr/fab/graphkit/nodes/' },
+        { title: 'GraphKit: Format Graph', desc: 'Shift + F ile grafı soldan sağa düzenleme.', href: '/docs/tr/fab/graphkit/format-graph/' },
+        { title: 'GraphKit: Ayarlar ve Uyumluluk', desc: 'Editor Preferences ayarları, UE 5.8, Windows.', href: '/docs/tr/fab/graphkit/settings/' }
     ] : [
         { title: 'Welcome', desc: 'Main hub for HAN Interactive Entertainment official documentation.', href: '/docs/' },
         { title: '100 Essential Blueprint Nodes (UE5)', desc: 'YouTube series: Unreal Engine 5 core blueprint nodes index and reference.', href: '/docs/blueprint/' },
@@ -326,10 +331,11 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'Live Blueprint Sandbox', desc: 'Interactive visualizer parsing UE clipboard text.', href: '/docs/blueprint/sandbox/' },
         { title: 'Introduction & Vision', desc: 'Studio overview, creative philosophy and digital experiences.', href: '/docs/intro/' },
         { title: 'Support & Inquiries', desc: 'Direct technical assistance, commercial licensing and partnerships.', href: '/docs/support/' },
-        { title: 'Fab: Download & Installation', desc: 'Step-by-step guide to acquiring and importing assets from Fab.', href: '/docs/fab/getting-started/' },
-        { title: 'Fab: Unreal Engine 5 Integration', desc: 'Nanite, Lumen, Virtual Textures and Master Material workflow.', href: '/docs/fab/unreal-engine/' },
-        { title: 'Fab: Unity Integration', desc: 'URP, HDRP pipelines and Shader Graph prefab workflow.', href: '/docs/fab/unity/' },
-        { title: 'Fab: Optimization & Guidelines', desc: 'Draw calls, LOD hierarchies, collision mesh and ORM packing standards.', href: '/docs/fab/optimization/' }
+        { title: 'GraphKit', desc: 'Physics cables, modern node look and one-key layout for Unreal Engine graph editors.', href: '/docs/fab/graphkit/' },
+        { title: 'GraphKit: Cables', desc: 'Physics cables, zip ties, Draw as One Cable and RGB cables.', href: '/docs/fab/graphkit/cables/' },
+        { title: 'GraphKit: Node Look', desc: 'Modern node cards, function badges, comment styles.', href: '/docs/fab/graphkit/nodes/' },
+        { title: 'GraphKit: Format Graph', desc: 'Arrange a graph from left to right with Shift + F.', href: '/docs/fab/graphkit/format-graph/' },
+        { title: 'GraphKit: Settings & Compatibility', desc: 'Editor Preferences settings, UE 5.8, Windows.', href: '/docs/fab/graphkit/settings/' }
     ];
 
     function openSearch() {
