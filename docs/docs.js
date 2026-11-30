@@ -115,6 +115,16 @@ document.addEventListener('DOMContentLoaded', () => {
                             { title: 'Settings & Compatibility', href: '/docs/fab/graphkit/settings/' },
                             { title: 'Changelog', href: '/docs/fab/graphkit/changelog/' }
                         ]
+                    },
+                    {
+                        title: 'BodycamKit',
+                        items: [
+                            { title: 'Overview', href: '/docs/fab/bodycamkit/' },
+                            { title: 'Setup', href: '/docs/fab/bodycamkit/setup/' },
+                            { title: 'Settings & Compatibility', href: '/docs/fab/bodycamkit/settings/' },
+                            { title: 'Blueprint & Console', href: '/docs/fab/bodycamkit/blueprint/' },
+                            { title: 'Changelog', href: '/docs/fab/bodycamkit/changelog/' }
+                        ]
                     }
                 ],
                 customLinks: [
@@ -166,6 +176,16 @@ document.addEventListener('DOMContentLoaded', () => {
                             { title: 'Format Graph', href: '/docs/tr/fab/graphkit/format-graph/' },
                             { title: 'Ayarlar ve Uyumluluk', href: '/docs/tr/fab/graphkit/settings/' },
                             { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/graphkit/changelog/' }
+                        ]
+                    },
+                    {
+                        title: 'BodycamKit',
+                        items: [
+                            { title: 'Genel Bakış', href: '/docs/tr/fab/bodycamkit/' },
+                            { title: 'Kurulum', href: '/docs/tr/fab/bodycamkit/setup/' },
+                            { title: 'Ayarlar ve Uyumluluk', href: '/docs/tr/fab/bodycamkit/settings/' },
+                            { title: 'Blueprint ve Konsol', href: '/docs/tr/fab/bodycamkit/blueprint/' },
+                            { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/bodycamkit/changelog/' }
                         ]
                     }
                 ],
@@ -318,7 +338,11 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'GraphKit: Kablolar', desc: 'Fizikli kablolar, zip tie, Draw as One Cable ve RGB kablolar.', href: '/docs/tr/fab/graphkit/cables/' },
         { title: 'GraphKit: Node Görünümü', desc: 'Modern node kartları, fonksiyon etiketleri, yorum stilleri.', href: '/docs/tr/fab/graphkit/nodes/' },
         { title: 'GraphKit: Format Graph', desc: 'Shift + F ile grafı soldan sağa düzenleme.', href: '/docs/tr/fab/graphkit/format-graph/' },
-        { title: 'GraphKit: Ayarlar ve Uyumluluk', desc: 'Editor Preferences ayarları, UE 5.8, Windows.', href: '/docs/tr/fab/graphkit/settings/' }
+        { title: 'GraphKit: Ayarlar ve Uyumluluk', desc: 'Editor Preferences ayarları, UE 5.8, Windows.', href: '/docs/tr/fab/graphkit/settings/' },
+        { title: 'BodycamKit', desc: 'Game Animation Sample için ücretsiz gerçek birinci şahıs bodycam plugin\'i.', href: '/docs/tr/fab/bodycamkit/' },
+        { title: 'BodycamKit: Kurulum', desc: 'Projeye eklenenler, görüş çözücü, kendi karakteriniz ve paketleme.', href: '/docs/tr/fab/bodycamkit/setup/' },
+        { title: 'BodycamKit: Ayarlar ve Uyumluluk', desc: 'Bileşen ayarları, proje ayarları, UE 5.8, Windows.', href: '/docs/tr/fab/bodycamkit/settings/' },
+        { title: 'BodycamKit: Blueprint ve Konsol', desc: 'Blueprint fonksiyonları, olaylar ve konsol komutları.', href: '/docs/tr/fab/bodycamkit/blueprint/' }
     ] : [
         { title: 'Welcome', desc: 'Main hub for HAN Interactive Entertainment official documentation.', href: '/docs/' },
         { title: '100 Essential Blueprint Nodes (UE5)', desc: 'YouTube series: Unreal Engine 5 core blueprint nodes index and reference.', href: '/docs/blueprint/' },
@@ -335,7 +359,11 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'GraphKit: Cables', desc: 'Physics cables, zip ties, Draw as One Cable and RGB cables.', href: '/docs/fab/graphkit/cables/' },
         { title: 'GraphKit: Node Look', desc: 'Modern node cards, function badges, comment styles.', href: '/docs/fab/graphkit/nodes/' },
         { title: 'GraphKit: Format Graph', desc: 'Arrange a graph from left to right with Shift + F.', href: '/docs/fab/graphkit/format-graph/' },
-        { title: 'GraphKit: Settings & Compatibility', desc: 'Editor Preferences settings, UE 5.8, Windows.', href: '/docs/fab/graphkit/settings/' }
+        { title: 'GraphKit: Settings & Compatibility', desc: 'Editor Preferences settings, UE 5.8, Windows.', href: '/docs/fab/graphkit/settings/' },
+        { title: 'BodycamKit', desc: 'Free true first person bodycam plugin for the Game Animation Sample.', href: '/docs/fab/bodycamkit/' },
+        { title: 'BodycamKit: Setup', desc: 'What it adds, the view solver, your own character and packaging.', href: '/docs/fab/bodycamkit/setup/' },
+        { title: 'BodycamKit: Settings & Compatibility', desc: 'Component settings, project settings, UE 5.8, Windows.', href: '/docs/fab/bodycamkit/settings/' },
+        { title: 'BodycamKit: Blueprint & Console', desc: 'Blueprint functions, events and console commands.', href: '/docs/fab/bodycamkit/blueprint/' }
     ];
 
     function openSearch() {

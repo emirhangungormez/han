@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BodycamKit: Ayarlar ve uyumluluk — HAN Dokümantasyon</title>
+    <meta name="description" content="BodycamKit bileşen ayarları, proje ayarları, uyumluluk ve sınırlar.">
+    <meta name="author" content="HAN">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://han.emirhangungormez.com.tr/docs/tr/fab/bodycamkit/settings/">
+    <link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/bodycamkit/settings/">
+    <link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/bodycamkit/settings/">
+    <link rel="alternate" hreflang="x-default" href="https://han.emirhangungormez.com.tr/docs/fab/bodycamkit/settings/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="HAN">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:url" content="https://han.emirhangungormez.com.tr/docs/tr/fab/bodycamkit/settings/">
+    <meta property="og:title" content="BodycamKit: Ayarlar ve uyumluluk — HAN Dokümantasyon">
+    <meta property="og:description" content="BodycamKit bileşen ayarları, proje ayarları, uyumluluk ve sınırlar.">
+    <meta property="og:image" content="https://han.emirhangungormez.com.tr/img/docs/bodycamkit/cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@emirhangngrmz">
+    <meta name="twitter:title" content="BodycamKit: Ayarlar ve uyumluluk — HAN Dokümantasyon">
+    <meta name="twitter:description" content="BodycamKit bileşen ayarları, proje ayarları, uyumluluk ve sınırlar.">
+    <meta name="twitter:image" content="https://han.emirhangungormez.com.tr/img/docs/bodycamkit/cover.jpg">
+    <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+    <link rel="stylesheet" href="/docs/style.css?v=13.1">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "TechArticle", "headline": "BodycamKit: Ayarlar ve uyumluluk — HAN Dokümantasyon", "description": "BodycamKit bileşen ayarları, proje ayarları, uyumluluk ve sınırlar.", "inLanguage": "tr", "url": "https://han.emirhangungormez.com.tr/docs/tr/fab/bodycamkit/settings/", "about": {"@type": "SoftwareApplication", "name": "BodycamKit", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://www.fab.com/sellers/Han%20Interactive%20Entertaiment"}, "publisher": {"@type": "Organization", "name": "HAN", "url": "https://han.emirhangungormez.com.tr/"}}
+    </script>
+</head>
+<body>
+    <!-- Üst Başlık (Header) -->
+    <header class="docs-header">
+        <div class="docs-header-left">
+            <a href="/" class="docs-brand" aria-label="HAN Interactive Entertainment">
+                <img src="/img/logo.svg" alt="HAN" class="docs-brand-logo">
+            </a>
+
+            <nav class="docs-nav-links">
+                <a href="/docs/tr/" class="docs-nav-link active">Dokümantasyon</a>
+                <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-nav-link">Fab Mağazası</a>
+                <a href="/docs/tr/support/" class="docs-nav-link">Destek</a>
+            </nav>
+        </div>
+
+        <div class="docs-header-center">
+            <button type="button" class="docs-search-btn" aria-label="Dokümanlarda ara">
+                <div class="docs-search-btn-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <span>Dokümanlarda ara...</span>
+                </div>
+                <span class="docs-kbd">⌘K</span>
+            </button>
+        </div>
+
+        <div class="docs-header-right">
+            <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-btn-fab">
+                <span>Fab Mağazası</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+            </a>
+            <button type="button" class="docs-menu-toggle" aria-label="Menüyü Aç/Kapat">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Ana Çatı -->
+    <div class="docs-shell">
+        <!-- Sol Kenar Menüsü -->
+        <aside class="docs-sidebar">
+                        <div class="docs-sidebar-top">
+                <!-- Section 1: Dokümantasyon -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">Dokümantasyon</div>
+                    <a href="/docs/tr/" class="docs-sidebar-link">Giriş</a>
+                    <a href="/docs/tr/intro/" class="docs-sidebar-link">Stüdyo &amp; Vizyon</a>
+                    <a href="/docs/tr/support/" class="docs-sidebar-link active">Destek &amp; İletişim</a>
+                </div>
+
+                <!-- Section 2: YouTube Serileri -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">YouTube Serileri</div>
+                    <div class="docs-sidebar-folder">
+                        <div class="docs-sidebar-folder-title">
+                            <span>100 Temel Blueprint Node</span>
+                            <span class="docs-sidebar-chevron"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+                        </div>
+                        <div class="docs-sidebar-nested">
+                            <a href="/docs/tr/blueprint/" class="docs-sidebar-link">Genel Bakış (İndeks)</a>
+                            <a href="/docs/tr/blueprint/flow-control/branch/" class="docs-sidebar-link">01. Branch</a>
+                            <a href="/docs/tr/blueprint/flow-control/sequence/" class="docs-sidebar-link">02. Sequence</a>
+                            <a href="/docs/tr/blueprint/flow-control/do-once/" class="docs-sidebar-link">03. Do Once</a>
+                            <a href="/docs/tr/blueprint/timers/delay/" class="docs-sidebar-link">04. Delay</a>
+                            <a href="/docs/tr/blueprint/flow-control/do-n/" class="docs-sidebar-link">05. Do N</a>
+                            <a href="/docs/tr/blueprint/flow-control/gate/" class="docs-sidebar-link">06. Gate</a>
+                            <a href="/docs/tr/blueprint/sandbox/" class="docs-sidebar-link">Blueprint Kodlayıcı</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Fab Ürünleri -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">Fab Ürünleri</div>
+                    <div class="docs-sidebar-folder">
+                        <div class="docs-sidebar-folder-title">
+                            <span>Kılavuzlar &amp; Entegrasyon</span>
+                            <span class="docs-sidebar-chevron"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+                        </div>
+                        <div class="docs-sidebar-nested">
+                            <a href="/docs/tr/fab/getting-started/" class="docs-sidebar-link">İndirme ve Kurulum</a>
+                            <a href="/docs/tr/fab/unreal-engine/" class="docs-sidebar-link">Unreal Engine 5</a>
+                            <a href="/docs/tr/fab/unity/" class="docs-sidebar-link">Unity Motoru</a>
+                            <a href="/docs/tr/fab/optimization/" class="docs-sidebar-link">Optimizasyon Kılavuzu</a>
+                        </div>
+                    </div>
+                    <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-sidebar-link" style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>Fab Mağazası</span>
+                        <span style="font-size: 0.72rem; color: var(--text-muted); background: var(--bg-muted); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border-color);">Mağaza</span>
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- Alt Dil ve Tema Menüsü -->
+                                    <!-- Sidebar Footer -->
+                        <!-- Sidebar Footer -->
+            <div class="docs-sidebar-footer">
+                <div class="docs-theme-toggle-pill" role="radiogroup" aria-label="Tema seçici">
+                    <button type="button" class="docs-theme-btn" data-theme="system" title="Sistem">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </button>
+                    <button type="button" class="docs-theme-btn active" data-theme="light" title="Açık">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    </button>
+                    <button type="button" class="docs-theme-btn" data-theme="dark" title="Koyu">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </button>
+                </div>
+
+                <div class="docs-lang-wrap">
+                    <div class="docs-lang-pill" role="button" aria-haspopup="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        <span>Türkçe</span>
+                    </div>
+                    <div class="docs-lang-dropdown">
+                        <a href="/docs/fab/bodycamkit/settings/" class="docs-lang-option"><span>English</span></a>
+                        <a href="/docs/tr/fab/bodycamkit/settings/" class="docs-lang-option active"><span>Türkçe</span></a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Ana İçerik -->
+        <main class="docs-main">
+            <article class="docs-article">
+                <div class="docs-breadcrumb">
+                    <a href="/">Ana Sayfa</a>
+                    <span>/</span>
+                    <a href="/docs/tr/">Dokümanlar</a>
+                    <span>/</span>
+                    <span>Fab Ürünleri</span>
+                    <span>/</span>
+                    <a href="/docs/tr/fab/bodycamkit/">BodycamKit</a>
+                    <span>/</span>
+                    <span>Ayarlar ve uyumluluk</span>
+                </div>
+                <div class="pk-bar">
+                    <div class="pk-id"><span class="pk-logo">BK</span><div><b>BodycamKit</b><small>Unreal Engine 5.8 · Windows · Kod plugin&#x27;i · Ücretsiz</small></div></div>
+                    <a class="pk-buy" href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer">Fab'de al ↗</a>
+                </div>
+                <nav class="pk-tabs"><a href="/docs/tr/fab/bodycamkit/">Genel Bakış</a><a href="/docs/tr/fab/bodycamkit/setup/">Kurulum</a><a href="/docs/tr/fab/bodycamkit/settings/" class="active">Ayarlar ve uyumluluk</a><a href="/docs/tr/fab/bodycamkit/blueprint/">Blueprint ve konsol</a><a href="/docs/tr/fab/bodycamkit/changelog/">Değişiklik günlüğü</a></nav>
+                <h1 id="top" class="docs-title">Ayarlar ve uyumluluk</h1>
+                <p class="docs-lead">Kamera değerleri <b>Bodycam Kit Component</b> üzerindedir; plugin genelindeki seçenekler <code>Project Settings → Plugins → Bodycam Kit</code> altındadır.</p>
+                <div class="docs-content">
+<h2 id="bilesen">Bileşen ayarları</h2>
+<figure class="docs-figure pk-shot"><img src="/img/docs/bodycamkit/settings.jpg" alt="Tek bileşende 83 ayar." loading="lazy" width="1600" height="900"><figcaption class="docs-figcaption">Tek bileşende 83 ayar.</figcaption></figure><table class="pk-table"><thead><tr><th>Grup</th><th>Neleri değiştirebilirsiniz</th><th>Ayar</th></tr></thead><tbody>
+<tr><th>First Person</th><td>Baş ve boyun kemikleri, göz konumu, eğim sınırları, yerinde dönüş, kamera çarpışması, yakın kırpma</td><td>24</td></tr>
+<tr><th>Camera Motion</th><td>Bakış gecikmesi, dönüşte yatma, adım sallanması, nefes, titreme, iniş çöküşü, sarsıntılar</td><td>23</td></tr>
+<tr><th>Lens</th><td>Görüş açısı, balık gözü, kenar bulanıklığı, vinyet, renk saçılması, bloom, film greni</td><td>19</td></tr>
+<tr><th>Flashlight</th><td>Yoğunluk, menzil, koni açıları, izleme hızı, ses</td><td>6</td></tr>
+<tr><th>Input</th><td>Birinci şahıs, bodycam görünümü, fener ve yakınlaştırma tuşları ya da kendi girdiniz</td><td>5</td></tr>
+<tr><th>Head Lock</th><td>Kameranın başa kilitlenmesi, yatma takibi, en büyük sapma</td><td>4</td></tr>
+<tr><th>Zoom</th><td>Yakınlaştırma miktarı ve hızı</td><td>2</td></tr>
+</tbody></table>
+<h2 id="varsayilanlar">Varsayılanları değiştirme</h2>
+<ol class="pk-steps">
+<li><b>Bir Blueprint oluşturun.</b> Üst sınıfı <b>Bodycam Kit Component</b> olan bir Blueprint oluşturun ve sınıf varsayılanlarını düzenleyin.</li>
+<li><b>Seçin.</b> <code>Project Settings → Plugins → Bodycam Kit → Component Class</code> ayarında onu seçin.</li>
+</ol>
+<p>Ya da <b>Auto Attach To Local Player</b> ayarını kapatıp bileşeni karakter Blueprint'inize kendiniz ekleyin.</p>
+<h2 id="proje-ayarlari">Proje ayarları</h2>
+<table class="pk-table"><tbody>
+<tr><th>Auto Attach To Local Player</th><td>Oyun sırasında bileşeni yerel olarak kontrol edilen her pawn'a ekler. Zaten bileşeni olan pawn'a dokunmaz.</td></tr>
+<tr><th>Component Class</th><td>Otomatik eklemenin kullandığı bileşen sınıfı. Boş bırakılırsa yerel varsayılanlar kullanılır.</td></tr>
+<tr><th>Lens Material</th><td>Kendi lens materyali olmayan bileşenler için lens post process materyali.</td></tr>
+<tr><th>First Person Anim BP</th><td>Kendi Anim Blueprint'i olmayan bileşenler için görüş çözücülü post process Anim Blueprint.</td></tr>
+<tr><th>Auto Build Assets</th><td>İki varlık yoksa editör açılışında oluşturur.</td></tr>
+<tr><th>Character Mesh</th><td>Birinci şahıs Anim Blueprint'inin oluşturulduğu mesh. Varsayılan: Game Animation Sample mankeni.</td></tr>
+<tr><th>Add Built Assets To Always Cook</th><td>Varlık klasörünü paketleme listesine ekler; paketlenmiş oyun onları içerir.</td></tr>
+</tbody></table>
+<h2 id="uyumluluk">Uyumluluk</h2>
+<table class="pk-table"><tbody>
+<tr><th>Unreal Engine</th><td>5.8</td></tr>
+<tr><th>Platform</th><td>Windows 64-bit</td></tr>
+<tr><th>Pawn'lar</th><td>Character ve Mover</td></tr>
+<tr><th>Test edildiği karakter</th><td>Game Animation Sample mankeni</td></tr>
+<tr><th>Tür</th><td>Kod plugin'i, C++ kaynağı dahil</td></tr>
+<tr><th>Ağ replikasyonu</th><td>Yok</td></tr>
+</tbody></table><p>macOS, Linux, diğer motor sürümleri ve diğer iskeletler test edilmedi.</p>
+<h2 id="bilinmesi-gerekenler">Bilinmesi gerekenler</h2>
+<ul>
+<li>Arayüz, silah, karakter ya da animasyon dahil değildir. Zaten sahip olduğunuz bir karakter için kameradır.</li>
+<li>Her şey sahibi olan oyuncuya yereldir. Diğer oyuncular fenerinizi ya da görüş çözücünün baş dönüşünü görmez.</li>
+<li>Birinci şahısta plugin yakın kırpma düzlemini ve <code>r.Upscale.Panini.D</code> (balık gözü) değerini değiştirir, birinci şahıstan çıkınca ikisini geri yükler.</li>
+<li>Birinci şahısta boynu gizlenmiş bir gövde kopyası görürsünüz; kamera yakanın içini görmez. Kendi kodunuzun gövdeye taktığı mesh'ler kopyalanmaz; onlara ihtiyacınız varsa <b>Hide Neck For Owner</b> ayarını kapatın.</li>
+</ul>
+                </div>
+                <div class="docs-pagination"><a href="/docs/tr/fab/bodycamkit/setup/" class="docs-page-nav-card"><span class="docs-page-nav-sub">Önceki</span><span class="docs-page-nav-title">← Kurulum</span></a><a href="/docs/tr/fab/bodycamkit/blueprint/" class="docs-page-nav-card" style="text-align: right;"><span class="docs-page-nav-sub">Sonraki</span><span class="docs-page-nav-title">Blueprint ve konsol →</span></a></div>
+            </article>
+        </main>
+
+        <!-- Sayfa İçi Başlık Takibi -->
+        <aside class="docs-toc">
+            <div class="docs-toc-title">Bu Sayfada</div>
+            <ul class="docs-toc-list">
+                <li><a href="#bilesen" class="docs-toc-link active">Bileşen ayarları</a></li>
+                <li><a href="#varsayilanlar" class="docs-toc-link">Varsayılanları değiştirme</a></li>
+                <li><a href="#proje-ayarlari" class="docs-toc-link">Proje ayarları</a></li>
+                <li><a href="#uyumluluk" class="docs-toc-link">Uyumluluk</a></li>
+                <li><a href="#bilinmesi-gerekenler" class="docs-toc-link">Bilinmesi gerekenler</a></li>
+            </ul>
+            <div class="docs-toc-actions">
+                <button type="button" class="docs-copy-page-btn" aria-label="Bu Sayfayı Kopyala">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <span>Bu Sayfayı Kopyala</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Arama Modalı -->
+    <div class="docs-modal-backdrop" aria-hidden="true">
+        <div class="docs-search-modal" role="dialog" aria-modal="true">
+            <div class="docs-modal-input-wrap">
+                <svg class="docs-modal-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" class="docs-modal-input" placeholder="Dokümanlarda ara..." aria-label="Ara">
+                <span class="docs-kbd">ESC</span>
+            </div>
+            <div class="docs-modal-results"></div>
+        </div>
+    </div>
+
+    <script src="/docs/docs.js?v=13.0"></script>
+    <!-- Search Modal -->
+    <div class="docs-modal-backdrop" id="docs-search-modal">
+        <div class="docs-search-modal">
+            <div class="docs-modal-input-wrap">
+                <svg class="docs-modal-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" class="docs-modal-input" placeholder="Dokümanlarda ara..." aria-label="Arama sorgusu">
+                <span class="docs-kbd">ESC</span>
+            </div>
+            <div class="docs-modal-results">
+                <!-- Injected by docs.js -->
+            </div>
+        </div>
+    </div>
+</body>
+</html>
