@@ -125,6 +125,15 @@ document.addEventListener('DOMContentLoaded', () => {
                             { title: 'Blueprint & Console', href: '/docs/fab/bodycamkit/blueprint/' },
                             { title: 'Changelog', href: '/docs/fab/bodycamkit/changelog/' }
                         ]
+                    },
+                    {
+                        title: 'Blood for GASP',
+                        items: [
+                            { title: 'Overview', href: '/docs/fab/bloodforgasp/' },
+                            { title: 'Setup', href: '/docs/fab/bloodforgasp/setup/' },
+                            { title: 'Settings & Console', href: '/docs/fab/bloodforgasp/settings/' },
+                            { title: 'Changelog', href: '/docs/fab/bloodforgasp/changelog/' }
+                        ]
                     }
                 ],
                 customLinks: [
@@ -186,6 +195,15 @@ document.addEventListener('DOMContentLoaded', () => {
                             { title: 'Ayarlar ve Uyumluluk', href: '/docs/tr/fab/bodycamkit/settings/' },
                             { title: 'Blueprint ve Konsol', href: '/docs/tr/fab/bodycamkit/blueprint/' },
                             { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/bodycamkit/changelog/' }
+                        ]
+                    },
+                    {
+                        title: 'Blood for GASP',
+                        items: [
+                            { title: 'Genel Bakış', href: '/docs/tr/fab/bloodforgasp/' },
+                            { title: 'Kurulum', href: '/docs/tr/fab/bloodforgasp/setup/' },
+                            { title: 'Ayarlar ve Konsol', href: '/docs/tr/fab/bloodforgasp/settings/' },
+                            { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/bloodforgasp/changelog/' }
                         ]
                     }
                 ],
@@ -342,7 +360,10 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'BodycamKit', desc: 'Game Animation Sample için ücretsiz gerçek birinci şahıs bodycam plugin\'i.', href: '/docs/tr/fab/bodycamkit/' },
         { title: 'BodycamKit: Kurulum', desc: 'Projeye eklenenler, görüş çözücü, kendi karakteriniz ve paketleme.', href: '/docs/tr/fab/bodycamkit/setup/' },
         { title: 'BodycamKit: Ayarlar ve Uyumluluk', desc: 'Bileşen ayarları, proje ayarları, UE 5.8, Windows.', href: '/docs/tr/fab/bodycamkit/settings/' },
-        { title: 'BodycamKit: Blueprint ve Konsol', desc: 'Blueprint fonksiyonları, olaylar ve konsol komutları.', href: '/docs/tr/fab/bodycamkit/blueprint/' }
+        { title: 'BodycamKit: Blueprint ve Konsol', desc: 'Blueprint fonksiyonları, olaylar ve konsol komutları.', href: '/docs/tr/fab/bodycamkit/blueprint/' },
+        { title: 'Blood for GASP', desc: 'Game Animation Sample için mermi kanı: yara fışkırması, damlalar, lekeler, kanama ve kan gölü.', href: '/docs/tr/fab/bloodforgasp/' },
+        { title: 'Blood for GASP: Kurulum', desc: 'Kurulum, nokta hasarı ve GASP atışına bağlama.', href: '/docs/tr/fab/bloodforgasp/setup/' },
+        { title: 'Blood for GASP: Ayarlar ve Konsol', desc: 'Bileşen ayarları, konsol değişkenleri, içerik ve uyumluluk.', href: '/docs/tr/fab/bloodforgasp/settings/' }
     ] : [
         { title: 'Welcome', desc: 'Main hub for HAN Interactive Entertainment official documentation.', href: '/docs/' },
         { title: '100 Essential Blueprint Nodes (UE5)', desc: 'YouTube series: Unreal Engine 5 core blueprint nodes index and reference.', href: '/docs/blueprint/' },
@@ -363,7 +384,10 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'BodycamKit', desc: 'Free true first person bodycam plugin for the Game Animation Sample.', href: '/docs/fab/bodycamkit/' },
         { title: 'BodycamKit: Setup', desc: 'What it adds, the view solver, your own character and packaging.', href: '/docs/fab/bodycamkit/setup/' },
         { title: 'BodycamKit: Settings & Compatibility', desc: 'Component settings, project settings, UE 5.8, Windows.', href: '/docs/fab/bodycamkit/settings/' },
-        { title: 'BodycamKit: Blueprint & Console', desc: 'Blueprint functions, events and console commands.', href: '/docs/fab/bodycamkit/blueprint/' }
+        { title: 'BodycamKit: Blueprint & Console', desc: 'Blueprint functions, events and console commands.', href: '/docs/fab/bodycamkit/blueprint/' },
+        { title: 'Blood for GASP', desc: 'Bullet blood for the Game Animation Sample: wound sprays, droplets, splats, bleeding and pools.', href: '/docs/fab/bloodforgasp/' },
+        { title: 'Blood for GASP: Setup', desc: 'Installing, point damage and connecting the GASP shot.', href: '/docs/fab/bloodforgasp/setup/' },
+        { title: 'Blood for GASP: Settings & Console', desc: 'Component settings, console variables, content and compatibility.', href: '/docs/fab/bloodforgasp/settings/' }
     ];
 
     function openSearch() {
