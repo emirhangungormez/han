@@ -462,4 +462,84 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/moverbodycam/" />
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/tr/fab/moverbodycam/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/moverbodycam/" />
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/setup/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/setup/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/moverbodycam/setup/" />
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/tr/fab/moverbodycam/setup/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/setup/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/moverbodycam/setup/" />
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/controls/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/controls/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/moverbodycam/controls/" />
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/tr/fab/moverbodycam/controls/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/controls/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/moverbodycam/controls/" />
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/classes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/classes/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/moverbodycam/classes/" />
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/tr/fab/moverbodycam/classes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/classes/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/moverbodycam/classes/" />
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/changelog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/changelog/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/moverbodycam/changelog/" />
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/tr/fab/moverbodycam/changelog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/changelog/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/moverbodycam/changelog/" />
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mover Bodycam Shooter Kit: Setup — HAN Documentation</title>
+    <meta name="description" content="Installing the Mover Bodycam Shooter Kit, its requirements, and common tasks: weapons, pickups, attachments, NPCs and languages.">
+    <meta name="author" content="HAN">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/setup/">
+    <link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/setup/">
+    <link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/moverbodycam/setup/">
+    <link rel="alternate" hreflang="x-default" href="https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/setup/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="HAN">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/setup/">
+    <meta property="og:title" content="Mover Bodycam Shooter Kit: Setup — HAN Documentation">
+    <meta property="og:description" content="Installing the Mover Bodycam Shooter Kit, its requirements, and common tasks: weapons, pickups, attachments, NPCs and languages.">
+    <meta property="og:image" content="https://han.emirhangungormez.com.tr/img/docs/moverbodycam/cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@emirhangngrmz">
+    <meta name="twitter:title" content="Mover Bodycam Shooter Kit: Setup — HAN Documentation">
+    <meta name="twitter:description" content="Installing the Mover Bodycam Shooter Kit, its requirements, and common tasks: weapons, pickups, attachments, NPCs and languages.">
+    <meta name="twitter:image" content="https://han.emirhangungormez.com.tr/img/docs/moverbodycam/cover.jpg">
+    <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+    <link rel="stylesheet" href="/docs/style.css?v=13.1">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "TechArticle", "headline": "Mover Bodycam Shooter Kit: Setup — HAN Documentation", "description": "Installing the Mover Bodycam Shooter Kit, its requirements, and common tasks: weapons, pickups, attachments, NPCs and languages.", "inLanguage": "en", "url": "https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/setup/", "about": {"@type": "SoftwareApplication", "name": "Mover Bodycam Shooter Kit", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows", "url": "https://www.fab.com/sellers/Han%20Interactive%20Entertaiment"}, "publisher": {"@type": "Organization", "name": "HAN", "url": "https://han.emirhangungormez.com.tr/"}}
+    </script>
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="docs-header">
+        <div class="docs-header-left">
+            <a href="/" class="docs-brand" aria-label="HAN Interactive Entertainment">
+                <img src="/img/logo.svg" alt="HAN" class="docs-brand-logo">
+            </a>
+
+            <nav class="docs-nav-links">
+                <a href="/docs/" class="docs-nav-link active">Documentation</a>
+                <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-nav-link">Fab Store</a>
+                <a href="/docs/support/" class="docs-nav-link">Support</a>
+            </nav>
+        </div>
+
+        <div class="docs-header-center">
+            <button type="button" class="docs-search-btn" aria-label="Search documentation">
+                <div class="docs-search-btn-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <span>Search documentation...</span>
+                </div>
+                <span class="docs-kbd">⌘K</span>
+            </button>
+        </div>
+
+        <div class="docs-header-right">
+            <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-btn-fab">
+                <span>Fab Store</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+            </a>
+            <button type="button" class="docs-menu-toggle" aria-label="Toggle Menu">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Shell -->
+    <div class="docs-shell">
+        <!-- Sidebar Navigation -->
+        <aside class="docs-sidebar">
+                                    <div class="docs-sidebar-top">
+                <!-- Section 1: Documentation -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">Documentation</div>
+                    <a href="/docs/" class="docs-sidebar-link">Welcome</a>
+                    <a href="/docs/intro/" class="docs-sidebar-link">Studio &amp; Vision</a>
+                    <a href="/docs/support/" class="docs-sidebar-link active">Support &amp; Inquiries</a>
+                </div>
+
+                <!-- Section 2: YouTube Series -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">YouTube Series</div>
+                    <div class="docs-sidebar-folder">
+                        <div class="docs-sidebar-folder-title">
+                            <span>100 Essential Blueprint Nodes</span>
+                            <span class="docs-sidebar-chevron"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+                        </div>
+                        <div class="docs-sidebar-nested">
+                            <a href="/docs/blueprint/" class="docs-sidebar-link">Overview (Index)</a>
+                            <a href="/docs/blueprint/flow-control/branch/" class="docs-sidebar-link">01. Branch</a>
+                            <a href="/docs/blueprint/flow-control/sequence/" class="docs-sidebar-link">02. Sequence</a>
+                            <a href="/docs/blueprint/flow-control/do-once/" class="docs-sidebar-link">03. Do Once</a>
+                            <a href="/docs/blueprint/timers/delay/" class="docs-sidebar-link">04. Delay</a>
+                            <a href="/docs/blueprint/flow-control/do-n/" class="docs-sidebar-link">05. Do N</a>
+                            <a href="/docs/blueprint/flow-control/gate/" class="docs-sidebar-link">06. Gate</a>
+                            <a href="/docs/blueprint/sandbox/" class="docs-sidebar-link">Blueprint Encoder</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Fab Products -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">Fab Products</div>
+                    <div class="docs-sidebar-folder">
+                        <div class="docs-sidebar-folder-title">
+                            <span>Guides &amp; Integration</span>
+                            <span class="docs-sidebar-chevron"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+                        </div>
+                        <div class="docs-sidebar-nested">
+                            <a href="/docs/fab/getting-started/" class="docs-sidebar-link">Download &amp; Setup</a>
+                            <a href="/docs/fab/unreal-engine/" class="docs-sidebar-link">Unreal Engine 5</a>
+                            <a href="/docs/fab/unity/" class="docs-sidebar-link">Unity Engine</a>
+                            <a href="/docs/fab/optimization/" class="docs-sidebar-link">Optimization Guide</a>
+                        </div>
+                    </div>
+                    <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-sidebar-link" style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>Fab Store</span>
+                        <span style="font-size: 0.72rem; color: var(--text-muted); background: var(--bg-muted); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border-color);">Store</span>
+                    </a>
+                </div>
+            </div>
+
+
+<!-- Sidebar Footer -->
+                        <!-- Sidebar Footer -->
+            <div class="docs-sidebar-footer">
+                <div class="docs-theme-toggle-pill" role="radiogroup" aria-label="Theme selector">
+                    <button type="button" class="docs-theme-btn" data-theme="system" title="System">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </button>
+                    <button type="button" class="docs-theme-btn active" data-theme="light" title="Light">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    </button>
+                    <button type="button" class="docs-theme-btn" data-theme="dark" title="Dark">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </button>
+                </div>
+
+                <div class="docs-lang-wrap">
+                    <div class="docs-lang-pill" role="button" aria-haspopup="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        <span>English</span>
+                    </div>
+                    <div class="docs-lang-dropdown">
+                        <a href="/docs/fab/moverbodycam/setup/" class="docs-lang-option active"><span>English</span></a>
+                        <a href="/docs/tr/fab/moverbodycam/setup/" class="docs-lang-option"><span>Türkçe</span></a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="docs-main">
+            <article class="docs-article">
+                <div class="docs-breadcrumb">
+                    <a href="/en/">Home</a>
+                    <span>/</span>
+                    <a href="/docs/">Docs</a>
+                    <span>/</span>
+                    <span>Fab Products</span>
+                    <span>/</span>
+                    <span>Mover Bodycam Shooter Kit</span>
+                </div>
+                <div class="pk-bar">
+                    <div class="pk-id"><span class="pk-logo">MB</span><div><b>Mover Bodycam Shooter Kit</b><small>Unreal Engine 5.8 · Windows · Code plugin</small></div></div>
+                    <a class="pk-buy" href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer">Get on Fab ↗</a>
+                </div>
+                <nav class="pk-tabs"><a href="/docs/fab/moverbodycam/">Overview</a><a href="/docs/fab/moverbodycam/setup/" class="active">Setup</a><a href="/docs/fab/moverbodycam/controls/">Controls</a><a href="/docs/fab/moverbodycam/classes/">Classes & console</a><a href="/docs/fab/moverbodycam/changelog/">Changelog</a></nav>
+                <h1 id="top" class="docs-title">Mover Bodycam Shooter Kit: Setup</h1>
+                <p class="docs-lead">Requirements, installing, and the common tasks: adding a weapon, placing pickups, attachments, NPCs and languages.</p>
+                <div class="docs-content">
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>Unreal Engine 5.8, Windows.</li>
+<li>A character that moves with the <b>Mover</b> plugin and uses the UEFN mannequin skeleton (the Game Animation Sample characters do). Characters on the Character Movement Component work for the NPC side.</li>
+<li>Engine plugins (enabled by the kit): Mover, Enhanced Input, Niagara, Animation Warping. Epic marks Mover as experimental.</li>
+</ul>
+<h2 id="install">Installing</h2>
+<ol class="pk-steps">
+<li>Close the editor.</li>
+<li>Copy <code>MoverBodycam</code> into your project's <code>Plugins</code> folder (create it if needed).</li>
+<li>Open the project. If it asks to rebuild the modules, answer <b>Yes</b>.</li>
+<li>Check <b>Edit → Plugins</b>: <i>Mover Bodycam Shooter Kit</i> is enabled.</li>
+<li>Press <b>Play</b>. The player character gets the bodycam, weapon, inventory and interaction components when it is possessed; every AI pawn gets the blood component.</li>
+</ol>
+<p>To turn the kit off for a session: <code>bodycam.Enable 0</code>.</p>
+<h2 id="weapon">Add a weapon</h2>
+<ol class="pk-steps">
+<li>Duplicate <code>BP_Weapon_Rifle02</code> (or <code>BP_Weapon_Pistol02</code>) in <code>MoverBodycam Content/Weapons</code>.</li>
+<li>In <i>Class Defaults → Weapon</i>, set the model, its parts, sounds, rate of fire, damage, recoil and spray.</li>
+<li>Drop it in a level, or equip it from the console: <code>bodycam.Equip &lt;Name&gt;</code> (the Blueprint's name without <code>BP_Weapon_</code>).</li>
+</ol>
+<p>The weapon's mesh origin is the grip. Sockets named <code>Muzzle</code>, and the rear and front sight sockets, are found by name.</p>
+<h2 id="pickups">Place pickups</h2>
+<p>Drag a <code>BodycamPickup</code> into the level and set its <i>Data → Id</i> (<code>Mag_Rifle</code>, <code>Mag_Pistol</code>, <code>Vest</code>, <code>Knife</code>, <code>CameraBattery</code>, <code>Case</code>…). For an ammo case, fill <i>Contents</i> with the ids and counts it holds.</p>
+<h2 id="attachments">Attachments</h2>
+<figure class="docs-figure pk-shot"><img src="/img/docs/moverbodycam/attachments.jpg" alt="A red dot and a weapon light on the pistol." loading="lazy" width="1600" height="900"><figcaption class="docs-figcaption">A red dot and a weapon light on the pistol.</figcaption></figure>
+<p>Look at one on the table and press <b>E</b>: <i>Attach to gun</i> puts it on the weapon in your hands, <i>Take</i> puts it in your bag. The part it replaces goes to your bag, or to the floor. For quick testing, <b>I</b> (sight), <b>O</b> (light / laser) and <b>P</b> (muzzle) step through every attachment of that slot; <b>L</b> turns the light or laser on. Pickup ids: <code>RedDot</code>, <code>LightA</code>, <code>LightB</code>, <code>Laser</code>, <code>SuppressorA</code>, <code>SuppressorB</code>.</p>
+<h2 id="npc">Set up an NPC</h2>
+<p>Add <code>BodycamNPCLoadout</code> to the character in the level, then choose its torso gear, backpack, carried weapon and health.</p>
+<ul>
+<li><b>GASP Hit Reaction</b> (on by default): on the sample's <code>SandboxCharacter_Mover_Ragdoll</code>, a round that does not kill knocks the character into its live ragdoll; it gets up by itself and goes back to what it was doing. <i>GASP Hit Injury Pose</i> (0–6) and <i>GASP Hit Push</i> tune it. Untick it for the kit's own short flinch.</li>
+<li>A round in the leg brings the character down; one in the arm makes it hold the arm.</li>
+<li><b>Death Limp Delay:</b> a killing round throws the character the same way, then it goes limp after this many seconds and stays down.</li>
+</ul>
+<figure class="docs-figure pk-shot"><img src="/img/docs/moverbodycam/down.jpg" alt="A killing round: the body stays down and bleeds." loading="lazy" width="1600" height="900"><figcaption class="docs-figcaption">A killing round: the body stays down and bleeds.</figcaption></figure>
+<h2 id="language">Change the language</h2>
+<p><b>F9</b> switches between English and Turkish in game. To add a language, add it to the kit's localization target (<code>Plugins/MoverBodycam/Config/Localization</code>), translate and compile it, and add its line to <code>BodycamLanguage::Supported()</code>.</p>
+                </div>
+                <div class="docs-pagination"><a href="/docs/fab/moverbodycam/" class="docs-page-nav-card"><span class="docs-page-nav-sub">Previous</span><span class="docs-page-nav-title">← Overview</span></a><a href="/docs/fab/moverbodycam/controls/" class="docs-page-nav-card" style="text-align: right;"><span class="docs-page-nav-sub">Next</span><span class="docs-page-nav-title">Controls →</span></a></div>
+            </article>
+        </main>
+
+        <!-- Table of Contents -->
+        <aside class="docs-toc">
+            <div class="docs-toc-title">On this page</div>
+            <ul class="docs-toc-list">
+                <li><a href="#requirements" class="docs-toc-link active">Requirements</a></li>
+                <li><a href="#install" class="docs-toc-link">Installing</a></li>
+                <li><a href="#weapon" class="docs-toc-link">Add a weapon</a></li>
+                <li><a href="#pickups" class="docs-toc-link">Place pickups</a></li>
+                <li><a href="#attachments" class="docs-toc-link">Attachments</a></li>
+                <li><a href="#npc" class="docs-toc-link">Set up an NPC</a></li>
+                <li><a href="#language" class="docs-toc-link">Change the language</a></li>
+            </ul>
+            <div class="docs-toc-actions">
+                <button type="button" class="docs-copy-page-btn" aria-label="Copy Page Link">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <span>Copy Page Link</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Search Modal -->
+    <div class="docs-modal-backdrop" aria-hidden="true">
+        <div class="docs-search-modal" role="dialog" aria-modal="true">
+            <div class="docs-modal-input-wrap">
+                <svg class="docs-modal-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" class="docs-modal-input" placeholder="Search documentation..." aria-label="Search">
+                <span class="docs-kbd">ESC</span>
+            </div>
+            <div class="docs-modal-results"></div>
+        </div>
+    </div>
+
+    <script src="/docs/docs.js?v=13.0"></script>
+    <!-- Search Modal -->
+    <div class="docs-modal-backdrop" id="docs-search-modal">
+        <div class="docs-search-modal">
+            <div class="docs-modal-input-wrap">
+                <svg class="docs-modal-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" class="docs-modal-input" placeholder="Dokümanlarda ara..." aria-label="Arama sorgusu">
+                <span class="docs-kbd">ESC</span>
+            </div>
+            <div class="docs-modal-results">
+                <!-- Injected by docs.js -->
+            </div>
+        </div>
+    </div>
+</body>
+</html>

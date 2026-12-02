@@ -127,6 +127,16 @@ document.addEventListener('DOMContentLoaded', () => {
                         ]
                     },
                     {
+                        title: 'Mover Bodycam Shooter Kit',
+                        items: [
+                            { title: 'Overview', href: '/docs/fab/moverbodycam/' },
+                            { title: 'Setup', href: '/docs/fab/moverbodycam/setup/' },
+                            { title: 'Controls', href: '/docs/fab/moverbodycam/controls/' },
+                            { title: 'Classes & Console', href: '/docs/fab/moverbodycam/classes/' },
+                            { title: 'Changelog', href: '/docs/fab/moverbodycam/changelog/' }
+                        ]
+                    },
+                    {
                         title: 'Blood for GASP',
                         items: [
                             { title: 'Overview', href: '/docs/fab/bloodforgasp/' },
@@ -195,6 +205,16 @@ document.addEventListener('DOMContentLoaded', () => {
                             { title: 'Ayarlar ve Uyumluluk', href: '/docs/tr/fab/bodycamkit/settings/' },
                             { title: 'Blueprint ve Konsol', href: '/docs/tr/fab/bodycamkit/blueprint/' },
                             { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/bodycamkit/changelog/' }
+                        ]
+                    },
+                    {
+                        title: 'Mover Bodycam Shooter Kit',
+                        items: [
+                            { title: 'Genel Bakış', href: '/docs/tr/fab/moverbodycam/' },
+                            { title: 'Kurulum', href: '/docs/tr/fab/moverbodycam/setup/' },
+                            { title: 'Kontroller', href: '/docs/tr/fab/moverbodycam/controls/' },
+                            { title: 'Sınıflar ve Konsol', href: '/docs/tr/fab/moverbodycam/classes/' },
+                            { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/moverbodycam/changelog/' }
                         ]
                     },
                     {
@@ -363,7 +383,11 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'BodycamKit: Blueprint ve Konsol', desc: 'Blueprint fonksiyonları, olaylar ve konsol komutları.', href: '/docs/tr/fab/bodycamkit/blueprint/' },
         { title: 'Blood for GASP', desc: 'Game Animation Sample için mermi kanı: yara fışkırması, damlalar, lekeler, kanama ve kan gölü.', href: '/docs/tr/fab/bloodforgasp/' },
         { title: 'Blood for GASP: Kurulum', desc: 'Kurulum, nokta hasarı ve GASP atışına bağlama.', href: '/docs/tr/fab/bloodforgasp/setup/' },
-        { title: 'Blood for GASP: Ayarlar ve Konsol', desc: 'Bileşen ayarları, konsol değişkenleri, içerik ve uyumluluk.', href: '/docs/tr/fab/bloodforgasp/settings/' }
+        { title: 'Blood for GASP: Ayarlar ve Konsol', desc: 'Bileşen ayarları, konsol değişkenleri, içerik ve uyumluluk.', href: '/docs/tr/fab/bloodforgasp/settings/' },
+        { title: 'Mover Bodycam Shooter Kit', desc: 'Game Animation Sample için bodycam, silahlar, envanter ve kan.', href: '/docs/tr/fab/moverbodycam/' },
+        { title: 'Mover Bodycam Shooter Kit: Kurulum', desc: 'Kurulum, gereksinimler, silah, eşya, aksesuar, NPC ve dil.', href: '/docs/tr/fab/moverbodycam/setup/' },
+        { title: 'Mover Bodycam Shooter Kit: Kontroller', desc: 'Klavye ve gamepad kontrolleri.', href: '/docs/tr/fab/moverbodycam/controls/' },
+        { title: 'Mover Bodycam Shooter Kit: Sınıflar ve Konsol', desc: 'Ana sınıflar, konsol komutları ve notlar.', href: '/docs/tr/fab/moverbodycam/classes/' }
     ] : [
         { title: 'Welcome', desc: 'Main hub for HAN Interactive Entertainment official documentation.', href: '/docs/' },
         { title: '100 Essential Blueprint Nodes (UE5)', desc: 'YouTube series: Unreal Engine 5 core blueprint nodes index and reference.', href: '/docs/blueprint/' },
@@ -387,7 +411,11 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'BodycamKit: Blueprint & Console', desc: 'Blueprint functions, events and console commands.', href: '/docs/fab/bodycamkit/blueprint/' },
         { title: 'Blood for GASP', desc: 'Bullet blood for the Game Animation Sample: wound sprays, droplets, splats, bleeding and pools.', href: '/docs/fab/bloodforgasp/' },
         { title: 'Blood for GASP: Setup', desc: 'Installing, point damage and connecting the GASP shot.', href: '/docs/fab/bloodforgasp/setup/' },
-        { title: 'Blood for GASP: Settings & Console', desc: 'Component settings, console variables, content and compatibility.', href: '/docs/fab/bloodforgasp/settings/' }
+        { title: 'Blood for GASP: Settings & Console', desc: 'Component settings, console variables, content and compatibility.', href: '/docs/fab/bloodforgasp/settings/' },
+        { title: 'Mover Bodycam Shooter Kit', desc: 'Bodycam, weapons, inventory and blood for the Game Animation Sample.', href: '/docs/fab/moverbodycam/' },
+        { title: 'Mover Bodycam Shooter Kit: Setup', desc: 'Installing, requirements, weapons, pickups, attachments, NPCs and languages.', href: '/docs/fab/moverbodycam/setup/' },
+        { title: 'Mover Bodycam Shooter Kit: Controls', desc: 'Keyboard and gamepad controls.', href: '/docs/fab/moverbodycam/controls/' },
+        { title: 'Mover Bodycam Shooter Kit: Classes & Console', desc: 'Main classes, console commands and notes.', href: '/docs/fab/moverbodycam/classes/' }
     ];
 
     function openSearch() {
