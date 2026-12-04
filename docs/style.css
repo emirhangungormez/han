@@ -447,6 +447,12 @@ table { border-collapse: collapse; }
     background: radial-gradient(closest-side, rgba(120, 140, 255, .35), transparent 70%);
 }
 .docs-content .dh-card.half { grid-column: span 3; }
+.docs-content .dh-card .dh-thumb {
+    display: block; margin: -22px -22px 6px; aspect-ratio: 16 / 9; overflow: hidden;
+    background: #0b0b0c; border-bottom: 1px solid var(--line);
+}
+.dh-card .dh-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.dh-card:hover .dh-thumb img { transform: scale(1.04); }
 .dh-nodes { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .dh-nodes span {
     padding: 4px 10px; border-radius: 999px; font-family: var(--mono); font-size: 11.5px;

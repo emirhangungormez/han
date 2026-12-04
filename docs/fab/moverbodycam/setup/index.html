@@ -27,7 +27,7 @@
     <meta name="twitter:description" content="Installing the Mover Bodycam Shooter Kit, its requirements, and common tasks: weapons, pickups, attachments, NPCs and languages.">
     <meta name="twitter:image" content="https://han.emirhangungormez.com.tr/img/docs/moverbodycam/cover.jpg">
     <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
-    <link rel="stylesheet" href="/docs/style.css?v=13.1">
+    <link rel="stylesheet" href="/docs/style.css?v=13.2">
     <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "TechArticle", "headline": "Mover Bodycam Shooter Kit: Setup — HAN Documentation", "description": "Installing the Mover Bodycam Shooter Kit, its requirements, and common tasks: weapons, pickups, attachments, NPCs and languages.", "inLanguage": "en", "url": "https://han.emirhangungormez.com.tr/docs/fab/moverbodycam/setup/", "about": {"@type": "SoftwareApplication", "name": "Mover Bodycam Shooter Kit", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows", "url": "https://www.fab.com/sellers/Han%20Interactive%20Entertaiment"}, "publisher": {"@type": "Organization", "name": "HAN", "url": "https://han.emirhangungormez.com.tr/"}}
     </script>
@@ -208,6 +208,15 @@
 <p>The weapon's mesh origin is the grip. Sockets named <code>Muzzle</code>, and the rear and front sight sockets, are found by name.</p>
 <h2 id="pickups">Place pickups</h2>
 <p>Drag a <code>BodycamPickup</code> into the level and set its <i>Data → Id</i> (<code>Mag_Rifle</code>, <code>Mag_Pistol</code>, <code>Vest</code>, <code>Knife</code>, <code>CameraBattery</code>, <code>Case</code>…). For an ammo case, fill <i>Contents</i> with the ids and counts it holds.</p>
+<h2 id="items">Add your own items</h2>
+<ol class="pk-steps">
+<li>In the Content Browser: <i>Add → Miscellaneous → Data Asset → Bodycam Item Catalog</i>.</li>
+<li>Add rows to <i>Items</i>. Each row is one item: <i>Id</i>, name, kind, weight, model, gear slot and so on, the same fields a pickup's <i>Data</i> has.</li>
+<li>Place a <code>BodycamPickup</code> with that <i>Id</i> (or <code>bodycam.SpawnLoot &lt;Id&gt;</code>).</li>
+</ol>
+<p>A row with the <i>Id</i> of one of the kit's items (<code>Knife</code>, <code>Vest</code>, <code>Mag_Rifle</code>…) replaces that item: change its name, weight or model without touching the plugin. A project can have several catalogs; every Play reads them again.</p>
+<p>From Blueprints (<i>Bodycam | Items</i>): <code>RegisterItem</code> adds or replaces an item at run time, <code>FindItem</code> returns an item by <i>Id</i>, <code>GetItemIds</code> lists every id.</p>
+<p>In a packaged game the catalog has to be cooked: keep it in a folder the game uses, or add its folder to <i>Project Settings → Packaging → Additional Asset Directories to Cook</i>.</p>
 <h2 id="attachments">Attachments</h2>
 <figure class="docs-figure pk-shot"><img src="/img/docs/moverbodycam/attachments.jpg" alt="A red dot and a weapon light on the pistol." loading="lazy" width="1600" height="900"><figcaption class="docs-figcaption">A red dot and a weapon light on the pistol.</figcaption></figure>
 <p>Look at one on the table and press <b>E</b>: <i>Attach to gun</i> puts it on the weapon in your hands, <i>Take</i> puts it in your bag. The part it replaces goes to your bag, or to the floor. For quick testing, <b>I</b> (sight), <b>O</b> (light / laser) and <b>P</b> (muzzle) step through every attachment of that slot; <b>L</b> turns the light or laser on. Pickup ids: <code>RedDot</code>, <code>LightA</code>, <code>LightB</code>, <code>Laser</code>, <code>SuppressorA</code>, <code>SuppressorB</code>.</p>
@@ -234,6 +243,7 @@
                 <li><a href="#install" class="docs-toc-link">Installing</a></li>
                 <li><a href="#weapon" class="docs-toc-link">Add a weapon</a></li>
                 <li><a href="#pickups" class="docs-toc-link">Place pickups</a></li>
+                <li><a href="#items" class="docs-toc-link">Add your own items</a></li>
                 <li><a href="#attachments" class="docs-toc-link">Attachments</a></li>
                 <li><a href="#npc" class="docs-toc-link">Set up an NPC</a></li>
                 <li><a href="#language" class="docs-toc-link">Change the language</a></li>

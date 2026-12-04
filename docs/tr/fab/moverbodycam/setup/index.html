@@ -27,7 +27,7 @@
     <meta name="twitter:description" content="Mover Bodycam Shooter Kit kurulumu, gereksinimleri ve sık yapılan işler: silah, alınabilir eşya, aksesuar, NPC ve dil.">
     <meta name="twitter:image" content="https://han.emirhangungormez.com.tr/img/docs/moverbodycam/cover.jpg">
     <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
-    <link rel="stylesheet" href="/docs/style.css?v=13.1">
+    <link rel="stylesheet" href="/docs/style.css?v=13.2">
     <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "TechArticle", "headline": "Mover Bodycam Shooter Kit: Kurulum — HAN Dokümantasyon", "description": "Mover Bodycam Shooter Kit kurulumu, gereksinimleri ve sık yapılan işler: silah, alınabilir eşya, aksesuar, NPC ve dil.", "inLanguage": "tr", "url": "https://han.emirhangungormez.com.tr/docs/tr/fab/moverbodycam/setup/", "about": {"@type": "SoftwareApplication", "name": "Mover Bodycam Shooter Kit", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows", "url": "https://www.fab.com/sellers/Han%20Interactive%20Entertaiment"}, "publisher": {"@type": "Organization", "name": "HAN", "url": "https://han.emirhangungormez.com.tr/"}}
     </script>
@@ -209,6 +209,15 @@
 <p>Silah mesh'inin orijini kabzadır. <code>Muzzle</code> adlı soket ile arka ve ön nişangâh soketleri adlarından bulunur.</p>
 <h2 id="pickups">Eşya yerleştirmek</h2>
 <p>Seviyeye bir <code>BodycamPickup</code> sürükleyip <i>Data → Id</i>'sini seçin (<code>Mag_Rifle</code>, <code>Mag_Pistol</code>, <code>Vest</code>, <code>Knife</code>, <code>CameraBattery</code>, <code>Case</code>…). Mühimmat çantası için <i>Contents</i>'e içindeki id'leri ve adetleri yazın.</p>
+<h2 id="items">Kendi eşyalarınız</h2>
+<ol class="pk-steps">
+<li>Content Browser'da: <i>Add → Miscellaneous → Data Asset → Bodycam Item Catalog</i>.</li>
+<li><i>Items</i>'a satır ekleyin. Her satır bir eşyadır: <i>Id</i>, ad, tür, ağırlık, model, ekipman yuvası vb.; bir pickup'ın <i>Data</i>'sındaki alanların aynısı.</li>
+<li>O <i>Id</i> ile bir <code>BodycamPickup</code> yerleştirin (ya da <code>bodycam.SpawnLoot &lt;Id&gt;</code>).</li>
+</ol>
+<p>Kitin bir eşyasının <i>Id</i>'sini (<code>Knife</code>, <code>Vest</code>, <code>Mag_Rifle</code>…) taşıyan satır o eşyanın yerine geçer: plugin'e dokunmadan adını, ağırlığını ya da modelini değiştirirsiniz. Bir projede birden çok katalog olabilir; her Play'de yeniden okunur.</p>
+<p>Blueprint'ten (<i>Bodycam | Items</i>): <code>RegisterItem</code> oyun sırasında eşya ekler ya da değiştirir, <code>FindItem</code> <i>Id</i> ile eşyayı döndürür, <code>GetItemIds</code> tüm id'leri listeler.</p>
+<p>Paketlenmiş oyunda katalog cook edilmelidir: oyunun kullandığı bir klasörde tutun ya da klasörünü <i>Project Settings → Packaging → Additional Asset Directories to Cook</i>'a ekleyin.</p>
 <h2 id="attachments">Aksesuarlar</h2>
 <figure class="docs-figure pk-shot"><img src="/img/docs/moverbodycam/attachments.jpg" alt="Tabancada kırmızı nokta ve silah feneri." loading="lazy" width="1600" height="900"><figcaption class="docs-figcaption">Tabancada kırmızı nokta ve silah feneri.</figcaption></figure>
 <p>Masadaki aksesuara bakıp <b>E</b>'ye basın: <i>Attach to gun</i> elinizdeki silaha takar, <i>Take</i> çantanıza koyar. Yerine çıkan parça çantanıza ya da yere gider. Hızlı deneme için <b>I</b> (nişangâh), <b>O</b> (fener / lazer) ve <b>P</b> (namlu) o yuvanın tüm aksesuarlarını sırayla takar; <b>L</b> feneri ya da lazeri açar. Eşya id'leri: <code>RedDot</code>, <code>LightA</code>, <code>LightB</code>, <code>Laser</code>, <code>SuppressorA</code>, <code>SuppressorB</code>.</p>
@@ -235,6 +244,7 @@
                 <li><a href="#install" class="docs-toc-link">Kurulum</a></li>
                 <li><a href="#weapon" class="docs-toc-link">Silah eklemek</a></li>
                 <li><a href="#pickups" class="docs-toc-link">Eşya yerleştirmek</a></li>
+                <li><a href="#items" class="docs-toc-link">Kendi eşyalarınız</a></li>
                 <li><a href="#attachments" class="docs-toc-link">Aksesuarlar</a></li>
                 <li><a href="#npc" class="docs-toc-link">NPC kurmak</a></li>
                 <li><a href="#language" class="docs-toc-link">Dili değiştirmek</a></li>

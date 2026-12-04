@@ -471,7 +471,8 @@ async function consoleScene(canvas) {
         openTarget = v ? 1 : 0;
         start();
     };
-    api.discBack = () => { away = awayTarget = 0; start(); };
+    // Disk geri döndü: hemen görünür, dönüşü ise yavaşça yeniden hızlanır
+    api.discBack = () => { awayTarget = 0; start(); };
 
     const ray = new THREE.Raycaster();
     const ptr = new THREE.Vector2();
@@ -530,7 +531,8 @@ async function consoleScene(canvas) {
         const side = px(holder.localToWorld(new THREE.Vector3(1.3, 0, 0)));
         const near = px(holder.localToWorld(new THREE.Vector3(0, 0, 1.3)));
         const radius = Math.hypot(side.x - cc.x, side.y - cc.y);
-        return { x: cc.x, y: cc.y, r: radius, squish: Math.min(1, Math.abs(near.y - cc.y) / Math.max(1, radius)) };
+        // spin: diskin kendi ekseni etrafındaki açısı; inceleme ekranı baskıyı bu açıdan alır, bu açıya bırakır
+        return { x: cc.x, y: cc.y, r: radius, squish: Math.min(1, Math.abs(near.y - cc.y) / Math.max(1, radius)), spin: disc.rotation.y };
     };
     canvas.addEventListener("click", (e) => {
         if (!hitDisc(e) || !api.openViewer) return;
@@ -591,7 +593,9 @@ async function consoleScene(canvas) {
         ledMat.color.set(on ? "#2bd46f" : "#bcbcb8");
         renderer.render(scene, camera);
         const settled = !pressing && Math.abs(open - openTarget) < 0.002 && Math.abs(away - awayTarget) < 0.002 && Math.abs(hoverV - (hover ? 1 : 0)) < 0.002;
-        if (!visible && settled) running = false;
+        // Disk inceleme ekranındayken (awayTarget = 1) konsolda hareket eden bir şey yok:
+        // çizimi durdur ki aynı anda iki 3D sahne çizilmesin.
+        if ((!visible || awayTarget === 1) && settled) running = false;
     };
     const start = () => { if (!running) { running = true; clock.getDelta(); frame(); } };
     onVisible(canvas, (v) => { visible = v; if (v) start(); });
@@ -766,7 +770,8 @@ async function discViewer(root) {
 
     const groups = await Promise.all(discs.map(async (d) => {
         const tex = await discTexture(d);
-        const top = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.5, toneMapped: false });
+        // Konsoldaki diskle aynı ton: geçişte baskının rengi atlamasın
+        const top = new THREE.MeshBasicMaterial({ map: tex, color: "#ededeb", transparent: true, alphaTest: 0.5, toneMapped: false });
         const side = new THREE.MeshPhysicalMaterial({ color: "#d9dde3", metalness: 0.9, roughness: 0.25 });
         const bottom = discBackMaterial();
         const mesh = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.7, 0.04, 160), [side, top, bottom]);
@@ -777,6 +782,16 @@ async function discViewer(root) {
         scene.add(g);
         return g;
     }));
+
+    // Isınma: dokuları ekran kartına yükle ve gölgelendiricileri derle.
+    // Yoksa bunlar diske tıklanan ilk karede yapılır ve animasyon takılır.
+    groups.forEach((g) => (g.visible = true));
+    scene.traverse((o) => {
+        if (!o.material) return;
+        (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m.map && renderer.initTexture(m.map));
+    });
+    renderer.compile(scene, camera);
+    groups.forEach((g) => (g.visible = false));
 
     const info = (k) => root.querySelector(`[data-v="${k}"]`);
     const dots = root.querySelector(".v-dots");
@@ -817,9 +832,11 @@ async function discViewer(root) {
         const dir = p.sub(camera.position).normalize();
         const pos = camera.position.clone().add(dir.multiplyScalar(-camera.position.z / dir.z));
         const visH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
-        return { pos, scale: (f.r * (visH / r.height)) / 1.7, rotX: -(Math.PI / 2 - Math.asin(Math.min(0.999, f.squish))) };
+        // Baskının açısı: konsoldaki dönüşe en kısa yoldan bağlanır (tam tur atlaması olmaz)
+        const spin = Math.atan2(Math.sin(f.spin || 0), Math.cos(f.spin || 0));
+        return { pos, scale: (f.r * (visH / r.height)) / 1.7, rotX: -(Math.PI / 2 - Math.asin(Math.min(0.999, f.squish))), spin };
     };
-    const fallbackFrom = () => ({ pos: new THREE.Vector3(0, -5, 0), scale: 0.4, rotX: -1.2 });
+    const fallbackFrom = () => ({ pos: new THREE.Vector3(0, -5, 0), scale: 0.4, rotX: -1.2, spin: 0 });
 
     const openV = (i, from) => {
         index = i || 0;
@@ -877,8 +894,12 @@ async function discViewer(root) {
     canvas.addEventListener("pointerup", endDrag);
     canvas.addEventListener("pointercancel", endDrag);
 
+    let lastW = 0, lastH = 0;
     const resize = () => {
         const w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight;
+        // Boyut değişmediyse çizim tamponunu yeniden oluşturma (her açılışta takılmaya yol açıyordu)
+        if (w === lastW && h === lastH) return;
+        lastW = w; lastH = h;
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.position.z = w / h < 0.8 ? 15.5 : 11.5;
@@ -899,10 +920,15 @@ async function discViewer(root) {
             if (flyDir < 0 && fly <= 0) {
                 flyDir = 0;
                 isOpen = false;
-                groups.forEach((g) => (g.visible = false));
-                renderer.render(scene, camera);
-                root.hidden = true;
+                // Önce konsoldaki disk görünür; bu ekrandaki disk bir kare sonra kaybolur.
+                // Böylece iki disk aynı yerde üst üste biner, arada boş kare kalmaz.
                 api.discBack && api.discBack();
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    if (isOpen) return;
+                    groups.forEach((g) => (g.visible = false));
+                    renderer.render(scene, camera);
+                    root.hidden = true;
+                }));
                 return;
             }
         }
@@ -925,10 +951,13 @@ async function discViewer(root) {
                 g.position.lerpVectors(flyFrom.pos, REST, k).x += x * k;
                 g.scale.setScalar(THREE.MathUtils.lerp(flyFrom.scale, 1, k));
                 g.rotation.set(THREE.MathUtils.lerp(flyFrom.rotX, rotX, k), rotY * k, 0);
+                // Baskı, konsoldaki açıdan dik duruşa (ve dönüşte geri) yumuşakça döner
+                g.children[0].rotation.y = flyFrom.spin * (1 - k);
             } else {
                 g.position.set(x, REST.y, 0);
                 g.scale.setScalar(1);
                 g.rotation.set(0, 0, 0);
+                g.children[0].rotation.y = 0;
             }
         });
         renderer.render(scene, camera);
@@ -946,13 +975,14 @@ async function mapScene(box) {
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#e6e2d9");
-    scene.fog = new THREE.Fog("#e6e2d9", 800, 1700);
+    // Koyu harita: sitenin koyu kimliğiyle aynı zemin
+    scene.background = new THREE.Color("#121214");
+    scene.fog = new THREE.Fog("#121214", 800, 1700);
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     pmrem.dispose();
-    scene.add(new THREE.HemisphereLight("#ffffff", "#d9d4c7", 0.9));
-    const sun = new THREE.DirectionalLight("#ffffff", 1.5);
+    scene.add(new THREE.HemisphereLight("#c9ccd4", "#121214", 0.7));
+    const sun = new THREE.DirectionalLight("#ffffff", 1.2);
     sun.position.set(-260, 420, 220);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
@@ -980,7 +1010,7 @@ async function mapScene(box) {
     const v3 = ([x, z], y = 0) => new THREE.Vector3(x, y, z);
 
     // Zemin
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(SX * 4, SZ * 4), new THREE.MeshStandardMaterial({ color: "#e6e2d9", roughness: 1 }));
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(SX * 4, SZ * 4), new THREE.MeshStandardMaterial({ color: "#161618", roughness: 1 }));
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
     scene.add(ground);
@@ -1008,10 +1038,10 @@ async function mapScene(box) {
     };
     const curveOf = (pts) => new THREE.CatmullRomCurve3(pts.map((p) => v3(p)), false, "centripetal");
 
-    const roadMat = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.9 });
-    const edgeMat = new THREE.MeshStandardMaterial({ color: "#d3cec3", roughness: 1 });
-    const waterMat = new THREE.MeshStandardMaterial({ color: "#a9cdea", roughness: 0.35, metalness: 0.05 });
-    const parkMat = new THREE.MeshStandardMaterial({ color: "#cfe4c4", roughness: 1 });
+    const roadMat = new THREE.MeshStandardMaterial({ color: "#2e2e33", roughness: 0.9 });
+    const edgeMat = new THREE.MeshStandardMaterial({ color: "#1e1e22", roughness: 1 });
+    const waterMat = new THREE.MeshStandardMaterial({ color: "#1a2430", roughness: 0.35, metalness: 0.05 });
+    const parkMat = new THREE.MeshStandardMaterial({ color: "#18211a", roughness: 1 });
 
     // Nehir ve parklar
     const river = curveOf(data.river);
@@ -1067,7 +1097,7 @@ async function mapScene(box) {
             lots.push({ px, pz, w, d, h, rot: nearestTangent(px, pz) });
         }
     }
-    const shades = ["#fbfbfa", "#f4f4f2", "#efefec", "#f8f8f6", "#ebebe8"].map((c) => new THREE.Color(c));
+    const shades = ["#2b2b2f", "#26262a", "#232327", "#2f2f34", "#202024"].map((c) => new THREE.Color(c));
     const bld = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0 }), lots.length);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p3 = new THREE.Vector3();
     lots.forEach((b, i) => {
@@ -1083,15 +1113,15 @@ async function mapScene(box) {
     const trees = [];
     parks.forEach((p) => { for (let i = 0; i < 70; i++) { const a = rnd() * 6.283, r = Math.sqrt(rnd()) * 0.9; trees.push([p.x + Math.cos(a) * p.rx * r, p.z + Math.sin(a) * p.rz * r]); } });
     for (let i = 0; i < 260; i++) { const x = (rnd() * 2 - 1) * SX, z = (rnd() * 2 - 1) * SZ; if (!blocked(x, z, 3) && !occupied.some(([ox, oz, or]) => (ox - x) ** 2 + (oz - z) ** 2 < (or + 3) ** 2)) trees.push([x, z]); }
-    const tree = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: "#a8cf98", roughness: 1, flatShading: true }), trees.length);
+    const tree = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: "#26331f", roughness: 1, flatShading: true }), trees.length);
     trees.forEach(([x, z], i) => { const r = 3 + rnd() * 2.5; tree.setMatrixAt(i, m4.compose(p3.set(x, r * 0.9, z), q.identity(), s.set(r, r * 1.1, r))); });
     tree.castShadow = true;
     scene.add(tree);
 
-    // Rota: ana caddenin üzerinden; geçilen kısım koyu mavi, kalan kısım açık mavi
+    // Rota: ana caddenin üzerinden; geçilen kısım vurgu rengi, kalan kısım sönük vurgu
     const route = curveOf(data.route);
-    const routeMatDone = new THREE.MeshBasicMaterial({ color: "#2f7bf5" });
-    const routeMatNext = new THREE.MeshBasicMaterial({ color: "#9cc2fb" });
+    const routeMatDone = new THREE.MeshBasicMaterial({ color: "#ff5a1f" });
+    const routeMatNext = new THREE.MeshBasicMaterial({ color: "#6e3320" });
     const hereT = data.here;
     const part = (from, to) => new THREE.CatmullRomCurve3(Array.from({ length: 80 }, (_, i) => route.getPointAt(from + ((to - from) * i) / 79)));
     ribbon(part(hereT, 1), 9, 0.3, routeMatNext, 300);

@@ -47,7 +47,7 @@
             links.forEach(function (x) { x.classList.toggle("on", x.getAttribute("data-sec") === now.id); });
             if (open) icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>';
             else if (now === secs[0]) icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
-            else icon.innerHTML = '<svg class="pill-ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="2"/><circle cx="10" cy="10" r="7" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-dasharray="' + CIRC.toFixed(2) + '" stroke-dashoffset="' + (CIRC * (1 - prog)).toFixed(2) + '"/></svg>';
+            else icon.innerHTML = '<svg class="pill-ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="10" cy="10" r="7" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" stroke-dasharray="' + CIRC.toFixed(2) + '" stroke-dashoffset="' + (CIRC * (1 - prog)).toFixed(2) + '"/></svg>';
         };
         var setOpen = function (v) {
             pill.classList.toggle("is-open", v);
@@ -293,4 +293,17 @@
 
     // ======================================================================
     if (faces.length) setActive(0);
+})();
+
+// Açılıştaki oyun videosu yalnızca ekrandayken oynar; aşağıdaki 3D sahnelerle
+// (konsol, disk inceleme) işlemci ve ekran kartı için yarışmasın.
+(function () {
+    var video = document.querySelector(".hero-video video");
+    if (!video || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (e.isIntersecting) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+            else video.pause();
+        });
+    }).observe(video);
 })();
