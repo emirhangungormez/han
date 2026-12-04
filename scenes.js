@@ -991,7 +991,7 @@ async function mapScene(box) {
     sun.shadow.radius = 4;
     scene.add(sun);
 
-    const camera = new THREE.PerspectiveCamera(34, 2, 1, 4000);
+    const camera = new THREE.PerspectiveCamera(34, 2, 1, 9000);
     const controls = new MapControls(camera, canvas);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
@@ -1008,10 +1008,12 @@ async function mapScene(box) {
 
     const data = JSON.parse(box.dataset.map);
     const SX = 520, SZ = 340;
+    // Şehrin dışı: kadrajın ötesinde de yol, bina ve ağaç sürer, sisle ufukta kaybolur
+    const OX = 1700, OZ = 1500;
     const v3 = ([x, z], y = 0) => new THREE.Vector3(x, y, z);
 
-    // Zemin
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(SX * 4, SZ * 4), new THREE.MeshStandardMaterial({ color: "#161618", roughness: 1 }));
+    // Zemin: ufka kadar uzanır, kenarı hiç görünmez
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(24000, 24000), new THREE.MeshStandardMaterial({ color: "#161618", roughness: 1 }));
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
     scene.add(ground);
@@ -1037,7 +1039,16 @@ async function mapScene(box) {
         scene.add(m);
         return m;
     };
-    const curveOf = (pts) => new THREE.CatmullRomCurve3(pts.map((p) => v3(p)), false, "centripetal");
+    const curveOf = (pts, closed = false) => new THREE.CatmullRomCurve3(pts.map((p) => v3(p)), closed, "centripetal");
+    // Şehir kenarında biten yol ve nehirleri dışarı doğru uzat
+    const extend = (pts) => {
+        const out = pts.map((p) => [...p]);
+        const edge = ([x, z]) => Math.abs(x) >= SX - 30 || Math.abs(z) >= SZ - 30;
+        const ext = (a, b) => { const dx = a[0] - b[0], dz = a[1] - b[1], l = Math.hypot(dx, dz); return [a[0] + (dx / l) * 2000, a[1] + (dz / l) * 2000]; };
+        if (edge(out[0])) out.unshift(ext(out[0], out[1]));
+        if (edge(out.at(-1))) out.push(ext(out.at(-1), out.at(-2)));
+        return out;
+    };
 
     const roadMat = new THREE.MeshStandardMaterial({ color: "#2e2e33", roughness: 0.9 });
     const edgeMat = new THREE.MeshStandardMaterial({ color: "#1e1e22", roughness: 1 });
@@ -1045,8 +1056,8 @@ async function mapScene(box) {
     const parkMat = new THREE.MeshStandardMaterial({ color: "#18211a", roughness: 1 });
 
     // Nehir ve parklar
-    const river = curveOf(data.river);
-    ribbon(river, 46, 0.05, waterMat);
+    const river = curveOf(extend(data.river));
+    ribbon(river, 46, 0.05, waterMat, 1200);
     const parks = data.parks.map(([x, z, rx, rz]) => {
         const p = new THREE.Mesh(new THREE.CircleGeometry(1, 64), parkMat);
         p.rotation.x = -Math.PI / 2;
@@ -1058,16 +1069,29 @@ async function mapScene(box) {
     });
 
     // Yollar
-    const roads = data.roads.map((r) => ({ curve: curveOf(r.pts), w: r.w }));
-    roads.forEach((r) => { ribbon(r.curve, r.w + 3, 0.12, edgeMat); ribbon(r.curve, r.w, 0.16, roadMat); });
+    const roads = data.roads.map((r) => ({ curve: curveOf(extend(r.pts)), w: r.w }));
+    // Çevre yolu ve şehir dışındaki düz cadde ızgarası
+    const ring = { curve: curveOf([[-SX - 70, -SZ - 70], [SX + 70, -SZ - 70], [SX + 70, SZ + 70], [-SX - 70, SZ + 70]].flatMap(([x, z], i, a) => {
+        const [nx, nz] = a[(i + 1) % 4];
+        return [[x, z], [x + (nx - x) * 0.04, z + (nz - z) * 0.04], [x + (nx - x) * 0.96, z + (nz - z) * 0.96]];
+    }), true), w: 16 };
+    const outer = [ring];
+    for (const c of [820, 1080, 1340, 1600]) for (const sgn of [-1, 1]) outer.push({ curve: curveOf([[sgn * c, -OZ - 300], [sgn * c, OZ + 300]]), w: 8 });
+    for (const c of [640, 900, 1160, 1420]) for (const sgn of [-1, 1]) outer.push({ curve: curveOf([[-OX - 300, sgn * c], [OX + 300, sgn * c]]), w: 8 });
+    roads.forEach((r) => { ribbon(r.curve, r.w + 3, 0.12, edgeMat, 1000); ribbon(r.curve, r.w, 0.16, roadMat, 1000); });
+    outer.forEach((r) => { ribbon(r.curve, r.w + 3, 0.1, edgeMat, 600); ribbon(r.curve, r.w, 0.14, roadMat, 600); });
 
-    // Örnek noktalar: binaların yollara ve nehre çarpmaması için
-    const samples = [];
-    roads.forEach((r) => { for (let i = 0; i <= 300; i++) { const p = r.curve.getPointAt(i / 300); samples.push([p.x, p.z, r.w / 2 + 7]); } });
-    for (let i = 0; i <= 300; i++) { const p = river.getPointAt(i / 300); samples.push([p.x, p.z, 34]); }
-    const blocked = (x, z, rad) => {
-        if (Math.abs(x) > SX || Math.abs(z) > SZ) return true;
-        for (const [sx, sz, r] of samples) if ((sx - x) ** 2 + (sz - z) ** 2 < (r + rad) ** 2) return true;
+    // Örnek noktalar: binaların yollara ve nehre çarpmaması için (hızlı arama için hücrelere bölünür)
+    const CELL = 64, cells = new Map();
+    const addSample = (x, z, r) => { const k = Math.floor(x / CELL) + "," + Math.floor(z / CELL); (cells.get(k) || cells.set(k, []).get(k)).push([x, z, r]); };
+    [...roads, ...outer].forEach((r) => { const n = Math.ceil(r.curve.getLength() / 6); for (let i = 0; i <= n; i++) { const p = r.curve.getPointAt(i / n); addSample(p.x, p.z, r.w / 2 + 7); } });
+    { const n = Math.ceil(river.getLength() / 6); for (let i = 0; i <= n; i++) { const p = river.getPointAt(i / n); addSample(p.x, p.z, 34); } }
+    const blocked = (x, z, rad, lx = SX, lz = SZ) => {
+        if (Math.abs(x) > lx || Math.abs(z) > lz) return true;
+        const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL);
+        for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+            for (const [sx, sz, r] of cells.get(cx + i + "," + (cz + j)) || []) if ((sx - x) ** 2 + (sz - z) ** 2 < (r + rad) ** 2) return true;
+        }
         for (const p of parks) if (((x - p.x) / (p.rx + rad)) ** 2 + ((z - p.z) / (p.rz + rad)) ** 2 < 1) return true;
         return false;
     };
@@ -1253,6 +1277,35 @@ async function mapScene(box) {
     trees.forEach(([x, z], i) => { const r = 3 + rnd() * 2.5; tree.setMatrixAt(i, m4.compose(p3.set(x, r * 0.9, z), q.identity(), s.set(r, r * 1.1, r))); });
     tree.castShadow = true;
     scene.add(tree);
+
+    // Şehrin dışı: alçak, seyrek, biraz daha koyu mahalleler; arada küçük kuleler ve ağaçlar
+    const outLots = [], outTrees = [];
+    for (let x = -OX; x <= OX; x += 26) {
+        for (let z = -OZ; z <= OZ; z += 26) {
+            if (Math.abs(x) < SX + 14 && Math.abs(z) < SZ + 14) continue;
+            const e = Math.max(Math.abs(x) / SX, Math.abs(z) / SZ);
+            const r0 = rnd();
+            if (r0 < 0.12) { outTrees.push([x + (rnd() - 0.5) * 14, z + (rnd() - 0.5) * 14]); continue; }
+            if (r0 < 0.22 + 0.06 * e) continue;
+            const px = x + (rnd() - 0.5) * 7, pz = z + (rnd() - 0.5) * 7;
+            const w = 8 + rnd() * 8, d = 8 + rnd() * 8;
+            if (blocked(px, pz, Math.max(w, d) * 0.35, OX, OZ)) continue;
+            const h = 3 + rnd() * 7 + (rnd() < 0.05 ? 14 + rnd() * 26 : 0);
+            outLots.push({ px, pz, w, d, h });
+        }
+    }
+    const outShades = ["#232326", "#202023", "#1e1e21", "#262629"].map((c) => new THREE.Color(c));
+    const outB = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 0.9, metalness: 0 }), outLots.length);
+    outLots.forEach((b, i) => {
+        outB.setMatrixAt(i, m4.compose(p3.set(b.px, b.h / 2, b.pz), q.identity(), s.set(b.w, b.h, b.d)));
+        outB.setColorAt(i, outShades[i % outShades.length]);
+    });
+    outB.receiveShadow = true;
+    scene.add(outB);
+    for (let i = 0; i < 1400; i++) { const x = (rnd() * 2 - 1) * OX, z = (rnd() * 2 - 1) * OZ; if ((Math.abs(x) > SX + 10 || Math.abs(z) > SZ + 10) && !blocked(x, z, 3, OX, OZ)) outTrees.push([x, z]); }
+    const outT = new THREE.InstancedMesh(tree.geometry, tree.material, outTrees.length);
+    outTrees.forEach(([x, z], i) => { const r = 3 + rnd() * 3; outT.setMatrixAt(i, m4.compose(p3.set(x, r * 0.9, z), q.identity(), s.set(r, r * 1.1, r))); });
+    scene.add(outT);
 
     // Rota: ana caddenin üzerinden; geçilen kısım vurgu rengi, kalan kısım sönük vurgu
     const route = curveOf(data.route);
