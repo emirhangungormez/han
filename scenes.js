@@ -996,11 +996,12 @@ async function mapScene(box) {
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     controls.enableZoom = false;
-    // Harita sınırlı: hafif eğme ve çevirme, kenara kaçmayan kaydırma
-    controls.minPolarAngle = 0.32;
-    controls.maxPolarAngle = 0.95;
-    controls.minAzimuthAngle = -0.5;
-    controls.maxAzimuthAngle = 0.5;
+    // Harita sınırlı: şehir hep bütün görünür; yalnızca hafif eğme ve çevirme.
+    // Kaydırma yalnızca yakınlaşınca ve yalnızca rota boyunca.
+    controls.minPolarAngle = 0.45;
+    controls.maxPolarAngle = 0.78;
+    controls.minAzimuthAngle = -0.22;
+    controls.maxAzimuthAngle = 0.22;
     controls.rotateSpeed = 0.6;
     controls.panSpeed = 0.8;
     controls.screenSpacePanning = false;
@@ -1076,11 +1077,146 @@ async function mapScene(box) {
         return Math.atan2(best.x, best.z);
     };
 
-    // Binalar: kademeli ızgarada, en yakın yola dönük; merkeze yakın olanlar daha yüksek
     let seed = 7;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const lots = [];
     const occupied = [];
+
+    // Simge yapılar (GTA haritasındaki gibi önemli yerler): camiler, ev, stüdyo, dükkânlar...
+    // Konumları yaklaşık verilir; yol, nehir ve parka çarpmayan en yakın boş yere yerleşir.
+    const landmarks = {};
+    const LM = [
+        ["ev", "house", -450, 300, 10], ["studyo", "office", -395, 215, 12, { h: 24, c: "#2f7bf5" }],
+        ["ulucami", "mosque", -290, 110, 34, { s: 1.35 }], ["cami1", "masjid", 160, -70, 17, { s: 1.3 }], ["cami2", "masjid", 340, 110, 17, { s: 1.3 }],
+        ["kebap", "shop", -165, 175, 11, { c: "#e5453b" }], ["cay", "tea", -40, 125, 9],
+        ["yatirimci", "shop", 55, 115, 11, { c: "#e9b81c" }], ["fab", "shop", 195, 70, 11, { c: "#19c3b1" }],
+        ["kutuphane", "library", -70, -15, 15], ["bug", "garage", 270, -55, 12],
+        ["ekip", "office", 10, 200, 12, { h: 18, c: "#a06bff" }], ["solucan", "maze", -200, 30, 20], ["buz", "rink", 115, 225, 18],
+    ];
+    const lmMat = (c, e = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, emissive: e ? c : "#000000", emissiveIntensity: e });
+    const wallM = lmMat("#4a4a52"), domeM = lmMat("#59606b"), darkM = lmMat("#26262b"), hedgeM = lmMat("#2c4628");
+    const add = (g, geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
+    // üçgen çatı: genişlik w, yükseklik h, derinlik d (z yönünde, başlangıç noktasından itibaren)
+    const gable = (w, h, d) => {
+        const t = new THREE.Shape([new THREE.Vector2(-w / 2, 0), new THREE.Vector2(w / 2, 0), new THREE.Vector2(0, h)]);
+        return new THREE.ExtrudeGeometry(t, { depth: d, bevelEnabled: false });
+    };
+    const dome = (g, r, x, y, z) => add(g, new THREE.SphereGeometry(r, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), domeM, x, y, z);
+    const minaret = (g, x, z, h) => {
+        add(g, new THREE.CylinderGeometry(1.3, 1.6, h, 10), wallM, x, h / 2, z);
+        add(g, new THREE.CylinderGeometry(2.3, 2.3, 0.9, 12), wallM, x, h * 0.78, z);
+        add(g, new THREE.ConeGeometry(1.5, h * 0.2, 10), domeM, x, h + h * 0.1, z);
+    };
+    const build = {
+        mosque(g) {
+            add(g, new THREE.BoxGeometry(34, 10, 34), wallM, 0, 5, 0);
+            add(g, new THREE.CylinderGeometry(11.5, 11.5, 5, 24), wallM, 0, 12.5, 0);
+            dome(g, 11.5, 0, 15, 0);
+            for (const [x, z] of [[-10, -10], [10, -10], [-10, 10], [10, 10]]) dome(g, 5, x, 10, z);
+            for (const [x, z] of [[-19, -19], [19, -19], [-19, 19], [19, 19]]) minaret(g, x, z, 46);
+            return 30;
+        },
+        masjid(g) {
+            add(g, new THREE.BoxGeometry(16, 7, 16), wallM, 0, 3.5, 0);
+            dome(g, 6.5, 0, 7, 0);
+            minaret(g, 10, 8, 28);
+            return 18;
+        },
+        house(g) {
+            add(g, new THREE.BoxGeometry(12, 7, 10), wallM, 0, 3.5, 0);
+            add(g, gable(13, 4, 11), lmMat("#5a3a2e"), 0, 7, -5.5);
+            add(g, new THREE.BoxGeometry(2.4, 2, 0.3), lmMat("#ffc46b", 1.4), 2.5, 4, 5.1);
+            return 11;
+        },
+        office(g, o) {
+            add(g, new THREE.BoxGeometry(16, o.h, 16), lmMat("#2c3340"), 0, o.h / 2, 0);
+            add(g, new THREE.BoxGeometry(16.4, 1.4, 16.4), lmMat(o.c, 1.2), 0, o.h - 2, 0);
+            return o.h + 2;
+        },
+        shop(g, o) {
+            add(g, new THREE.BoxGeometry(16, 8, 12), wallM, 0, 4, 0);
+            const aw = add(g, new THREE.BoxGeometry(16.6, 0.5, 4.5), lmMat(o.c, 0.5), 0, 6, 7.4);
+            aw.rotation.x = 0.35;
+            add(g, new THREE.BoxGeometry(9, 1.6, 0.3), lmMat(o.c, 1.3), 0, 9.6, 6.1);
+            return 12;
+        },
+        tea(g) {
+            add(g, new THREE.BoxGeometry(10, 5, 8), wallM, 0, 2.5, 0);
+            for (const x of [-6, 0, 6]) {
+                add(g, new THREE.CylinderGeometry(0.2, 0.2, 3.4, 6), darkM, x, 1.7, 9);
+                add(g, new THREE.ConeGeometry(2.6, 1.4, 12), lmMat("#c8452f", 0.3), x, 3.8, 9);
+            }
+            return 8;
+        },
+        library(g) {
+            add(g, new THREE.BoxGeometry(26, 10, 16), lmMat("#4a4640"), 0, 5, 0);
+            add(g, new THREE.BoxGeometry(28, 1.2, 19), lmMat("#55514a"), 0, 10.6, 1);
+            add(g, gable(28, 3.6, 19), lmMat("#55514a"), 0, 11.2, -8.5);
+            for (let i = 0; i < 6; i++) add(g, new THREE.CylinderGeometry(0.8, 0.8, 10, 10), lmMat("#6c675e"), -11 + i * 4.4, 5, 9.6);
+            return 16;
+        },
+        garage(g) {
+            add(g, new THREE.BoxGeometry(18, 8, 14), wallM, 0, 4, 0);
+            add(g, new THREE.BoxGeometry(11, 6, 0.3), darkM, 0, 3, 7.1);
+            add(g, new THREE.BoxGeometry(18.3, 0.8, 14.3), lmMat("#30b45a", 1.1), 0, 7.4, 0);
+            return 11;
+        },
+        maze(g) {
+            // labirent strateji oyununa gönderme: küçük bir çit labirenti
+            const N = 7, S = 4.4, walls = [];
+            const seen = new Set(), stack = [[0, 0]], open = new Set();
+            seen.add("0,0");
+            while (stack.length) {
+                const [cx, cz] = stack[stack.length - 1];
+                const nb = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dz]) => [cx + dx, cz + dz]).filter(([x, z]) => x >= 0 && z >= 0 && x < N && z < N && !seen.has(x + "," + z));
+                if (!nb.length) { stack.pop(); continue; }
+                const [nx, nz] = nb[Math.floor(rnd() * nb.length)];
+                open.add([cx, cz, nx, nz].join()); open.add([nx, nz, cx, cz].join());
+                seen.add(nx + "," + nz); stack.push([nx, nz]);
+            }
+            const o = (N * S) / 2;
+            for (let x = 0; x < N; x++) for (let z = 0; z < N; z++) {
+                if (x < N - 1 && !open.has([x, z, x + 1, z].join())) walls.push([(x + 1) * S - o, (z + 0.5) * S - o, 0.9, S + 0.9]);
+                if (z < N - 1 && !open.has([x, z, x, z + 1].join())) walls.push([(x + 0.5) * S - o, (z + 1) * S - o, S + 0.9, 0.9]);
+            }
+            walls.push([0, -o, N * S, 0.9], [0, o, N * S, 0.9], [-o, 0.6, 0.9, N * S - 1.2 * S], [o, -0.6, 0.9, N * S - 1.2 * S]);
+            walls.forEach(([x, z, w, d]) => add(g, new THREE.BoxGeometry(w, 2.6, d), hedgeM, x, 1.3, z));
+            add(g, new THREE.BoxGeometry(N * S + 4, 0.2, N * S + 4), lmMat("#1d241b"), 0, 0.1, 0);
+            return 8;
+        },
+        rink(g) {
+            const ice = new THREE.Shape();
+            const w = 15, d = 9, r = 4;
+            ice.moveTo(-w + r, -d); ice.lineTo(w - r, -d); ice.quadraticCurveTo(w, -d, w, -d + r); ice.lineTo(w, d - r); ice.quadraticCurveTo(w, d, w - r, d);
+            ice.lineTo(-w + r, d); ice.quadraticCurveTo(-w, d, -w, d - r); ice.lineTo(-w, -d + r); ice.quadraticCurveTo(-w, -d, -w + r, -d);
+            const m = add(g, new THREE.ExtrudeGeometry(ice, { depth: 1.2, bevelEnabled: false }), lmMat("#cfd6dd"), 0, 1.2, 0);
+            m.rotation.x = -Math.PI / 2;
+            const top = add(g, new THREE.ShapeGeometry(ice), lmMat("#8fd3ff", 0.45), 0, 1.25, 0);
+            top.rotation.x = -Math.PI / 2; top.scale.set(0.93, 0.9, 1);
+            return 6;
+        },
+    };
+    LM.forEach(([id, type, x0, z0, rad, opt]) => {
+        // en yakın boş yer: spiral arama
+        let x = x0, z = z0;
+        for (let i = 0; i < 400; i++) {
+            const a = i * 0.7, r = i * 1.6;
+            x = x0 + Math.cos(a) * r; z = z0 + Math.sin(a) * r;
+            if (!blocked(x, z, rad) && !occupied.some(([ox, oz, or]) => (ox - x) ** 2 + (oz - z) ** 2 < (or + rad) ** 2)) break;
+        }
+        occupied.push([x, z, rad + 4]);
+        const g = new THREE.Group();
+        const top = build[type](g, opt || {});
+        const sc = (opt && opt.s) || 1;
+        g.scale.setScalar(sc);
+        g.position.set(x, 0, z);
+        g.rotation.y = nearestTangent(x, z);
+        scene.add(g);
+        // ikon yapının üstünde, kubbeyi örtmeyecek kadar yukarıda
+        landmarks[id] = new THREE.Vector3(x, top * sc + 10, z);
+    });
+
+    // Binalar: kademeli ızgarada, en yakın yola dönük; merkeze yakın olanlar daha yüksek
+    const lots = [];
     const center = data.downtown;
     for (let x = -SX + 14; x < SX; x += 24) {
         for (let z = -SZ + 14; z < SZ; z += 24) {
@@ -1128,34 +1264,70 @@ async function mapScene(box) {
     const doneRibbon = ribbon(part(0, hereT), 11, 0.34, routeMatDone, 200);
     doneRibbon.geometry.setDrawRange(0, 0);
 
-    // Duraklar: ekranda HTML etiket olarak
+    // Duraklar ve simge yerler: ekranda HTML etiket olarak
     const pins = [...box.querySelectorAll("[data-t]")].map((el) => ({ el, pos: route.getPointAt(parseFloat(el.dataset.t)).setY(4) }));
+    box.querySelectorAll("[data-lm]").forEach((el) => { if (landmarks[el.dataset.lm]) pins.push({ el, pos: landmarks[el.dataset.lm] }); else el.remove(); });
     const here = box.querySelector(".m-here");
     const herePos = route.getPointAt(hereT).setY(1);
 
     // Kamera, ekrana girince yukarıdan süzülerek gelir
-    const homeTarget = new THREE.Vector3(...data.focus);
-    const homeOffset = new THREE.Vector3(...data.cam);
-    controls.target.copy(homeTarget);
-    camera.position.copy(homeTarget).add(homeOffset.clone().multiplyScalar(1.9)).add(new THREE.Vector3(0, 260, 0));
+    // Ev görünümü: şehrin tamamı kadraja sığar (mesafe ekran oranına göre hesaplanır)
+    const homeTarget = new THREE.Vector3(0, 0, 8);
+    const baseDir = new THREE.Vector3(...data.cam).normalize();
+    const homeDir = baseDir.clone();
+    const homeOffset = homeDir.clone();
+    let HOME_D = 1000, MIN_D = 450, MAX_D = 1000;
+    const corners = [];
+    for (const x of [-SX, SX]) for (const z of [-SZ, SZ]) for (const y of [0, 46]) corners.push(new THREE.Vector3(x, y, z));
+    const fitDistance = () => {
+        const probe = camera.clone();
+        let lo = 200, hi = 6000;
+        for (let i = 0; i < 32; i++) {
+            const d = (lo + hi) / 2;
+            probe.position.copy(homeTarget).addScaledVector(homeDir, d);
+            probe.lookAt(homeTarget);
+            probe.updateMatrixWorld(); probe.updateProjectionMatrix();
+            const fits = corners.every((c) => { const p = c.clone().project(probe); return Math.abs(p.x) < 0.97 && Math.abs(p.y) < 0.9; });
+            if (fits) hi = d; else lo = d;
+        }
+        return hi;
+    };
+    const setHome = () => {
+        // dikey ekranda (telefon) harita 90° döner: uzun kenar dikey, rota aşağıdan yukarı
+        const portrait = camera.aspect < 0.9;
+        homeDir.set(portrait ? -baseDir.z : baseDir.x, baseDir.y, portrait ? baseDir.x : baseDir.z);
+        const az = Math.atan2(homeDir.x, homeDir.z);
+        controls.minAzimuthAngle = az - 0.22; controls.maxAzimuthAngle = az + 0.22;
+        HOME_D = fitDistance();
+        MIN_D = HOME_D * 0.4; MAX_D = HOME_D;
+        homeOffset.copy(homeDir).multiplyScalar(HOME_D);
+        scene.fog.near = HOME_D * 0.9; scene.fog.far = HOME_D * 2.4;
+    };
     let flyT = reduced ? 1 : 0;
-    const HOME_D = homeOffset.length();
-    const MIN_D = HOME_D * 0.42, MAX_D = HOME_D * 1.15;
     // giriş uçuşu sürerken sürükleme kapalı; yoksa kamera ile hedef birbirinden kopar
     controls.enabled = flyT >= 1;
     let drawT = reduced ? 1 : 0;
 
+    // Rota boyunca örnekler: yakınlaşınca hedef yalnızca rotanın üzerinde kayabilir
+    const routePts = Array.from({ length: 160 }, (_, i) => route.getPointAt(i / 159).setY(0));
     const clampTarget = () => {
-        // rota her zaman görünür kalsın: hedef, başlangıç noktasının yakınında
-        controls.target.x = THREE.MathUtils.clamp(controls.target.x, homeTarget.x - SX * 0.32, homeTarget.x + SX * 0.32);
-        controls.target.z = THREE.MathUtils.clamp(controls.target.z, homeTarget.z - SZ * 0.3, homeTarget.z + SZ * 0.3);
-        controls.target.y = 0;
-        // giriş uçuşu bitince kamera mesafesi de sınırlı
-        if (flyT >= 1) {
-            const off = camera.position.clone().sub(controls.target);
-            const len = THREE.MathUtils.clamp(off.length(), MIN_D, MAX_D);
-            if (len !== off.length()) camera.position.copy(controls.target).add(off.setLength(len));
-        }
+        const t = controls.target;
+        t.y = 0;
+        const off = camera.position.clone().sub(t);
+        let len = off.length();
+        if (flyT >= 1) len = THREE.MathUtils.clamp(len, MIN_D, MAX_D);
+        // ne kadar yakınsa o kadar serbest: tam uzakta hedef şehrin ortasına kilitli
+        const free = flyT >= 1 ? THREE.MathUtils.clamp((MAX_D - len) / (MAX_D - MIN_D), 0, 1) : 0;
+        box.classList.toggle("is-near", free > 0.25);
+        let near = routePts[0], nd = Infinity;
+        for (const p of routePts) { const d = p.distanceToSquared(t); if (d < nd) { nd = d; near = p; } }
+        // önce rotaya yapıştır (en fazla 40 birim uzaklaşabilir), sonra merkezden uzaklığı yakınlığa göre sınırla
+        const side = t.clone().sub(near);
+        if (side.length() > 40) t.copy(near).add(side.setLength(40));
+        const fromHome = t.clone().sub(homeTarget);
+        const maxShift = free * SX * 0.9;
+        if (fromHome.length() > maxShift) t.copy(homeTarget).add(fromHome.setLength(maxShift));
+        if (flyT >= 1) camera.position.copy(t).add(off.setLength(len));
     };
     const zoom = (f) => {
         if (flyT < 1) return;
@@ -1179,8 +1351,14 @@ async function mapScene(box) {
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
+        const wasPortrait = homeDir.x !== baseDir.x;
+        const wasHome = flyT >= 1 && (camera.position.distanceTo(controls.target) >= MAX_D - 1 || wasPortrait !== camera.aspect < 0.9);
+        setHome();
+        if (wasHome) { controls.target.copy(homeTarget); camera.position.copy(homeTarget).add(homeOffset); }
     };
     resize();
+    controls.target.copy(homeTarget);
+    camera.position.copy(homeTarget).add(homeOffset.clone().multiplyScalar(1.6)).add(new THREE.Vector3(0, 260, 0));
     window.addEventListener("resize", resize);
 
     const place = (el, v) => {
@@ -1199,7 +1377,7 @@ async function mapScene(box) {
         if (started && flyT < 1) {
             flyT = Math.min(1, flyT + dt / 2.6);
             const e = 1 - Math.pow(1 - flyT, 3);
-            const from = homeTarget.clone().add(homeOffset.clone().multiplyScalar(1.9)).add(new THREE.Vector3(0, 260, 0));
+            const from = homeTarget.clone().add(homeOffset.clone().multiplyScalar(1.6)).add(new THREE.Vector3(0, 260, 0));
             controls.target.copy(homeTarget);
             camera.position.lerpVectors(from, homeTarget.clone().add(homeOffset), e);
             if (flyT >= 1) controls.enabled = true;

@@ -289,7 +289,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     .slices:hover .slice, .slices .slice:hover { flex-grow: 0; }
     .slice-more { grid-template-rows: 1fr; opacity: 1; }
     .map3d { height: 460px; }
-    .m-card { left: 10px; right: 10px; bottom: 10px; width: auto; }
+    /* telefonda bilgi kartı haritanın altında; harita kartın arkasında kalmasın */
+    .map3d { height: auto; }
+    .map3d canvas { height: 460px; }
+    .m-card { position: relative; left: auto; right: auto; bottom: auto; width: auto; margin: 0 10px 10px; }
+    .m-layer { bottom: auto; height: 460px; }
+    /* uzaktan bütün şehir küçük görünür: simge yerler yakınlaşınca çıkar */
+    .map3d:not(.is-near) .m-poi { opacity: 0 !important; pointer-events: none; }
     #console3d { aspect-ratio: 1.6 / 1; }
     .disc-panel { left: 10px; right: 10px; top: 6px; width: auto; }
 }
@@ -489,6 +495,17 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
 .m-ctrl button { color: var(--ink-2); }
 .m-ctrl button + button { border-top-color: rgba(255, 255, 255, 0.06); }
 .m-ctrl button:hover { background: var(--soft-2); color: var(--ink); }
+/* Kenardaki bir etikete tıklayınca tarayıcı haritayı yana kaydırmasın */
+.map3d { overflow: clip; }
+/* Simge yerler (GTA haritası gibi): küçük renkli ikon, ad üzerine gelince */
+.m-poi { margin: -11px 0 0 -11px; }
+.m-poi .dot { width: 22px; height: 22px; border-width: 2px; }
+.m-poi .dot svg { width: 12px; height: 12px; }
+.m-poi b { position: absolute; top: 26px; left: 50%; translate: -50% 0; opacity: 0; transition: opacity .2s; pointer-events: none; font-size: 11px; }
+.m-poi:hover b, .m-poi.on b { opacity: 1; }
+.m-link { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--accent); }
+.m-link[hidden] { display: none; }
+.m-link:hover { text-decoration: underline; }
 
 /* Konsol: ipucu etiketi koyu zeminde açık */
 .disc-tip { background: var(--ink); color: var(--bg); }

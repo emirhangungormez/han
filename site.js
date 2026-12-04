@@ -255,6 +255,8 @@
     if (m3) {
         var mcard = $(".m-card", m3);
         var mpins = $$(".m-pin", m3);
+        // eski tarayıcılarda (overflow: clip yoksa) odaklanan etiket haritayı kaydırmasın
+        m3.addEventListener("scroll", function () { m3.scrollLeft = 0; m3.scrollTop = 0; });
         mpins.forEach(function (pin) {
             pin.addEventListener("click", function () {
                 mpins.forEach(function (x) { x.classList.toggle("on", x === pin); });
@@ -266,6 +268,12 @@
                     $("[data-c=text]", mcard).textContent = d.text;
                     $("[data-c=state]", mcard).textContent = d.when;
                     $("[data-c=step]", mcard).textContent = d.step;
+                    // simge yerlerin bir kısmı ilgili sayfaya bağlanır (Fab Market → Fab, yatırımcı → Pitch)
+                    var ml = $("[data-c=link]", mcard);
+                    if (ml) {
+                        ml.hidden = !d.link;
+                        if (d.link) { ml.href = d.link; ml.textContent = d.linkLabel + " →"; }
+                    }
                     mcard.classList.toggle("is-swapping", false);
                 }, 120);
             });
