@@ -27,7 +27,7 @@
         var label = $(".pill-label", pill);
         var icon = $(".pill-icon", pill);
         var links = $$(".pill-list a[data-sec]", pill);
-        var secs = links.map(function (x) { return { id: x.getAttribute("data-sec"), name: x.getAttribute("data-name"), el: document.getElementById(x.getAttribute("data-sec")) }; });
+        var secs = links.map(function (x) { return { id: x.getAttribute("data-sec"), link: x, el: document.getElementById(x.getAttribute("data-sec")) }; });
         var CIRC = 2 * Math.PI * 7;
         var current = "";
         var updateNav = function () {
@@ -36,7 +36,7 @@
             var now = secs[0];
             secs.forEach(function (x) { if (x.el && x.el.getBoundingClientRect().top <= window.innerHeight * 0.35) now = x; });
             var open = pill.classList.contains("is-open");
-            var text = open ? pill.getAttribute("data-brand") : now.name;
+            var text = open ? pill.getAttribute("data-brand") : now.link.getAttribute("data-name");
             if (text !== current) {
                 current = text;
                 label.textContent = text;
@@ -47,7 +47,7 @@
             links.forEach(function (x) { x.classList.toggle("on", x.getAttribute("data-sec") === now.id); });
             if (open) icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>';
             else if (now === secs[0]) icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
-            else icon.innerHTML = '<svg class="pill-ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="10" cy="10" r="7" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" stroke-dasharray="' + CIRC.toFixed(2) + '" stroke-dashoffset="' + (CIRC * (1 - prog)).toFixed(2) + '"/></svg>';
+            else icon.innerHTML = '<svg class="pill-ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="10" cy="10" r="7" fill="none" stroke="#a3c96f" stroke-width="2" stroke-linecap="round" stroke-dasharray="' + CIRC.toFixed(2) + '" stroke-dashoffset="' + (CIRC * (1 - prog)).toFixed(2) + '"/></svg>';
         };
         var setOpen = function (v) {
             pill.classList.toggle("is-open", v);
@@ -268,11 +268,17 @@
                     $("[data-c=text]", mcard).textContent = d.text;
                     $("[data-c=state]", mcard).textContent = d.when;
                     $("[data-c=step]", mcard).textContent = d.step;
-                    // simge yerlerin bir kısmı ilgili sayfaya bağlanır (Fab Market → Fab, yatırımcı → Pitch)
+                    // simge yerlerin bir kısmı ilgili sayfaya bağlanır (Fab Market → Fab, yatırımcı → Pitch, oyunlar → Steam)
                     var ml = $("[data-c=link]", mcard);
                     if (ml) {
                         ml.hidden = !d.link;
-                        if (d.link) { ml.href = d.link; ml.textContent = d.linkLabel + " →"; }
+                        if (d.link) {
+                            var isExt = /^https?:/.test(d.link);
+                            ml.href = d.link;
+                            ml.textContent = d.linkLabel + (isExt ? " ↗" : " →");
+                            if (isExt) { ml.target = "_blank"; ml.rel = "noopener noreferrer"; }
+                            else { ml.removeAttribute("target"); ml.removeAttribute("rel"); }
+                        }
                     }
                     mcard.classList.toggle("is-swapping", false);
                 }, 120);
@@ -298,6 +304,30 @@
     window.addEventListener("scroll", checkConsole, { passive: true });
     window.addEventListener("resize", checkConsole);
     window.addEventListener("han3d:ready", checkConsole);
+
+    // ======================================================================
+    // YOUTUBE: @han23studio son videoları (/api/videos yayında otomatik günceller)
+    // ======================================================================
+    var ytRow = $("[data-yt-feed]");
+    if (ytRow && window.fetch && location.hostname !== "127.0.0.1" && location.hostname !== "localhost") {
+        fetch("/api/videos").then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+            if (!list || !list.length) return;
+            var tpl = $(".yt-card", ytRow);
+            if (!tpl) return;
+            ytRow.innerHTML = "";
+            list.forEach(function (v) {
+                var a = tpl.cloneNode(true);
+                a.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(v.id);
+                var img = $("img", a);
+                if (img) img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(v.id) + "/hqdefault.jpg";
+                var title = $("b", a);
+                if (title) title.textContent = v.title;
+                var date = $("small", a);
+                if (date) date.textContent = v.date;
+                ytRow.appendChild(a);
+            });
+        }).catch(function () {});
+    }
 
     // ======================================================================
     if (faces.length) setActive(0);

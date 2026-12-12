@@ -1109,12 +1109,12 @@ async function mapScene(box) {
     // Konumları yaklaşık verilir; yol, nehir ve parka çarpmayan en yakın boş yere yerleşir.
     const landmarks = {};
     const LM = [
-        ["ev", "house", -450, 300, 10], ["studyo", "office", -395, 215, 12, { h: 24, c: "#2f7bf5" }],
+        ["ev", "house", -450, 300, 10], ["studyo", "office", -395, 215, 12, { h: 24, c: "#8fd3ff" }],
         ["ulucami", "mosque", -290, 110, 34, { s: 1.35 }], ["cami1", "masjid", 160, -70, 17, { s: 1.3 }], ["cami2", "masjid", 340, 110, 17, { s: 1.3 }],
-        ["kebap", "shop", -165, 175, 11, { c: "#e5453b" }], ["cay", "tea", -40, 125, 9],
-        ["yatirimci", "shop", 55, 115, 11, { c: "#e9b81c" }], ["fab", "shop", 195, 70, 11, { c: "#19c3b1" }],
+        ["kebap", "shop", -165, 175, 11, { c: "#c3ccd6" }], ["cay", "tea", -40, 125, 9],
+        ["yatirimci", "shop", 55, 115, 11, { c: "#a3c96f" }], ["fab", "shop", 285, 165, 11, { c: "#8fd3ff" }],
         ["kutuphane", "library", -70, -15, 15], ["bug", "garage", 270, -55, 12],
-        ["ekip", "office", 10, 200, 12, { h: 18, c: "#a06bff" }], ["solucan", "maze", -200, 30, 20], ["buz", "rink", 115, 225, 18],
+        ["ekip", "office", 10, 200, 12, { h: 18, c: "#b39cff" }], ["solucan", "maze", -200, 30, 20], ["buz", "rink", 115, 225, 18],
     ];
     const lmMat = (c, e = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, emissive: e ? c : "#000000", emissiveIntensity: e });
     const wallM = lmMat("#4a4a52"), domeM = lmMat("#59606b"), darkM = lmMat("#26262b"), hedgeM = lmMat("#2c4628");
@@ -1181,7 +1181,7 @@ async function mapScene(box) {
         garage(g) {
             add(g, new THREE.BoxGeometry(18, 8, 14), wallM, 0, 4, 0);
             add(g, new THREE.BoxGeometry(11, 6, 0.3), darkM, 0, 3, 7.1);
-            add(g, new THREE.BoxGeometry(18.3, 0.8, 14.3), lmMat("#30b45a", 1.1), 0, 7.4, 0);
+            add(g, new THREE.BoxGeometry(18.3, 0.8, 14.3), lmMat("#a3c96f", 1.1), 0, 7.4, 0);
             return 11;
         },
         maze(g) {
@@ -1307,18 +1307,36 @@ async function mapScene(box) {
     outTrees.forEach(([x, z], i) => { const r = 3 + rnd() * 3; outT.setMatrixAt(i, m4.compose(p3.set(x, r * 0.9, z), q.identity(), s.set(r, r * 1.1, r))); });
     scene.add(outT);
 
-    // Rota: ana caddenin üzerinden; geçilen kısım vurgu rengi, kalan kısım sönük vurgu
+    // Rota: ana caddenin üzerinden; geçilen kısım palet yeşili, kalan kısım sönük gümüş
     const route = curveOf(data.route);
-    const routeMatDone = new THREE.MeshBasicMaterial({ color: "#ff5a1f" });
-    const routeMatNext = new THREE.MeshBasicMaterial({ color: "#6e3320" });
+    const routeMatDone = new THREE.MeshBasicMaterial({ color: "#a3c96f" });
+    const routeMatNext = new THREE.MeshBasicMaterial({ color: "#434952" });
     const hereT = data.here;
     const part = (from, to) => new THREE.CatmullRomCurve3(Array.from({ length: 80 }, (_, i) => route.getPointAt(from + ((to - from) * i) / 79)));
     ribbon(part(hereT, 1), 9, 0.3, routeMatNext, 300);
     const doneRibbon = ribbon(part(0, hereT), 11, 0.34, routeMatDone, 200);
     doneRibbon.geometry.setDrawRange(0, 0);
 
+    // Ayrılan yan rotalar (oyun kolları ve gizemli duraklar)
+    const branches = {};
+    const branchRibbons = [];
+    (data.branches || []).forEach((b) => {
+        const c = curveOf(b.pts);
+        branches[b.id] = c;
+        const mat = new THREE.MeshBasicMaterial({ color: b.color || (b.done ? "#a3c96f" : "#434952") });
+        const segs = 120;
+        const r = ribbon(c, b.done ? 9 : 7.5, b.done ? 0.32 : 0.28, mat, segs);
+        if (b.done) {
+            r.geometry.setDrawRange(0, 0);
+            branchRibbons.push({ mesh: r, segs });
+        }
+    });
+
     // Duraklar ve simge yerler: ekranda HTML etiket olarak
-    const pins = [...box.querySelectorAll("[data-t]")].map((el) => ({ el, pos: route.getPointAt(parseFloat(el.dataset.t)).setY(4) }));
+    const pins = [...box.querySelectorAll("[data-t]")].map((el) => {
+        const c = el.dataset.branch ? branches[el.dataset.branch] : route;
+        return c ? { el, pos: c.getPointAt(parseFloat(el.dataset.t)).setY(4) } : null;
+    }).filter(Boolean);
     box.querySelectorAll("[data-lm]").forEach((el) => { if (landmarks[el.dataset.lm]) pins.push({ el, pos: landmarks[el.dataset.lm] }); else el.remove(); });
     const here = box.querySelector(".m-here");
     const herePos = route.getPointAt(hereT).setY(1);
@@ -1361,8 +1379,15 @@ async function mapScene(box) {
     controls.enabled = flyT >= 1;
     let drawT = reduced ? 1 : 0;
 
-    // Rota boyunca örnekler: yakınlaşınca hedef yalnızca rotanın üzerinde kayabilir
+    // Rota ve yan kollar boyunca örnekler: yakınlaşınca hedef tüm rotalar boyunca kayabilir
     const routePts = Array.from({ length: 160 }, (_, i) => route.getPointAt(i / 159).setY(0));
+    Object.values(branches).forEach((c) => {
+        for (let i = 0; i <= 40; i++) routePts.push(c.getPointAt(i / 40).setY(0));
+    });
+    if (reduced) {
+        doneRibbon.geometry.setDrawRange(0, 200 * 6);
+        branchRibbons.forEach((br) => br.mesh.geometry.setDrawRange(0, br.segs * 6));
+    }
     const clampTarget = () => {
         const t = controls.target;
         t.y = 0;
@@ -1439,6 +1464,7 @@ async function mapScene(box) {
             drawT = Math.min(1, drawT + dt / 2.2);
             const e = drawT * drawT * (3 - 2 * drawT);
             doneRibbon.geometry.setDrawRange(0, Math.floor(e * 200) * 6);
+            branchRibbons.forEach((br) => br.mesh.geometry.setDrawRange(0, Math.floor(e * br.segs) * 6));
         }
         controls.update();
         clampTarget();

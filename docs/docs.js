@@ -106,6 +106,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 title: 'Fab Products',
                 folders: [
                     {
+                        title: 'Guides & Integration',
+                        items: [
+                            { title: 'Download & Setup', href: '/docs/fab/getting-started/' },
+                            { title: 'Unreal Engine 5', href: '/docs/fab/unreal-engine/' },
+                            { title: 'Unity Engine', href: '/docs/fab/unity/' },
+                            { title: 'Optimization Guide', href: '/docs/fab/optimization/' }
+                        ]
+                    },
+                    {
                         title: 'GraphKit',
                         items: [
                             { title: 'Overview', href: '/docs/fab/graphkit/' },
@@ -186,6 +195,15 @@ document.addEventListener('DOMContentLoaded', () => {
             {
                 title: 'Fab Ürünleri',
                 folders: [
+                    {
+                        title: 'Kılavuzlar & Entegrasyon',
+                        items: [
+                            { title: 'İndirme ve Kurulum', href: '/docs/tr/fab/getting-started/' },
+                            { title: 'Unreal Engine 5', href: '/docs/tr/fab/unreal-engine/' },
+                            { title: 'Unity Motoru', href: '/docs/tr/fab/unity/' },
+                            { title: 'Optimizasyon Kılavuzu', href: '/docs/tr/fab/optimization/' }
+                        ]
+                    },
                     {
                         title: 'GraphKit',
                         items: [
@@ -335,6 +353,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // Run unified sidebar rendering
     renderUnifiedSidebar();
 
+    // Keep English docs home/brand links inside /en/
+    if (!isTurkish) {
+        document.querySelectorAll('.docs-brand[href="/"], .docs-breadcrumb a[href="/"], .docs-pagination a[href="/"]').forEach(a => {
+            a.setAttribute('href', '/en/');
+        });
+    }
+
     // TOC: Copy Page Action
     document.addEventListener('click', async (e) => {
         const btn = e.target.closest('.docs-copy-page-btn');
@@ -355,9 +380,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Centered Search Modal (⌘K / Ctrl+K)
-    const modalBackdrop = document.querySelector('.docs-modal-backdrop');
-    const searchInput = document.querySelector('.docs-modal-input');
-    const resultsContainer = document.querySelector('.docs-modal-results');
+    // Deduplicate any accidentally repeated search modals in older static pages
+    const allModals = Array.from(document.querySelectorAll('.docs-modal-backdrop'));
+    if (allModals.length > 1) {
+        allModals.slice(1).forEach(m => m.remove());
+    }
+    const modalBackdrop = allModals[0] || document.getElementById('docs-search-modal');
+    if (modalBackdrop && modalBackdrop.parentElement !== document.body) {
+        document.body.appendChild(modalBackdrop);
+    }
+    const searchInput = modalBackdrop ? modalBackdrop.querySelector('.docs-modal-input') : null;
+    const resultsContainer = modalBackdrop ? modalBackdrop.querySelector('.docs-modal-results') : null;
+    const escBadge = modalBackdrop ? modalBackdrop.querySelector('.docs-modal-input-wrap .docs-kbd') : null;
+    let activeResultIndex = -1;
 
     // Comprehensive Search Index
     const searchData = isTurkish ? [
@@ -372,22 +407,30 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'Canlı Blueprint Kodlayıcı (Playground)', desc: 'Panodan kopyalanan Unreal Engine blueprint kodlarını canlı grafik olarak render eden araç.', href: '/docs/tr/blueprint/sandbox/' },
         { title: 'Giriş & Vizyon', desc: 'Stüdyomuz, üretim felsefemiz ve dijital deneyimler.', href: '/docs/tr/intro/' },
         { title: 'Destek & İletişim', desc: 'Teknik destek, ortaklıklar ve doğrudan iletişim kanalları.', href: '/docs/tr/support/' },
+        { title: 'Fab: İndirme ve Kurulum', desc: 'Fab mağazasından edinilen paketlerin indirme ve proje kurulumu.', href: '/docs/tr/fab/getting-started/' },
+        { title: 'Fab: Unreal Engine 5 Entegrasyonu', desc: 'UE5 Nanite, Lumen ve proje entegrasyon kılavuzu.', href: '/docs/tr/fab/unreal-engine/' },
+        { title: 'Fab: Unity Motoru Entegrasyonu', desc: 'Unity URP/HDRP varlık aktarım ve materyal kılavuzu.', href: '/docs/tr/fab/unity/' },
+        { title: 'Fab: Optimizasyon Kılavuzu', desc: 'Gerçek zamanlı performans, LOD ve bellek optimizasyon önerileri.', href: '/docs/tr/fab/optimization/' },
         { title: 'GraphKit', desc: 'Unreal Engine graf editörleri için fizikli kablolar, modern node görünümü ve tek tuşla düzen.', href: '/docs/tr/fab/graphkit/' },
         { title: 'GraphKit: Kablolar', desc: 'Fizikli kablolar, zip tie, Draw as One Cable ve RGB kablolar.', href: '/docs/tr/fab/graphkit/cables/' },
         { title: 'GraphKit: Node Görünümü', desc: 'Modern node kartları, fonksiyon etiketleri, yorum stilleri.', href: '/docs/tr/fab/graphkit/nodes/' },
         { title: 'GraphKit: Format Graph', desc: 'Shift + F ile grafı soldan sağa düzenleme.', href: '/docs/tr/fab/graphkit/format-graph/' },
         { title: 'GraphKit: Ayarlar ve Uyumluluk', desc: 'Editor Preferences ayarları, UE 5.8, Windows.', href: '/docs/tr/fab/graphkit/settings/' },
+        { title: 'GraphKit: Değişiklik Günlüğü', desc: 'GraphKit sürüm geçmişi ve güncellemeler.', href: '/docs/tr/fab/graphkit/changelog/' },
         { title: 'BodycamKit', desc: 'Game Animation Sample için ücretsiz gerçek birinci şahıs bodycam plugin\'i.', href: '/docs/tr/fab/bodycamkit/' },
         { title: 'BodycamKit: Kurulum', desc: 'Projeye eklenenler, görüş çözücü, kendi karakteriniz ve paketleme.', href: '/docs/tr/fab/bodycamkit/setup/' },
         { title: 'BodycamKit: Ayarlar ve Uyumluluk', desc: 'Bileşen ayarları, proje ayarları, UE 5.8, Windows.', href: '/docs/tr/fab/bodycamkit/settings/' },
         { title: 'BodycamKit: Blueprint ve Konsol', desc: 'Blueprint fonksiyonları, olaylar ve konsol komutları.', href: '/docs/tr/fab/bodycamkit/blueprint/' },
+        { title: 'BodycamKit: Değişiklik Günlüğü', desc: 'BodycamKit sürüm geçmişi ve güncellemeler.', href: '/docs/tr/fab/bodycamkit/changelog/' },
         { title: 'Blood for GASP', desc: 'Game Animation Sample için mermi kanı: yara fışkırması, damlalar, lekeler, kanama ve kan gölü.', href: '/docs/tr/fab/bloodforgasp/' },
         { title: 'Blood for GASP: Kurulum', desc: 'Kurulum, nokta hasarı ve GASP atışına bağlama.', href: '/docs/tr/fab/bloodforgasp/setup/' },
         { title: 'Blood for GASP: Ayarlar ve Konsol', desc: 'Bileşen ayarları, konsol değişkenleri, içerik ve uyumluluk.', href: '/docs/tr/fab/bloodforgasp/settings/' },
+        { title: 'Blood for GASP: Değişiklik Günlüğü', desc: 'Blood for GASP sürüm geçmişi ve güncellemeler.', href: '/docs/tr/fab/bloodforgasp/changelog/' },
         { title: 'Mover Bodycam Shooter Kit', desc: 'Game Animation Sample için bodycam, silahlar, envanter ve kan.', href: '/docs/tr/fab/moverbodycam/' },
         { title: 'Mover Bodycam Shooter Kit: Kurulum', desc: 'Kurulum, gereksinimler, silah, eşya, aksesuar, NPC ve dil.', href: '/docs/tr/fab/moverbodycam/setup/' },
         { title: 'Mover Bodycam Shooter Kit: Kontroller', desc: 'Klavye ve gamepad kontrolleri.', href: '/docs/tr/fab/moverbodycam/controls/' },
-        { title: 'Mover Bodycam Shooter Kit: Sınıflar ve Konsol', desc: 'Ana sınıflar, konsol komutları ve notlar.', href: '/docs/tr/fab/moverbodycam/classes/' }
+        { title: 'Mover Bodycam Shooter Kit: Sınıflar ve Konsol', desc: 'Ana sınıflar, konsol komutları ve notlar.', href: '/docs/tr/fab/moverbodycam/classes/' },
+        { title: 'Mover Bodycam Shooter Kit: Değişiklik Günlüğü', desc: 'Mover Bodycam Shooter Kit sürüm geçmişi ve güncellemeler.', href: '/docs/tr/fab/moverbodycam/changelog/' }
     ] : [
         { title: 'Welcome', desc: 'Main hub for HAN Interactive Entertainment official documentation.', href: '/docs/' },
         { title: '100 Essential Blueprint Nodes (UE5)', desc: 'YouTube series: Unreal Engine 5 core blueprint nodes index and reference.', href: '/docs/blueprint/' },
@@ -400,63 +443,89 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'Live Blueprint Sandbox', desc: 'Interactive visualizer parsing UE clipboard text.', href: '/docs/blueprint/sandbox/' },
         { title: 'Introduction & Vision', desc: 'Studio overview, creative philosophy and digital experiences.', href: '/docs/intro/' },
         { title: 'Support & Inquiries', desc: 'Direct technical assistance, commercial licensing and partnerships.', href: '/docs/support/' },
+        { title: 'Fab: Download & Setup', desc: 'Downloading and installing Fab packages into your project.', href: '/docs/fab/getting-started/' },
+        { title: 'Fab: Unreal Engine 5 Integration', desc: 'UE5 Nanite, Lumen and project integration workflow.', href: '/docs/fab/unreal-engine/' },
+        { title: 'Fab: Unity Engine Integration', desc: 'Unity URP/HDRP asset import and material setup guide.', href: '/docs/fab/unity/' },
+        { title: 'Fab: Optimization Guide', desc: 'Real-time performance, LOD and memory optimization tips.', href: '/docs/fab/optimization/' },
         { title: 'GraphKit', desc: 'Physics cables, modern node look and one-key layout for Unreal Engine graph editors.', href: '/docs/fab/graphkit/' },
         { title: 'GraphKit: Cables', desc: 'Physics cables, zip ties, Draw as One Cable and RGB cables.', href: '/docs/fab/graphkit/cables/' },
         { title: 'GraphKit: Node Look', desc: 'Modern node cards, function badges, comment styles.', href: '/docs/fab/graphkit/nodes/' },
         { title: 'GraphKit: Format Graph', desc: 'Arrange a graph from left to right with Shift + F.', href: '/docs/fab/graphkit/format-graph/' },
         { title: 'GraphKit: Settings & Compatibility', desc: 'Editor Preferences settings, UE 5.8, Windows.', href: '/docs/fab/graphkit/settings/' },
+        { title: 'GraphKit: Changelog', desc: 'GraphKit release history and updates.', href: '/docs/fab/graphkit/changelog/' },
         { title: 'BodycamKit', desc: 'Free true first person bodycam plugin for the Game Animation Sample.', href: '/docs/fab/bodycamkit/' },
         { title: 'BodycamKit: Setup', desc: 'What it adds, the view solver, your own character and packaging.', href: '/docs/fab/bodycamkit/setup/' },
         { title: 'BodycamKit: Settings & Compatibility', desc: 'Component settings, project settings, UE 5.8, Windows.', href: '/docs/fab/bodycamkit/settings/' },
         { title: 'BodycamKit: Blueprint & Console', desc: 'Blueprint functions, events and console commands.', href: '/docs/fab/bodycamkit/blueprint/' },
+        { title: 'BodycamKit: Changelog', desc: 'BodycamKit release history and updates.', href: '/docs/fab/bodycamkit/changelog/' },
         { title: 'Blood for GASP', desc: 'Bullet blood for the Game Animation Sample: wound sprays, droplets, splats, bleeding and pools.', href: '/docs/fab/bloodforgasp/' },
         { title: 'Blood for GASP: Setup', desc: 'Installing, point damage and connecting the GASP shot.', href: '/docs/fab/bloodforgasp/setup/' },
         { title: 'Blood for GASP: Settings & Console', desc: 'Component settings, console variables, content and compatibility.', href: '/docs/fab/bloodforgasp/settings/' },
+        { title: 'Blood for GASP: Changelog', desc: 'Blood for GASP release history and updates.', href: '/docs/fab/bloodforgasp/changelog/' },
         { title: 'Mover Bodycam Shooter Kit', desc: 'Bodycam, weapons, inventory and blood for the Game Animation Sample.', href: '/docs/fab/moverbodycam/' },
         { title: 'Mover Bodycam Shooter Kit: Setup', desc: 'Installing, requirements, weapons, pickups, attachments, NPCs and languages.', href: '/docs/fab/moverbodycam/setup/' },
         { title: 'Mover Bodycam Shooter Kit: Controls', desc: 'Keyboard and gamepad controls.', href: '/docs/fab/moverbodycam/controls/' },
-        { title: 'Mover Bodycam Shooter Kit: Classes & Console', desc: 'Main classes, console commands and notes.', href: '/docs/fab/moverbodycam/classes/' }
+        { title: 'Mover Bodycam Shooter Kit: Classes & Console', desc: 'Main classes, console commands and notes.', href: '/docs/fab/moverbodycam/classes/' },
+        { title: 'Mover Bodycam Shooter Kit: Changelog', desc: 'Mover Bodycam Shooter Kit release history and updates.', href: '/docs/fab/moverbodycam/changelog/' }
     ];
 
+    function normText(s) {
+        return (s || '').toLocaleLowerCase(isTurkish ? 'tr-TR' : 'en-US');
+    }
+
+    function setActiveResult(idx) {
+        if (!resultsContainer) return;
+        const items = Array.from(resultsContainer.querySelectorAll('.docs-modal-item'));
+        if (!items.length) { activeResultIndex = -1; return; }
+        activeResultIndex = ((idx % items.length) + items.length) % items.length;
+        items.forEach((el, i) => el.classList.toggle('active', i === activeResultIndex));
+        items[activeResultIndex].scrollIntoView({ block: 'nearest' });
+    }
+
     function openSearch() {
-        const modal = document.querySelector('.docs-modal-backdrop') || document.getElementById('docs-search-modal');
-        const input = document.querySelector('.docs-modal-input');
-        if (modal) {
-            modal.classList.add('open');
-            if (input) {
-                input.value = '';
-                renderSearchResults('');
-                setTimeout(() => input.focus(), 50);
-            }
+        if (!modalBackdrop) return;
+        modalBackdrop.classList.add('open');
+        modalBackdrop.setAttribute('aria-hidden', 'false');
+        document.documentElement.classList.add('docs-modal-open');
+        if (searchInput) {
+            searchInput.value = '';
+            renderSearchResults('');
+            setTimeout(() => searchInput.focus(), 30);
         }
     }
 
     function closeSearch() {
-        const modal = document.querySelector('.docs-modal-backdrop') || document.getElementById('docs-search-modal');
-        if (modal) {
-            modal.classList.remove('open');
-        }
+        if (!modalBackdrop) return;
+        modalBackdrop.classList.remove('open');
+        modalBackdrop.setAttribute('aria-hidden', 'true');
+        document.documentElement.classList.remove('docs-modal-open');
+        activeResultIndex = -1;
     }
 
     function renderSearchResults(query) {
-        const results = document.querySelector('.docs-modal-results');
-        if (!results) return;
-        const q = (query || '').toLowerCase().trim();
-        const filtered = q ? searchData.filter(d => d.title.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q)) : searchData;
+        if (!resultsContainer) return;
+        const q = normText(query).trim();
+        const filtered = q ? searchData.filter(d => normText(d.title).includes(q) || normText(d.desc).includes(q)) : searchData;
 
         if (filtered.length === 0) {
-            results.innerHTML = `<div class="docs-modal-empty">${isTurkish ? 'Sonuç bulunamadı.' : 'No matching results found.'}</div>`;
+            activeResultIndex = -1;
+            resultsContainer.innerHTML = `<div class="docs-modal-empty">${isTurkish ? 'Sonuç bulunamadı.' : 'No matching results found.'}</div>`;
             return;
         }
 
-        results.innerHTML = filtered.map(item => `
-            <a href="${item.href}" class="docs-modal-item">
+        resultsContainer.innerHTML = filtered.map((item, i) => `
+            <a href="${item.href}" class="docs-modal-item${i === 0 ? ' active' : ''}">
                 <span class="docs-modal-item-title">${item.title}</span>
                 <span class="docs-modal-item-desc">${item.desc}</span>
             </a>
         `).join('');
+        activeResultIndex = 0;
 
-        results.querySelectorAll('.docs-modal-item').forEach(el => {
+        resultsContainer.querySelectorAll('.docs-modal-item').forEach((el, i) => {
+            el.addEventListener('mouseenter', () => {
+                activeResultIndex = i;
+                resultsContainer.querySelectorAll('.docs-modal-item').forEach((n, k) => n.classList.toggle('active', k === i));
+            });
             el.addEventListener('click', () => closeSearch());
         });
     }
@@ -473,21 +542,43 @@ document.addEventListener('DOMContentLoaded', () => {
         searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
     }
 
+    if (escBadge) {
+        escBadge.addEventListener('click', () => closeSearch());
+    }
+
     document.addEventListener('click', (e) => {
-        const modal = document.querySelector('.docs-modal-backdrop.open') || document.querySelector('#docs-search-modal.open');
-        if (modal && e.target === modal) {
+        if (modalBackdrop && modalBackdrop.classList.contains('open') && e.target === modalBackdrop) {
             closeSearch();
         }
     });
 
     document.addEventListener('keydown', (e) => {
+        const isModalOpen = modalBackdrop && modalBackdrop.classList.contains('open');
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
             e.preventDefault();
-            const modal = document.querySelector('.docs-modal-backdrop.open') || document.querySelector('#docs-search-modal.open');
-            if (modal) {
-                closeSearch();
-            } else {
-                openSearch();
+            if (isModalOpen) closeSearch();
+            else openSearch();
+            return;
+        }
+        if (isModalOpen) {
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                setActiveResult(activeResultIndex + 1);
+                return;
+            }
+            if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                setActiveResult(activeResultIndex - 1);
+                return;
+            }
+            if (e.key === 'Enter' && resultsContainer) {
+                const active = resultsContainer.querySelector('.docs-modal-item.active');
+                if (active) {
+                    e.preventDefault();
+                    closeSearch();
+                    window.location.href = active.getAttribute('href');
+                }
+                return;
             }
         }
         if (e.key === 'Escape') {
@@ -504,7 +595,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const anchor = document.createElement('a');
             anchor.className = 'docs-heading-anchor';
             anchor.href = '#' + h.id;
-            anchor.setAttribute('aria-label', 'Bu başlığa git');
+            anchor.setAttribute('aria-label', isTurkish ? 'Bu başlığa git' : 'Jump to this heading');
             anchor.textContent = '#';
             h.appendChild(anchor);
         }

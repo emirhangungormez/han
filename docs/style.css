@@ -10,6 +10,7 @@
 /* --- 1. Temel değişkenler (site.css ile aynı adlar ve değerler) --------- */
 :root,
 [data-theme="light"] {
+    color-scheme: light;
     --bg: #ffffff;
     --soft: #f4f4f3;
     --softer: #f9f9f8;
@@ -57,6 +58,7 @@
 }
 
 [data-theme="dark"] {
+    color-scheme: dark;
     --bg: #0c0c0d;
     --soft: #18181a;
     --softer: #121214;
@@ -74,7 +76,8 @@
 
 /* --- 2. Sıfırlama ve tipografi ---------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+html.docs-modal-open, html.docs-modal-open body { overflow: hidden; }
 html, body {
     min-height: 100%;
     background: var(--bg);
@@ -389,24 +392,27 @@ table { border-collapse: collapse; }
 
 /* --- 9. Arama penceresi -------------------------------------------------- */
 .docs-modal-backdrop {
-    position: fixed; inset: 0; z-index: 200; display: none; align-items: flex-start; justify-content: center;
-    padding: 12vh 20px 20px; background: var(--scrim); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 200;
+    display: none; align-items: center; justify-content: center;
+    padding: 24px; background: var(--scrim); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
 }
 .docs-modal-backdrop.open { display: flex; }
 .docs-search-modal {
-    width: 100%; max-width: 560px; display: flex; flex-direction: column; overflow: hidden;
+    width: 100%; max-width: 560px; max-height: calc(100dvh - 48px);
+    margin: 0 auto; display: flex; flex-direction: column; overflow: hidden;
     border-radius: var(--r-lg); background: var(--card); border: 1px solid var(--line);
     box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .4);
 }
-.docs-modal-input-wrap { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.docs-modal-input-wrap { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); flex: none; }
+.docs-modal-input-wrap .docs-kbd { cursor: pointer; }
 .docs-modal-input-icon { flex: none; color: var(--ink-3); }
 .docs-modal-input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: var(--ink); }
 .docs-modal-input::placeholder { color: var(--ink-3); }
-.docs-modal-results { max-height: 360px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
-.docs-modal-item { display: block; padding: 10px 12px; border-radius: 10px; text-decoration: none; }
+.docs-modal-results { flex: 1; min-height: 0; max-height: min(400px, calc(100dvh - 140px)); overflow-y: auto; overscroll-behavior: contain; padding: 8px; display: flex; flex-direction: column; gap: 2px; }
+.docs-modal-item { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 10px; text-decoration: none; transition: background .12s var(--ease); }
 .docs-modal-item:hover, .docs-modal-item.active { background: var(--soft); }
-.docs-modal-item-title { font-size: 14px; font-weight: 500; color: var(--ink); }
-.docs-modal-item-desc { margin-top: 2px; font-size: 12.5px; color: var(--ink-2); }
+.docs-modal-item-title { display: block; font-size: 14px; font-weight: 500; line-height: 1.35; color: var(--ink); }
+.docs-modal-item-desc { display: block; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
 .docs-modal-empty { padding: 28px 16px; text-align: center; font-size: 13.5px; color: var(--ink-3); }
 
 /* --- 10. Dokümantasyon ana sayfası -------------------------------------- */
