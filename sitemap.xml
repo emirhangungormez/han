@@ -542,4 +542,84 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/" />
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/" />
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/setup/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/setup/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/setup/" />
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/setup/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/setup/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/setup/" />
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/controls/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/controls/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/controls/" />
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/controls/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/controls/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/controls/" />
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/coop/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/coop/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/coop/" />
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/coop/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/coop/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/coop/" />
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/changelog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/changelog/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/changelog/" />
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/changelog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/changelog/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/changelog/" />
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

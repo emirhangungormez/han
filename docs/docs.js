@@ -153,6 +153,16 @@ document.addEventListener('DOMContentLoaded', () => {
                             { title: 'Settings & Console', href: '/docs/fab/bloodforgasp/settings/' },
                             { title: 'Changelog', href: '/docs/fab/bloodforgasp/changelog/' }
                         ]
+                    },
+                    {
+                        title: 'Tiny Mover Kit (Unity)',
+                        items: [
+                            { title: 'Overview', href: '/docs/fab/tinymoverkit/' },
+                            { title: 'Setup & Install', href: '/docs/fab/tinymoverkit/setup/' },
+                            { title: 'How to Play & Controls', href: '/docs/fab/tinymoverkit/controls/' },
+                            { title: 'Co-op & Components', href: '/docs/fab/tinymoverkit/coop/' },
+                            { title: 'Changelog', href: '/docs/fab/tinymoverkit/changelog/' }
+                        ]
                     }
                 ],
                 customLinks: [
@@ -242,6 +252,16 @@ document.addEventListener('DOMContentLoaded', () => {
                             { title: 'Kurulum', href: '/docs/tr/fab/bloodforgasp/setup/' },
                             { title: 'Ayarlar ve Konsol', href: '/docs/tr/fab/bloodforgasp/settings/' },
                             { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/bloodforgasp/changelog/' }
+                        ]
+                    },
+                    {
+                        title: 'Tiny Mover Kit (Unity)',
+                        items: [
+                            { title: 'Genel Bakış', href: '/docs/tr/fab/tinymoverkit/' },
+                            { title: 'Yükleme ve Kurulum', href: '/docs/tr/fab/tinymoverkit/setup/' },
+                            { title: 'Nasıl Oynanır ve Kontroller', href: '/docs/tr/fab/tinymoverkit/controls/' },
+                            { title: 'Co-op ve Bileşenler', href: '/docs/tr/fab/tinymoverkit/coop/' },
+                            { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/tinymoverkit/changelog/' }
                         ]
                     }
                 ],
@@ -430,7 +450,12 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'Mover Bodycam Shooter Kit: Kurulum', desc: 'Kurulum, gereksinimler, silah, eşya, aksesuar, NPC ve dil.', href: '/docs/tr/fab/moverbodycam/setup/' },
         { title: 'Mover Bodycam Shooter Kit: Kontroller', desc: 'Klavye ve gamepad kontrolleri.', href: '/docs/tr/fab/moverbodycam/controls/' },
         { title: 'Mover Bodycam Shooter Kit: Sınıflar ve Konsol', desc: 'Ana sınıflar, konsol komutları ve notlar.', href: '/docs/tr/fab/moverbodycam/classes/' },
-        { title: 'Mover Bodycam Shooter Kit: Değişiklik Günlüğü', desc: 'Mover Bodycam Shooter Kit sürüm geçmişi ve güncellemeler.', href: '/docs/tr/fab/moverbodycam/changelog/' }
+        { title: 'Mover Bodycam Shooter Kit: Değişiklik Günlüğü', desc: 'Mover Bodycam Shooter Kit sürüm geçmişi ve güncellemeler.', href: '/docs/tr/fab/moverbodycam/changelog/' },
+        { title: 'Tiny Mover Kit (Unity)', desc: 'Unity 6 için fizikli eller, esnek kollar, taşıma/fırlatma, tırmanma ve Netcode online co-op karakter kiti.', href: '/docs/tr/fab/tinymoverkit/' },
+        { title: 'Tiny Mover Kit: Yükleme ve Kurulum', desc: 'Unity Hub kurulumu, kendi URP projenize yükleme, klasör yapısı ve sorun giderme.', href: '/docs/tr/fab/tinymoverkit/setup/' },
+        { title: 'Tiny Mover Kit: Nasıl Oynanır ve Kontroller', desc: 'Klavye/fare ve gamepad kontrolleri, sol/sağ el tutma, arkadaş fırlatma, tırmanma ve oyun alanı.', href: '/docs/tr/fab/tinymoverkit/controls/' },
+        { title: 'Tiny Mover Kit: Co-op ve Bileşenler', desc: 'Host yönetimli Netcode for GameObjects co-op, komut satırı testleri ve C# bileşenleri.', href: '/docs/tr/fab/tinymoverkit/coop/' },
+        { title: 'Tiny Mover Kit: Değişiklik Günlüğü', desc: 'Tiny Mover Kit sürüm geçmişi ve güncellemeler.', href: '/docs/tr/fab/tinymoverkit/changelog/' }
     ] : [
         { title: 'Welcome', desc: 'Main hub for HAN Interactive Entertainment official documentation.', href: '/docs/' },
         { title: '100 Essential Blueprint Nodes (UE5)', desc: 'YouTube series: Unreal Engine 5 core blueprint nodes index and reference.', href: '/docs/blueprint/' },
@@ -466,7 +491,12 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'Mover Bodycam Shooter Kit: Setup', desc: 'Installing, requirements, weapons, pickups, attachments, NPCs and languages.', href: '/docs/fab/moverbodycam/setup/' },
         { title: 'Mover Bodycam Shooter Kit: Controls', desc: 'Keyboard and gamepad controls.', href: '/docs/fab/moverbodycam/controls/' },
         { title: 'Mover Bodycam Shooter Kit: Classes & Console', desc: 'Main classes, console commands and notes.', href: '/docs/fab/moverbodycam/classes/' },
-        { title: 'Mover Bodycam Shooter Kit: Changelog', desc: 'Mover Bodycam Shooter Kit release history and updates.', href: '/docs/fab/moverbodycam/changelog/' }
+        { title: 'Mover Bodycam Shooter Kit: Changelog', desc: 'Mover Bodycam Shooter Kit release history and updates.', href: '/docs/fab/moverbodycam/changelog/' },
+        { title: 'Tiny Mover Kit (Unity)', desc: 'Physics character kit for Unity 6 with independent hands, stretchy arms, carry & throw, climbing and Netcode online co-op.', href: '/docs/fab/tinymoverkit/' },
+        { title: 'Tiny Mover Kit: Setup & Install', desc: 'Unity Hub setup, installing into your own URP project, folder structure and troubleshooting.', href: '/docs/fab/tinymoverkit/setup/' },
+        { title: 'Tiny Mover Kit: How to Play & Controls', desc: 'Keyboard/mouse & gamepad controls, left/right hand grabbing, tossing friends, climbing and playground.', href: '/docs/fab/tinymoverkit/controls/' },
+        { title: 'Tiny Mover Kit: Co-op & Components', desc: 'Host-authoritative Netcode for GameObjects co-op, CLI test flags and C# components.', href: '/docs/fab/tinymoverkit/coop/' },
+        { title: 'Tiny Mover Kit: Changelog', desc: 'Tiny Mover Kit release history and updates.', href: '/docs/fab/tinymoverkit/changelog/' }
     ];
 
     function normText(s) {

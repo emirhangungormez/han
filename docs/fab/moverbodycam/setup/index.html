@@ -218,7 +218,7 @@
 <p>From Blueprints (<i>Bodycam | Items</i>): <code>RegisterItem</code> adds or replaces an item at run time, <code>FindItem</code> returns an item by <i>Id</i>, <code>GetItemIds</code> lists every id.</p>
 <p>In a packaged game the catalog has to be cooked: keep it in a folder the game uses, or add its folder to <i>Project Settings → Packaging → Additional Asset Directories to Cook</i>.</p>
 <h2 id="attachments">Attachments</h2>
-<figure class="docs-figure pk-shot"><img src="/img/docs/moverbodycam/attachments.jpg" alt="A red dot and a weapon light on the pistol." loading="lazy" width="1600" height="900"><figcaption class="docs-figcaption">A red dot and a weapon light on the pistol.</figcaption></figure>
+<figure class="docs-figure pk-shot"><img src="/img/docs/moverbodycam/attachments.jpg?v=20261220" alt="A red dot and a weapon light on the pistol." loading="lazy" width="1600" height="900"><figcaption class="docs-figcaption">A red dot and a weapon light on the pistol.</figcaption></figure>
 <p>Look at one on the table and press <b>E</b>: <i>Attach to gun</i> puts it on the weapon in your hands, <i>Take</i> puts it in your bag. The part it replaces goes to your bag, or to the floor. For quick testing, <b>I</b> (sight), <b>O</b> (light / laser) and <b>P</b> (muzzle) step through every attachment of that slot; <b>L</b> turns the light or laser on. Pickup ids: <code>RedDot</code>, <code>LightA</code>, <code>LightB</code>, <code>Laser</code>, <code>SuppressorA</code>, <code>SuppressorB</code>.</p>
 <h2 id="npc">Set up an NPC</h2>
 <p>Add <code>BodycamNPCLoadout</code> to the character in the level, then choose its torso gear, backpack, carried weapon and health.</p>
@@ -227,7 +227,7 @@
 <li>A round in the leg brings the character down; one in the arm makes it hold the arm.</li>
 <li><b>Death Limp Delay:</b> a killing round throws the character the same way, then it goes limp after this many seconds and stays down.</li>
 </ul>
-<figure class="docs-figure pk-shot"><img src="/img/docs/moverbodycam/down.jpg" alt="A killing round: the body stays down and bleeds." loading="lazy" width="1600" height="900"><figcaption class="docs-figcaption">A killing round: the body stays down and bleeds.</figcaption></figure>
+<figure class="docs-figure pk-shot"><img src="/img/docs/moverbodycam/down.jpg?v=20261220" alt="A killing round: the body stays down and bleeds." loading="lazy" width="1600" height="900"><figcaption class="docs-figcaption">A killing round: the body stays down and bleeds.</figcaption></figure>
 <h2 id="language">Change the language</h2>
 <p><b>F9</b> switches between English and Turkish in game. To add a language, add it to the kit's localization target (<code>Plugins/MoverBodycam/Config/Localization</code>), translate and compile it, and add its line to <code>BodycamLanguage::Supported()</code>.</p>
                 </div>
@@ -257,7 +257,7 @@
         </aside>
     </div>
 
-    <script src="/docs/docs.js?v=13.1"></script>
+    <script src="/docs/docs.js?v=13.2"></script>
     <!-- Search Modal -->
     <div class="docs-modal-backdrop" id="docs-search-modal">
         <div class="docs-search-modal">

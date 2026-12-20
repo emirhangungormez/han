@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiny Mover Kit — HAN Dokümantasyon</title>
+    <meta name="description" content="Tiny Mover Kit; Unity 6 için bağımsız fizikli eller, uzayan IK kollar, taşıma/fırlatma, tırmanma, fizik oyun alanı nesneleri ve Netcode for GameObjects tabanlı online co-op içeren fizik karakter kitidir.">
+    <meta name="author" content="HAN">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/">
+    <link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/">
+    <link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/">
+    <link rel="alternate" hreflang="x-default" href="https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="HAN">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:url" content="https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/">
+    <meta property="og:title" content="Tiny Mover Kit — HAN Dokümantasyon">
+    <meta property="og:description" content="Tiny Mover Kit; Unity 6 için bağımsız fizikli eller, uzayan IK kollar, taşıma/fırlatma, tırmanma, fizik oyun alanı nesneleri ve Netcode for GameObjects tabanlı online co-op içeren fizik karakter kitidir.">
+    <meta property="og:image" content="https://han.emirhangungormez.com.tr/img/docs/tinymoverkit/cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@emirhangngrmz">
+    <meta name="twitter:title" content="Tiny Mover Kit — HAN Dokümantasyon">
+    <meta name="twitter:description" content="Tiny Mover Kit; Unity 6 için bağımsız fizikli eller, uzayan IK kollar, taşıma/fırlatma, tırmanma, fizik oyun alanı nesneleri ve Netcode for GameObjects tabanlı online co-op içeren fizik karakter kitidir.">
+    <meta name="twitter:image" content="https://han.emirhangungormez.com.tr/img/docs/tinymoverkit/cover.jpg">
+    <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+    <link rel="stylesheet" href="/docs/style.css?v=13.3">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "TechArticle", "headline": "Tiny Mover Kit — HAN Dokümantasyon", "description": "Tiny Mover Kit; Unity 6 için bağımsız fizikli eller, uzayan IK kollar, taşıma/fırlatma, tırmanma, fizik oyun alanı nesneleri ve Netcode for GameObjects tabanlı online co-op içeren fizik karakter kitidir.", "inLanguage": "tr", "url": "https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/", "about": {"@type": "SoftwareApplication", "name": "Tiny Mover Kit", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "url": "https://www.fab.com/sellers/Han%20Interactive%20Entertaiment"}, "publisher": {"@type": "Organization", "name": "HAN", "url": "https://han.emirhangungormez.com.tr/"}}
+    </script>
+</head>
+<body>
+    <!-- Üst Başlık (Header) -->
+    <header class="docs-header">
+        <div class="docs-header-left">
+            <a href="/" class="docs-brand" aria-label="HAN Interactive Entertainment">
+                <img src="/img/logo.svg" alt="HAN" class="docs-brand-logo">
+            </a>
+
+            <nav class="docs-nav-links">
+                <a href="/docs/tr/" class="docs-nav-link active">Dokümantasyon</a>
+                <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-nav-link">Fab Mağazası</a>
+                <a href="/docs/tr/support/" class="docs-nav-link">Destek</a>
+            </nav>
+        </div>
+
+        <div class="docs-header-center">
+            <button type="button" class="docs-search-btn" aria-label="Dokümanlarda ara">
+                <div class="docs-search-btn-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <span>Dokümanlarda ara...</span>
+                </div>
+                <span class="docs-kbd">⌘K</span>
+            </button>
+        </div>
+
+        <div class="docs-header-right">
+            <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-btn-fab">
+                <span>Fab Mağazası</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+            </a>
+            <button type="button" class="docs-menu-toggle" aria-label="Menüyü Aç/Kapat">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Ana Çatı -->
+    <div class="docs-shell">
+        <!-- Sol Kenar Menüsü -->
+        <aside class="docs-sidebar">
+                        <div class="docs-sidebar-top">
+                <!-- Section 1: Dokümantasyon -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">Dokümantasyon</div>
+                    <a href="/docs/tr/" class="docs-sidebar-link">Giriş</a>
+                    <a href="/docs/tr/intro/" class="docs-sidebar-link">Stüdyo &amp; Vizyon</a>
+                    <a href="/docs/tr/support/" class="docs-sidebar-link active">Destek &amp; İletişim</a>
+                </div>
+
+                <!-- Section 2: YouTube Serileri -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">YouTube Serileri</div>
+                    <div class="docs-sidebar-folder">
+                        <div class="docs-sidebar-folder-title">
+                            <span>100 Temel Blueprint Node</span>
+                            <span class="docs-sidebar-chevron"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+                        </div>
+                        <div class="docs-sidebar-nested">
+                            <a href="/docs/tr/blueprint/" class="docs-sidebar-link">Genel Bakış (İndeks)</a>
+                            <a href="/docs/tr/blueprint/flow-control/branch/" class="docs-sidebar-link">01. Branch</a>
+                            <a href="/docs/tr/blueprint/flow-control/sequence/" class="docs-sidebar-link">02. Sequence</a>
+                            <a href="/docs/tr/blueprint/flow-control/do-once/" class="docs-sidebar-link">03. Do Once</a>
+                            <a href="/docs/tr/blueprint/timers/delay/" class="docs-sidebar-link">04. Delay</a>
+                            <a href="/docs/tr/blueprint/flow-control/do-n/" class="docs-sidebar-link">05. Do N</a>
+                            <a href="/docs/tr/blueprint/flow-control/gate/" class="docs-sidebar-link">06. Gate</a>
+                            <a href="/docs/tr/blueprint/sandbox/" class="docs-sidebar-link">Blueprint Kodlayıcı</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Fab Ürünleri -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">Fab Ürünleri</div>
+                    <div class="docs-sidebar-folder">
+                        <div class="docs-sidebar-folder-title">
+                            <span>Kılavuzlar &amp; Entegrasyon</span>
+                            <span class="docs-sidebar-chevron"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+                        </div>
+                        <div class="docs-sidebar-nested">
+                            <a href="/docs/tr/fab/getting-started/" class="docs-sidebar-link">İndirme ve Kurulum</a>
+                            <a href="/docs/tr/fab/unreal-engine/" class="docs-sidebar-link">Unreal Engine 5</a>
+                            <a href="/docs/tr/fab/unity/" class="docs-sidebar-link">Unity Motoru</a>
+                            <a href="/docs/tr/fab/optimization/" class="docs-sidebar-link">Optimizasyon Kılavuzu</a>
+                        </div>
+                    </div>
+                    <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-sidebar-link" style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>Fab Mağazası</span>
+                        <span style="font-size: 0.72rem; color: var(--text-muted); background: var(--bg-muted); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border-color);">Mağaza</span>
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- Alt Dil ve Tema Menüsü -->
+                                    <!-- Sidebar Footer -->
+                        <!-- Sidebar Footer -->
+            <div class="docs-sidebar-footer">
+                <div class="docs-theme-toggle-pill" role="radiogroup" aria-label="Tema seçici">
+                    <button type="button" class="docs-theme-btn" data-theme="system" title="Sistem">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </button>
+                    <button type="button" class="docs-theme-btn active" data-theme="light" title="Açık">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    </button>
+                    <button type="button" class="docs-theme-btn" data-theme="dark" title="Koyu">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </button>
+                </div>
+
+                <div class="docs-lang-wrap">
+                    <div class="docs-lang-pill" role="button" aria-haspopup="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        <span>Türkçe</span>
+                    </div>
+                    <div class="docs-lang-dropdown">
+                        <a href="/docs/fab/tinymoverkit/" class="docs-lang-option"><span>English</span></a>
+                        <a href="/docs/tr/fab/tinymoverkit/" class="docs-lang-option active"><span>Türkçe</span></a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Ana İçerik -->
+        <main class="docs-main">
+            <article class="docs-article">
+                <div class="docs-breadcrumb">
+                    <a href="/">Ana Sayfa</a>
+                    <span>/</span>
+                    <a href="/docs/tr/">Dokümanlar</a>
+                    <span>/</span>
+                    <span>Fab Ürünleri</span>
+                    <span>/</span>
+                    <span>Tiny Mover Kit</span>
+                </div>
+                <div class="pk-bar">
+                    <div class="pk-id"><span class="pk-logo">TM</span><div><b>Tiny Mover Kit</b><small>Unity 6 (6000.3+) · URP 17.3 · Fizik karakter ve online co-op kiti</small></div></div>
+                    <a class="pk-buy" href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer">Fab'de al ↗</a>
+                </div>
+                <nav class="pk-tabs"><a href="/docs/tr/fab/tinymoverkit/" class="active">Genel Bakış</a><a href="/docs/tr/fab/tinymoverkit/setup/">Yükleme ve kurulum</a><a href="/docs/tr/fab/tinymoverkit/controls/">Nasıl oynanır ve kontroller</a><a href="/docs/tr/fab/tinymoverkit/coop/">Co-op ve bileşenler</a><a href="/docs/tr/fab/tinymoverkit/changelog/">Değişiklik günlüğü</a></nav>
+                <h1 id="top" class="docs-title">Tiny Mover Kit</h1>
+                <p class="docs-lead">Unity 6 için fizik tabanlı karakter kiti: uzanan, tutan, taşıyan, fırlatan, sallanan ve tırmanan iki bağımsız ele sahip yürüyen/ragdoll karakter ve Netcode for GameObjects üzerine kurulu isteğe bağlı host yönetimli online co-op modülü.</p>
+                <div class="docs-content">
+<h2 id="features">Kitte neler var</h2>
+<figure class="docs-figure pk-shot"><img src="/img/docs/tinymoverkit/cover.jpg?v=20261220" alt="Tiny Mover Kit: Unity 6 için fizik tabanlı karakter ve 4 oyunculu online co-op kiti." loading="lazy" width="1600" height="900"><figcaption class="docs-figcaption">Tiny Mover Kit: Unity 6 için fizik tabanlı karakter ve 4 oyunculu online co-op kiti.</figcaption></figure>
+<ul>
+<li><b><a href="controls/#hands">İki bağımsız fizikli el:</a></b> sol ve sağ el baktığınız noktaya uzanır ve temas ettiğinde gerçek yay eklemleri (spring joint) kurar — 10 kg'a kadar nesneleri elde taşıyın, daha ağırlarını sürükleyin, tutamaçlara kenetlenin veya küçük eşyaları 9 yuvalı envantere koyun.</li>
+<li><b><a href="controls/#camera-arms">Birinci şahıs ve üçüncü şahıs esnek kollar:</a></b> <kbd>V</kbd> tuşuyla (0,25 sn yumuşak geçiş) kameraya bağlı FPS kolları ile tutunma noktasına 4 kata kadar uzayan iki kemikli IK TPS kolları arasında geçiş yapın.</li>
+<li><b><a href="controls/#carry-throw">Arkadaşını ve eşyaları taşıma &amp; fırlatma:</a></b> başka bir karakteri (veya kasa, varil, topu) iki elle tutup başınızın üstüne kaldırın, ardından kavisli şekilde fırlatın; düşen karakter ragdoll olur ve 1,5 sn sonra otomatik ayağa kalkar.</li>
+<li><b><a href="controls/#climb">Asılma, tırmanma ve üste çıkma (mantle):</a></b> sabit çıkıntılara, barlara, tırmanma duvarlarına, merdivenlere ve eklemli iplere tutunun; hareket tuşlarıyla salıncak/ip ivmesi kazanın ve çıkıntıların üstüne otomatik tırmanın.</li>
+<li><b><a href="controls/#playground">Fizik oyun alanı nesneleri:</a></b> binilebilir kaykaylar ve el arabaları, ezilip zıplayan jelatin bloklar, 11 tahtalı asma köprüler, trambolinler, hareketli/dönen platformlar, deviren süpürücü kollar, ragdoll kaydırakları, dolaşan NPC'ler ve skor kutuları.</li>
+<li><b><a href="coop/#online-coop">Host yönetimli online co-op (isteğe bağlı):</a></b> Netcode for GameObjects 2.14 ve Unity Transport (UDP port 7777) ile çalışır. Yalnızca NGO kuruluysa otomatik derlenir (<code>TMK_NETCODE</code>); NGO yoksa hiçbir ayar değiştirmeden tek oyunculu kit olarak çalışır.</li>
+</ul>
+<figure class="docs-figure pk-shot"><img src="/img/docs/tinymoverkit/hands.jpg?v=20261220" alt="Gerçek yay-sönümleyici eklemlere ve 9 yuvalı envantere sahip bağımsız sol ve sağ fizikli eller." loading="lazy" width="1600" height="900"><figcaption class="docs-figcaption">Gerçek yay-sönümleyici eklemlere ve 9 yuvalı envantere sahip bağımsız sol ve sağ fizikli eller.</figcaption></figure>
+<figure class="docs-figure pk-shot"><img src="/img/docs/tinymoverkit/arms.jpg?v=20261220" alt="Birinci şahıs kollar ve çarpışma duyarlı kamerayla üçüncü şahıs uzayan IK kollar." loading="lazy" width="1600" height="900"><figcaption class="docs-figcaption">Birinci şahıs kollar ve çarpışma duyarlı kamerayla üçüncü şahıs uzayan IK kollar.</figcaption></figure>
+<h2 id="quick-start">Hızlı başlangıç</h2>
+<ol class="pk-steps">
+<li><b>Projeyi açın veya içe aktarın:</b> <b>Unity 6000.3+</b> (<code>6000.3.11f1</code> ve URP <code>17.3</code> ile geliştirildi) içinde <code>Packages/com.tinymoverkit.core</code>, <code>Assets/TinyMoverKit</code> ve <code>Assets/Character</code> klasörlerinin projede olduğundan emin olun. Adım adım kurulum için <a href="setup/">Yükleme ve Kurulum</a> sayfasına bakın.</li>
+<li><b>Demo sahnesini açın:</b> üst menüden <code>Tiny Mover Kit → Open Demo Scene</code> seçeneğine tıklayın (veya doğrudan <code>Assets/TinyMoverKit/Demo.unity</code> sahnesini açın).</li>
+<li><b>Play'e basın:</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ile yürüyün, <kbd>Sol Fare</kbd> / <kbd>Sağ Fare</kbd> ile uzanıp tutun, <kbd>V</kbd> ile FPS/TPS kamerayı değiştirin veya <kbd>Esc</kbd> ile co-op Host / Join panelini açın. Tüm detaylar için <a href="controls/">Nasıl Oynanır ve Kontroller</a> sayfasına geçin.</li>
+</ol>
+<h2 id="specs">Teknik özet</h2>
+<figure class="docs-figure pk-shot"><img src="/img/docs/tinymoverkit/specs.jpg?v=20261220" alt="Paket özeti: Unity 6 URP, Tiny Mover Core motoru, tam C# kaynak kodu ve 13 otomatik PlayMode testi." loading="lazy" width="1600" height="900"><figcaption class="docs-figcaption">Paket özeti: Unity 6 URP, Tiny Mover Core motoru, tam C# kaynak kodu ve 13 otomatik PlayMode testi.</figcaption></figure>
+<table class="pk-table"><tbody>
+<tr><th>Motor</th><td>Unity 6 — <code>6000.3</code> veya üzeri (<code>6000.3.11f1</code> ile test edildi)</td></tr>
+<tr><th>İşleme hattı</th><td>Universal Render Pipeline (URP) <code>17.3</code></td></tr>
+<tr><th>Girdi</th><td>Unity Input System <code>1.20</code> (Klavye &amp; Fare + Gamepad)</td></tr>
+<tr><th>Co-op (isteğe bağlı)</th><td>Netcode for GameObjects <code>2.0+</code> (<code>2.14.0</code> ile test edildi) &amp; Unity Transport</td></tr>
+<tr><th>Kaynak kod</th><td>Tam C# kaynak kodu (<code>TinyMoverKit</code> ve <code>com.tinymoverkit.core</code> toplam ~14.000 satır)</td></tr>
+<tr><th>Otomatik testler</th><td>Hareket, kol IK, zemin teması, tutma ve parkuru doğrulayan 13 PlayMode testi</td></tr>
+</tbody></table>
+<h2 id="license">Lisans ve bildirimler</h2>
+<ul>
+<li>Seçtiğiniz Fab lisans katmanıyla (Personal veya Professional) satılır. Kendi oyun ve uygulamalarınızda kullanabilir, değiştirebilir ve derlenmiş olarak telifsiz yayınlayabilirsiniz.</li>
+<li>Alt katmandaki karakter motoru paketi (<code>Packages/com.tinymoverkit.core</code>) MIT lisanslıdır; kendi projenizde kredi verirken paket içindeki <code>LICENSE.md</code> ve kökteki <code>THIRD-PARTY-NOTICES.txt</code> bildirimini koruyun.</li>
+<li>Hedef dış hattı (outline), kitin kendi <code>AimOutline</code> bileşenini ve <code>TinyMoverKitOutlineHull</code> shader'ını kullanır; üçüncü taraf outline eklentisi içermez.</li>
+<li>Unity paketleri (URP, Input System, Netcode for GameObjects, Burst, Mathematics) pakete gömülmez; Package Manager bağımlılığı olarak kurulur.</li>
+</ul>
+<h2 id="support">Destek</h2>
+<p>Teknik sorularınız, hata bildirimleriniz veya geri bildirimleriniz için <a href="mailto:han23studio@gmail.com">han23studio@gmail.com</a> adresine yazabilir ya da <a href="/docs/tr/support/">Destek</a> sayfasını ziyaret edebilirsiniz.</p>
+                </div>
+                <div class="docs-pagination"><span></span><a href="/docs/tr/fab/tinymoverkit/setup/" class="docs-page-nav-card" style="text-align: right;"><span class="docs-page-nav-sub">Sonraki</span><span class="docs-page-nav-title">Yükleme ve kurulum →</span></a></div>
+            </article>
+        </main>
+
+        <!-- Sayfa İçi Başlık Takibi -->
+        <aside class="docs-toc">
+            <div class="docs-toc-title">Bu Sayfada</div>
+            <ul class="docs-toc-list">
+                <li><a href="#features" class="docs-toc-link active">Kitte neler var</a></li>
+                <li><a href="#quick-start" class="docs-toc-link">Hızlı başlangıç</a></li>
+                <li><a href="#specs" class="docs-toc-link">Teknik özet</a></li>
+                <li><a href="#license" class="docs-toc-link">Lisans ve bildirimler</a></li>
+                <li><a href="#support" class="docs-toc-link">Destek</a></li>
+            </ul>
+            <div class="docs-toc-actions">
+                <button type="button" class="docs-copy-page-btn" aria-label="Bu Sayfayı Kopyala">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <span>Bu Sayfayı Kopyala</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <script src="/docs/docs.js?v=13.2"></script>
+    <!-- Search Modal -->
+    <div class="docs-modal-backdrop" id="docs-search-modal">
+        <div class="docs-search-modal">
+            <div class="docs-modal-input-wrap">
+                <svg class="docs-modal-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" class="docs-modal-input" placeholder="Dokümanlarda ara..." aria-label="Arama sorgusu">
+                <span class="docs-kbd">ESC</span>
+            </div>
+            <div class="docs-modal-results">
+                <!-- Injected by docs.js -->
+            </div>
+        </div>
+    </div>
+</body>
+</html>

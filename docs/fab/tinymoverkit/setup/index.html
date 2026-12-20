@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiny Mover Kit: Setup & Install — HAN Documentation</title>
+    <meta name="description" content="System requirements, Unity Hub project setup, installing Tiny Mover Kit into an existing Unity 6 URP project, building your own scenes and troubleshooting.">
+    <meta name="author" content="HAN">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/setup/">
+    <link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/setup/">
+    <link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/tinymoverkit/setup/">
+    <link rel="alternate" hreflang="x-default" href="https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/setup/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="HAN">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/setup/">
+    <meta property="og:title" content="Tiny Mover Kit: Setup & Install — HAN Documentation">
+    <meta property="og:description" content="System requirements, Unity Hub project setup, installing Tiny Mover Kit into an existing Unity 6 URP project, building your own scenes and troubleshooting.">
+    <meta property="og:image" content="https://han.emirhangungormez.com.tr/img/docs/tinymoverkit/cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@emirhangngrmz">
+    <meta name="twitter:title" content="Tiny Mover Kit: Setup & Install — HAN Documentation">
+    <meta name="twitter:description" content="System requirements, Unity Hub project setup, installing Tiny Mover Kit into an existing Unity 6 URP project, building your own scenes and troubleshooting.">
+    <meta name="twitter:image" content="https://han.emirhangungormez.com.tr/img/docs/tinymoverkit/cover.jpg">
+    <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+    <link rel="stylesheet" href="/docs/style.css?v=13.3">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "TechArticle", "headline": "Tiny Mover Kit: Setup & Install — HAN Documentation", "description": "System requirements, Unity Hub project setup, installing Tiny Mover Kit into an existing Unity 6 URP project, building your own scenes and troubleshooting.", "inLanguage": "en", "url": "https://han.emirhangungormez.com.tr/docs/fab/tinymoverkit/setup/", "about": {"@type": "SoftwareApplication", "name": "Tiny Mover Kit", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "url": "https://www.fab.com/sellers/Han%20Interactive%20Entertaiment"}, "publisher": {"@type": "Organization", "name": "HAN", "url": "https://han.emirhangungormez.com.tr/"}}
+    </script>
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="docs-header">
+        <div class="docs-header-left">
+            <a href="/" class="docs-brand" aria-label="HAN Interactive Entertainment">
+                <img src="/img/logo.svg" alt="HAN" class="docs-brand-logo">
+            </a>
+
+            <nav class="docs-nav-links">
+                <a href="/docs/" class="docs-nav-link active">Documentation</a>
+                <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-nav-link">Fab Store</a>
+                <a href="/docs/support/" class="docs-nav-link">Support</a>
+            </nav>
+        </div>
+
+        <div class="docs-header-center">
+            <button type="button" class="docs-search-btn" aria-label="Search documentation">
+                <div class="docs-search-btn-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <span>Search documentation...</span>
+                </div>
+                <span class="docs-kbd">⌘K</span>
+            </button>
+        </div>
+
+        <div class="docs-header-right">
+            <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-btn-fab">
+                <span>Fab Store</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+            </a>
+            <button type="button" class="docs-menu-toggle" aria-label="Toggle Menu">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Shell -->
+    <div class="docs-shell">
+        <!-- Sidebar Navigation -->
+        <aside class="docs-sidebar">
+                                    <div class="docs-sidebar-top">
+                <!-- Section 1: Documentation -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">Documentation</div>
+                    <a href="/docs/" class="docs-sidebar-link">Welcome</a>
+                    <a href="/docs/intro/" class="docs-sidebar-link">Studio &amp; Vision</a>
+                    <a href="/docs/support/" class="docs-sidebar-link active">Support &amp; Inquiries</a>
+                </div>
+
+                <!-- Section 2: YouTube Series -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">YouTube Series</div>
+                    <div class="docs-sidebar-folder">
+                        <div class="docs-sidebar-folder-title">
+                            <span>100 Essential Blueprint Nodes</span>
+                            <span class="docs-sidebar-chevron"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+                        </div>
+                        <div class="docs-sidebar-nested">
+                            <a href="/docs/blueprint/" class="docs-sidebar-link">Overview (Index)</a>
+                            <a href="/docs/blueprint/flow-control/branch/" class="docs-sidebar-link">01. Branch</a>
+                            <a href="/docs/blueprint/flow-control/sequence/" class="docs-sidebar-link">02. Sequence</a>
+                            <a href="/docs/blueprint/flow-control/do-once/" class="docs-sidebar-link">03. Do Once</a>
+                            <a href="/docs/blueprint/timers/delay/" class="docs-sidebar-link">04. Delay</a>
+                            <a href="/docs/blueprint/flow-control/do-n/" class="docs-sidebar-link">05. Do N</a>
+                            <a href="/docs/blueprint/flow-control/gate/" class="docs-sidebar-link">06. Gate</a>
+                            <a href="/docs/blueprint/sandbox/" class="docs-sidebar-link">Blueprint Encoder</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Fab Products -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">Fab Products</div>
+                    <div class="docs-sidebar-folder">
+                        <div class="docs-sidebar-folder-title">
+                            <span>Guides &amp; Integration</span>
+                            <span class="docs-sidebar-chevron"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+                        </div>
+                        <div class="docs-sidebar-nested">
+                            <a href="/docs/fab/getting-started/" class="docs-sidebar-link">Download &amp; Setup</a>
+                            <a href="/docs/fab/unreal-engine/" class="docs-sidebar-link">Unreal Engine 5</a>
+                            <a href="/docs/fab/unity/" class="docs-sidebar-link">Unity Engine</a>
+                            <a href="/docs/fab/optimization/" class="docs-sidebar-link">Optimization Guide</a>
+                        </div>
+                    </div>
+                    <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-sidebar-link" style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>Fab Store</span>
+                        <span style="font-size: 0.72rem; color: var(--text-muted); background: var(--bg-muted); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border-color);">Store</span>
+                    </a>
+                </div>
+            </div>
+
+
+<!-- Sidebar Footer -->
+                        <!-- Sidebar Footer -->
+            <div class="docs-sidebar-footer">
+                <div class="docs-theme-toggle-pill" role="radiogroup" aria-label="Theme selector">
+                    <button type="button" class="docs-theme-btn" data-theme="system" title="System">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </button>
+                    <button type="button" class="docs-theme-btn active" data-theme="light" title="Light">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    </button>
+                    <button type="button" class="docs-theme-btn" data-theme="dark" title="Dark">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </button>
+                </div>
+
+                <div class="docs-lang-wrap">
+                    <div class="docs-lang-pill" role="button" aria-haspopup="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        <span>English</span>
+                    </div>
+                    <div class="docs-lang-dropdown">
+                        <a href="/docs/fab/tinymoverkit/setup/" class="docs-lang-option active"><span>English</span></a>
+                        <a href="/docs/tr/fab/tinymoverkit/setup/" class="docs-lang-option"><span>Türkçe</span></a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="docs-main">
+            <article class="docs-article">
+                <div class="docs-breadcrumb">
+                    <a href="/en/">Home</a>
+                    <span>/</span>
+                    <a href="/docs/">Docs</a>
+                    <span>/</span>
+                    <span>Fab Products</span>
+                    <span>/</span>
+                    <span>Tiny Mover Kit</span>
+                </div>
+                <div class="pk-bar">
+                    <div class="pk-id"><span class="pk-logo">TM</span><div><b>Tiny Mover Kit</b><small>Unity 6 (6000.3+) · URP 17.3 · Physics character &amp; online co-op kit</small></div></div>
+                    <a class="pk-buy" href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer">Get on Fab ↗</a>
+                </div>
+                <nav class="pk-tabs"><a href="/docs/fab/tinymoverkit/">Overview</a><a href="/docs/fab/tinymoverkit/setup/" class="active">Setup & install</a><a href="/docs/fab/tinymoverkit/controls/">How to play & controls</a><a href="/docs/fab/tinymoverkit/coop/">Co-op & components</a><a href="/docs/fab/tinymoverkit/changelog/">Changelog</a></nav>
+                <h1 id="top" class="docs-title">Tiny Mover Kit: Setup & Install</h1>
+                <p class="docs-lead">How to open the ready-to-play project in Unity 6 or install Tiny Mover Kit into your own URP project step by step.</p>
+                <div class="docs-content">
+<h2 id="requirements">1. Requirements</h2>
+<table class="pk-table"><thead><tr><th>Dependency</th><th>Version &amp; setup</th></tr></thead><tbody>
+<tr><th>Unity</th><td><code>6000.3</code> or newer (developed and tested on <code>6000.3.11f1</code>)</td></tr>
+<tr><th>Render pipeline</th><td>Universal Render Pipeline (URP) <code>17.3</code></td></tr>
+<tr><th>Input System</th><td><code>1.20</code> — set <code>Edit → Project Settings → Player → Active Input Handling</code> to <b>Input System Package</b> or <b>Both</b></td></tr>
+<tr><th>Physics math</th><td><code>Burst 1.8</code> and <code>Mathematics 1.3</code> (installed automatically by Unity Package Manager)</td></tr>
+<tr><th>Online co-op (optional)</th><td><code>Netcode for GameObjects 2.0+</code> (tested with <code>2.14.0</code>) and <code>Unity Transport</code></td></tr>
+<tr><th>Core motor</th><td><code>Packages/com.tinymoverkit.core</code> (included with the kit; must sit in your project's <code>Packages</code> folder)</td></tr>
+</tbody></table>
+<h2 id="open-project">2. Opening the full demo project</h2>
+<p>If you downloaded the complete project archive from Fab:</p>
+<ol class="pk-steps">
+<li><b>Install Unity 6000.3.11f1</b> (or newer 6000.3+) through <b>Unity Hub</b>.</li>
+<li><b>Extract the archive</b> to disk and click <b>Add → Add project from disk</b> in Unity Hub, then select the extracted project folder. (First launch rebuilds <code>Library/</code> and takes a couple of minutes.)</li>
+<li><b>Open the demo scene:</b> in the top menu bar click <code>Tiny Mover Kit → Open Demo Scene</code> (or open <code>Assets/TinyMoverKit/Demo.unity</code> in the Project window).</li>
+<li><b>Press Play</b> in the Unity Editor to jump straight into the playground.</li>
+</ol>
+<h2 id="install-existing">3. Installing into your own project</h2>
+<p>To bring Tiny Mover Kit into an existing Unity 6 project:</p>
+<ol class="pk-steps">
+<li><b>Install required Unity packages:</b> open <code>Window → Package Manager</code> (Unity Registry) and install <b>Input System</b>, <b>Universal RP</b>, and — if you want online multiplayer — <b>Netcode for GameObjects</b>.</li>
+<li><b>Enable Input System handling:</b> check <code>Edit → Project Settings → Player → Active Input Handling</code> and set it to <b>Input System Package</b> or <b>Both</b> (the editor will prompt to restart).</li>
+<li><b>Copy the core motor package:</b> copy the <code>com.tinymoverkit.core</code> folder into your project's <code>Packages/</code> directory so Unity resolves <code>Packages/com.tinymoverkit.core/package.json</code>.</li>
+<li><b>Copy or import the kit assets:</b> copy <code>Assets/TinyMoverKit</code> and <code>Assets/Character</code> into your project's <code>Assets/</code> folder (or import <code>TinyMoverKit.unitypackage</code> via <code>Assets → Import Package → Custom Package...</code>).</li>
+<li><b>Check URP assignment:</b> make sure a URP asset is assigned under <code>Edit → Project Settings → Graphics</code> and <code>Quality</code>. If you need a ready starting point, the kit ships <code>URP.asset</code> and <code>URP_Renderer.asset</code> inside <code>Assets/TinyMoverKit</code>. Add <code>Demo.unity</code> to <code>File → Build Profiles / Scene List</code> if you plan to make standalone builds.</li>
+<li><b>Launch the demo:</b> click <code>Tiny Mover Kit → Open Demo Scene</code> and press <b>Play</b>.</li>
+</ol>
+<div class="docs-callout">
+<strong>Single-player vs. Online Co-op compilation</strong>
+<p>The co-op module compiles automatically only when <b>Netcode for GameObjects</b> is present in the project (via the <code>TMK_NETCODE</code> scripting define). Without NGO installed, Tiny Mover Kit works out of the box as a pure single-player kit with zero compile errors.</p>
+</div>
+<h2 id="folder-layout">4. Folder layout</h2>
+<div class="docs-code-block">
+<div class="docs-code-header"><span>Project Structure</span></div>
+<pre class="docs-code-pre"><code>Assets/
+  Character/                Low-poly character model, FPS hands model, eye &amp; skin materials
+  TinyMoverKit/
+    Runtime/                All core gameplay scripts (hands, IK, camera, props, UI)
+    Netcode/                Optional host-authoritative co-op module (+ Netcode/Editor tools)
+    Editor/                 "Tiny Mover Kit &gt; Open Demo Scene" menu item
+    Materials/              Demo playground materials, hull outline shader and textures
+    Support/                Camera, input and character-view helpers used by the demo rig
+    Tests/                  13 automated PlayMode tests
+    Demo.unity              Full interactive playground demo scene
+Packages/
+  com.tinymoverkit.core     Physics character motor &amp; active-ragdoll core package</code></pre>
+</div>
+<h2 id="own-scene">5. Building your own scene</h2>
+<ol class="pk-steps">
+<li><b>Start from <code>Demo.unity</code></b> (duplicate it and delete props you do not need) — the player rig, camera rig and HUD are regular scene GameObjects with no hidden singletons.</li>
+<li><b>Make objects pickable:</b> add <code>Grabbable</code> (alongside a <code>Rigidbody</code> and <code>Collider</code>) to any prop the player should pick up, carry or throw. Add an optional <code>GripPoint</code> child transform to define exact handle alignment.</li>
+<li><b>Add swinging &amp; climbing surfaces:</b> fixed ledges, walls and bars can be gripped directly without extra components. Add <code>Hangable</code> to dynamic swinging bodies (rope links, swings, suspended bars) so player weight pulls on them.</li>
+<li><b>Place playground hazards &amp; toys:</b> drag <code>Trampoline</code>, <code>MovingPlatform</code>, <code>RagdollZone</code>, <code>Knocker</code> and <code>Skateboard</code> prefabs/objects from the demo and tweak their Inspector fields (every field has tooltips).</li>
+<li><b>Tune character feel safely:</b> movement and balance parameters live in <code>CharacterSettings</code>, <code>CharacterMotorSettings</code>, <code>CharacterGait</code> and <code>CharacterStep</code> inside <code>Assets/TinyMoverKit</code>. Duplicate those assets before editing so you always keep the reference presets.</li>
+</ol>
+<h2 id="troubleshooting">6. Troubleshooting</h2>
+<table class="pk-table"><thead><tr><th>Symptom</th><th>Fix</th></tr></thead><tbody>
+<tr><th>Character does not move / input ignored</th><td>Set <code>Project Settings → Player → Active Input Handling</code> to <b>Input System Package</b> or <b>Both</b>, then allow Unity Editor to restart.</td></tr>
+<tr><th>Pink / magenta materials</th><td>Assign a Universal Render Pipeline asset in <code>Project Settings → Graphics</code> (you can use <code>Assets/TinyMoverKit/URP.asset</code>).</td></tr>
+<tr><th>Compile errors mentioning <code>TMK.*</code></th><td><code>com.tinymoverkit.core</code> is missing from your project's <code>Packages/</code> folder. Copy it into <code>Packages/com.tinymoverkit.core</code>.</td></tr>
+<tr><th>Co-op panel or scripts missing</th><td>Install <b>Netcode for GameObjects</b> from Package Manager; the co-op assembly is excluded until NGO is installed.</td></tr>
+</tbody></table>
+                </div>
+                <div class="docs-pagination"><a href="/docs/fab/tinymoverkit/" class="docs-page-nav-card"><span class="docs-page-nav-sub">Previous</span><span class="docs-page-nav-title">← Overview</span></a><a href="/docs/fab/tinymoverkit/controls/" class="docs-page-nav-card" style="text-align: right;"><span class="docs-page-nav-sub">Next</span><span class="docs-page-nav-title">How to play & controls →</span></a></div>
+            </article>
+        </main>
+
+        <!-- Table of Contents -->
+        <aside class="docs-toc">
+            <div class="docs-toc-title">On this page</div>
+            <ul class="docs-toc-list">
+                <li><a href="#requirements" class="docs-toc-link active">Requirements</a></li>
+                <li><a href="#open-project" class="docs-toc-link">Opening the full demo project</a></li>
+                <li><a href="#install-existing" class="docs-toc-link">Installing into your own project</a></li>
+                <li><a href="#folder-layout" class="docs-toc-link">Folder layout</a></li>
+                <li><a href="#own-scene" class="docs-toc-link">Building your own scene</a></li>
+                <li><a href="#troubleshooting" class="docs-toc-link">Troubleshooting</a></li>
+            </ul>
+            <div class="docs-toc-actions">
+                <button type="button" class="docs-copy-page-btn" aria-label="Copy Page Link">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <span>Copy Page Link</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <script src="/docs/docs.js?v=13.2"></script>
+    <!-- Search Modal -->
+    <div class="docs-modal-backdrop" id="docs-search-modal">
+        <div class="docs-search-modal">
+            <div class="docs-modal-input-wrap">
+                <svg class="docs-modal-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" class="docs-modal-input" placeholder="Search documentation..." aria-label="Search query">
+                <span class="docs-kbd">ESC</span>
+            </div>
+            <div class="docs-modal-results">
+                <!-- Injected by docs.js -->
+            </div>
+        </div>
+    </div>
+</body>
+</html>
