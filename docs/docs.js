@@ -146,6 +146,16 @@ document.addEventListener('DOMContentLoaded', () => {
                         ]
                     },
                     {
+                        title: 'Verdant Ivy',
+                        items: [
+                            { title: 'Overview', href: '/docs/fab/verdantivy/' },
+                            { title: 'Setup & Tools', href: '/docs/fab/verdantivy/setup/' },
+                            { title: 'Presets & Settings', href: '/docs/fab/verdantivy/settings/' },
+                            { title: 'Blueprint & Lianas', href: '/docs/fab/verdantivy/blueprint/' },
+                            { title: 'Changelog', href: '/docs/fab/verdantivy/changelog/' }
+                        ]
+                    },
+                    {
                         title: 'Blood for GASP',
                         items: [
                             { title: 'Overview', href: '/docs/fab/bloodforgasp/' },
@@ -243,6 +253,16 @@ document.addEventListener('DOMContentLoaded', () => {
                             { title: 'Kontroller', href: '/docs/tr/fab/moverbodycam/controls/' },
                             { title: 'Sınıflar ve Konsol', href: '/docs/tr/fab/moverbodycam/classes/' },
                             { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/moverbodycam/changelog/' }
+                        ]
+                    },
+                    {
+                        title: 'Verdant Ivy',
+                        items: [
+                            { title: 'Genel Bakış', href: '/docs/tr/fab/verdantivy/' },
+                            { title: 'Kurulum ve Araçlar', href: '/docs/tr/fab/verdantivy/setup/' },
+                            { title: 'Preset\'ler ve Ayarlar', href: '/docs/tr/fab/verdantivy/settings/' },
+                            { title: 'Blueprint ve Lianalar', href: '/docs/tr/fab/verdantivy/blueprint/' },
+                            { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/verdantivy/changelog/' }
                         ]
                     },
                     {
@@ -442,6 +462,11 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'BodycamKit: Ayarlar ve Uyumluluk', desc: 'Bileşen ayarları, proje ayarları, UE 5.8, Windows.', href: '/docs/tr/fab/bodycamkit/settings/' },
         { title: 'BodycamKit: Blueprint ve Konsol', desc: 'Blueprint fonksiyonları, olaylar ve konsol komutları.', href: '/docs/tr/fab/bodycamkit/blueprint/' },
         { title: 'BodycamKit: Değişiklik Günlüğü', desc: 'BodycamKit sürüm geçmişi ve güncellemeler.', href: '/docs/tr/fab/bodycamkit/changelog/' },
+        { title: 'Verdant Ivy', desc: 'Verdant Ivy, level\'ınızdaki geometriye sarmaşık, çiçek ve liana boyayan bir Unreal Engine editör modudur.', href: '/docs/tr/fab/verdantivy/' },
+        { title: 'Verdant Ivy: Kurulum ve Araçlar', desc: 'Verdant Ivy kurulumu, ilk bitki, beş araç, Overgrow ve diğer işlemler.', href: '/docs/tr/fab/verdantivy/setup/' },
+        { title: 'Verdant Ivy: Preset\'ler ve Ayarlar', desc: 'Verdant Ivy\'nin 16 preset\'i, büyüme ayarları, kendi yapraklarınız, mevsimler, rüzgâr, performans ve bake.', href: '/docs/tr/fab/verdantivy/settings/' },
+        { title: 'Verdant Ivy: Blueprint ve Lianalar', desc: 'Verdant Ivy\'nin Blueprint ve Python fonksiyonları, oyun sırasında büyütme ve ip fizikli lianalar.', href: '/docs/tr/fab/verdantivy/blueprint/' },
+        { title: 'Verdant Ivy: Değişiklik Günlüğü', desc: 'Verdant Ivy sürüm geçmişi ve güncellemeler.', href: '/docs/tr/fab/verdantivy/changelog/' },
         { title: 'Blood for GASP', desc: 'Game Animation Sample için mermi kanı: yara fışkırması, damlalar, lekeler, kanama ve kan gölü.', href: '/docs/tr/fab/bloodforgasp/' },
         { title: 'Blood for GASP: Kurulum', desc: 'Kurulum, nokta hasarı ve GASP atışına bağlama.', href: '/docs/tr/fab/bloodforgasp/setup/' },
         { title: 'Blood for GASP: Ayarlar ve Konsol', desc: 'Bileşen ayarları, konsol değişkenleri, içerik ve uyumluluk.', href: '/docs/tr/fab/bloodforgasp/settings/' },
@@ -483,6 +508,11 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'BodycamKit: Settings & Compatibility', desc: 'Component settings, project settings, UE 5.8, Windows.', href: '/docs/fab/bodycamkit/settings/' },
         { title: 'BodycamKit: Blueprint & Console', desc: 'Blueprint functions, events and console commands.', href: '/docs/fab/bodycamkit/blueprint/' },
         { title: 'BodycamKit: Changelog', desc: 'BodycamKit release history and updates.', href: '/docs/fab/bodycamkit/changelog/' },
+        { title: 'Verdant Ivy', desc: 'Verdant Ivy is an Unreal Engine editor mode that paints ivy, creepers, blossoms and lianas onto the geometry in your level.', href: '/docs/fab/verdantivy/' },
+        { title: 'Verdant Ivy: Setup & Tools', desc: 'Installing Verdant Ivy, painting the first plant, the five tools, Overgrow and the other actions.', href: '/docs/fab/verdantivy/setup/' },
+        { title: 'Verdant Ivy: Presets & Settings', desc: 'The 16 presets of Verdant Ivy, growth settings, your own leaves, seasons, wind, performance and baking.', href: '/docs/fab/verdantivy/settings/' },
+        { title: 'Verdant Ivy: Blueprint & Lianas', desc: 'Blueprint and Python functions of Verdant Ivy, growing plants in a running game and lianas with rope physics.', href: '/docs/fab/verdantivy/blueprint/' },
+        { title: 'Verdant Ivy: Changelog', desc: 'Verdant Ivy release history and updates.', href: '/docs/fab/verdantivy/changelog/' },
         { title: 'Blood for GASP', desc: 'Bullet blood for the Game Animation Sample: wound sprays, droplets, splats, bleeding and pools.', href: '/docs/fab/bloodforgasp/' },
         { title: 'Blood for GASP: Setup', desc: 'Installing, point damage and connecting the GASP shot.', href: '/docs/fab/bloodforgasp/setup/' },
         { title: 'Blood for GASP: Settings & Console', desc: 'Component settings, console variables, content and compatibility.', href: '/docs/fab/bloodforgasp/settings/' },

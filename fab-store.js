@@ -15,6 +15,14 @@
             descEn: "Realistic farm-to-market 3D asset pack featuring produce, crates, jars, baskets, spices, saplings and market props for Unreal Engine Nanite & Blender."
         },
         {
+            uids: [],
+            match: /verdant ivy/i,
+            docsSlug: "verdantivy",
+            localCover: "/img/docs/verdantivy/cover.jpg?v=20261225",
+            descTr: "Level'ınıza sarmaşık, çiçek ve liana boyayan editör modu: 16 preset, büyüme, mevsimler ve ip fizikli lianalar.",
+            descEn: "Editor mode that paints ivy, creepers, blossoms and lianas onto your level: 16 presets, growth, seasons and lianas with rope physics."
+        },
+        {
             uids: ["21f9e887-00f5-4c15-97a3-d709819dcda3"],
             match: /blood for gasp/i,
             docsSlug: "bloodforgasp",
