@@ -16,6 +16,14 @@
         },
         {
             uids: [],
+            match: /meshmelt/i,
+            docsSlug: "meshmelt",
+            localCover: "/img/docs/meshmelt/cover.jpg?v=20261225",
+            descTr: "Kayaları, gövdeleri ve duvarları araziyle ve birbirleriyle kaynaştırır: materyal değişikliği yok, 10 preset, tek volume ile bütün alan.",
+            descEn: "Blends rocks, trunks and walls with the terrain and with each other: no material changes, 10 presets, one volume for a whole area."
+        },
+        {
+            uids: [],
             match: /verdant ivy/i,
             docsSlug: "verdantivy",
             localCover: "/img/docs/verdantivy/cover.jpg?v=20261225",

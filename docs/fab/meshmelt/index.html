@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeshMelt — HAN Documentation</title>
+    <meta name="description" content="MeshMelt is an Unreal Engine plugin that blends meshes with the landscape and with each other, without changing any material.">
+    <meta name="author" content="HAN">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://han.emirhangungormez.com.tr/docs/fab/meshmelt/">
+    <link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/meshmelt/">
+    <link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/meshmelt/">
+    <link rel="alternate" hreflang="x-default" href="https://han.emirhangungormez.com.tr/docs/fab/meshmelt/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="HAN">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://han.emirhangungormez.com.tr/docs/fab/meshmelt/">
+    <meta property="og:title" content="MeshMelt — HAN Documentation">
+    <meta property="og:description" content="MeshMelt is an Unreal Engine plugin that blends meshes with the landscape and with each other, without changing any material.">
+    <meta property="og:image" content="https://han.emirhangungormez.com.tr/img/docs/meshmelt/cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@emirhangngrmz">
+    <meta name="twitter:title" content="MeshMelt — HAN Documentation">
+    <meta name="twitter:description" content="MeshMelt is an Unreal Engine plugin that blends meshes with the landscape and with each other, without changing any material.">
+    <meta name="twitter:image" content="https://han.emirhangungormez.com.tr/img/docs/meshmelt/cover.jpg">
+    <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+    <link rel="stylesheet" href="/docs/style.css?v=13.3">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "TechArticle", "headline": "MeshMelt — HAN Documentation", "description": "MeshMelt is an Unreal Engine plugin that blends meshes with the landscape and with each other, without changing any material.", "inLanguage": "en", "url": "https://han.emirhangungormez.com.tr/docs/fab/meshmelt/", "about": {"@type": "SoftwareApplication", "name": "MeshMelt", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows", "url": "https://www.fab.com/sellers/Han%20Interactive%20Entertaiment"}, "publisher": {"@type": "Organization", "name": "HAN", "url": "https://han.emirhangungormez.com.tr/"}}
+    </script>
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="docs-header">
+        <div class="docs-header-left">
+            <a href="/" class="docs-brand" aria-label="HAN Interactive Entertainment">
+                <img src="/img/logo.svg" alt="HAN" class="docs-brand-logo">
+            </a>
+
+            <nav class="docs-nav-links">
+                <a href="/docs/" class="docs-nav-link active">Documentation</a>
+                <a href="/en/fab.html" class="docs-nav-link">Fab Products</a>
+                <a href="/docs/support/" class="docs-nav-link">Support</a>
+            </nav>
+        </div>
+
+        <div class="docs-header-center">
+            <button type="button" class="docs-search-btn" aria-label="Search documentation">
+                <div class="docs-search-btn-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <span>Search documentation...</span>
+                </div>
+                <span class="docs-kbd">⌘K</span>
+            </button>
+        </div>
+
+        <div class="docs-header-right">
+            <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-btn-fab">
+                <span>Fab Store</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+            </a>
+            <button type="button" class="docs-menu-toggle" aria-label="Toggle Menu">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Shell -->
+    <div class="docs-shell">
+        <!-- Sidebar Navigation -->
+        <aside class="docs-sidebar">
+                                    <div class="docs-sidebar-top">
+                <!-- Section 1: Documentation -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">Documentation</div>
+                    <a href="/docs/" class="docs-sidebar-link">Welcome</a>
+                    <a href="/docs/intro/" class="docs-sidebar-link">Studio &amp; Vision</a>
+                    <a href="/docs/support/" class="docs-sidebar-link active">Support &amp; Inquiries</a>
+                </div>
+
+                <!-- Section 2: YouTube Series -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">YouTube Series</div>
+                    <div class="docs-sidebar-folder">
+                        <div class="docs-sidebar-folder-title">
+                            <span>100 Essential Blueprint Nodes</span>
+                            <span class="docs-sidebar-chevron"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+                        </div>
+                        <div class="docs-sidebar-nested">
+                            <a href="/docs/blueprint/" class="docs-sidebar-link">Overview (Index)</a>
+                            <a href="/docs/blueprint/flow-control/branch/" class="docs-sidebar-link">01. Branch</a>
+                            <a href="/docs/blueprint/flow-control/sequence/" class="docs-sidebar-link">02. Sequence</a>
+                            <a href="/docs/blueprint/flow-control/do-once/" class="docs-sidebar-link">03. Do Once</a>
+                            <a href="/docs/blueprint/timers/delay/" class="docs-sidebar-link">04. Delay</a>
+                            <a href="/docs/blueprint/flow-control/do-n/" class="docs-sidebar-link">05. Do N</a>
+                            <a href="/docs/blueprint/flow-control/gate/" class="docs-sidebar-link">06. Gate</a>
+                            <a href="/docs/blueprint/sandbox/" class="docs-sidebar-link">Blueprint Encoder</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Fab Products -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">Fab Products</div>
+                    <div class="docs-sidebar-folder">
+                        <div class="docs-sidebar-folder-title">
+                            <span>Guides &amp; Integration</span>
+                            <span class="docs-sidebar-chevron"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+                        </div>
+                        <div class="docs-sidebar-nested">
+                            <a href="/docs/fab/getting-started/" class="docs-sidebar-link">Download &amp; Setup</a>
+                            <a href="/docs/fab/unreal-engine/" class="docs-sidebar-link">Unreal Engine 5</a>
+                            <a href="/docs/fab/unity/" class="docs-sidebar-link">Unity Engine</a>
+                            <a href="/docs/fab/optimization/" class="docs-sidebar-link">Optimization Guide</a>
+                        </div>
+                    </div>
+                    <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-sidebar-link" style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>Fab Store</span>
+                        <span style="font-size: 0.72rem; color: var(--text-muted); background: var(--bg-muted); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border-color);">Store</span>
+                    </a>
+                </div>
+            </div>
+
+
+<!-- Sidebar Footer -->
+                        <!-- Sidebar Footer -->
+            <div class="docs-sidebar-footer">
+                <div class="docs-theme-toggle-pill" role="radiogroup" aria-label="Theme selector">
+                    <button type="button" class="docs-theme-btn" data-theme="system" title="System">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </button>
+                    <button type="button" class="docs-theme-btn active" data-theme="light" title="Light">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    </button>
+                    <button type="button" class="docs-theme-btn" data-theme="dark" title="Dark">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </button>
+                </div>
+
+                <div class="docs-lang-wrap">
+                    <div class="docs-lang-pill" role="button" aria-haspopup="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        <span>English</span>
+                    </div>
+                    <div class="docs-lang-dropdown">
+                        <a href="/docs/fab/meshmelt/" class="docs-lang-option active"><span>English</span></a>
+                        <a href="/docs/tr/fab/meshmelt/" class="docs-lang-option"><span>Türkçe</span></a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="docs-main">
+            <article class="docs-article">
+                <div class="docs-breadcrumb">
+                    <a href="/en/">Home</a>
+                    <span>/</span>
+                    <a href="/docs/">Docs</a>
+                    <span>/</span>
+                    <span>Fab Products</span>
+                    <span>/</span>
+                    <span>MeshMelt</span>
+                </div>
+                <div class="pk-bar">
+                    <div class="pk-id"><span class="pk-logo">MM</span><div><b>MeshMelt</b><small>Unreal Engine 5.8 and 5.9 · Windows · Code plugin</small></div></div>
+                    <a class="pk-buy" href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer">Get on Fab ↗</a>
+                </div>
+                <nav class="pk-tabs"><a href="/docs/fab/meshmelt/" class="active">Overview</a><a href="/docs/fab/meshmelt/setup/">Setup &amp; use</a><a href="/docs/fab/meshmelt/settings/">Settings &amp; limits</a><a href="/docs/fab/meshmelt/blueprint/">Blueprint &amp; console</a><a href="/docs/fab/meshmelt/changelog/">Changelog</a></nav>
+                <h1 id="top" class="docs-title">MeshMelt</h1>
+                <p class="docs-lead">MeshMelt melts the hard line where meshes meet other meshes or the terrain. Colour, normal and roughness of both surfaces are mixed before lighting, so shadows and Lumen see one continuous surface.</p>
+                <div class="docs-content">
+<h2 id="features">With MeshMelt</h2>
+<figure class="docs-figure pk-shot"><img src="/img/docs/meshmelt/cover.jpg?v=20261225" alt="The same trunk in snow, without and with MeshMelt." loading="lazy" width="1600" height="900"><figcaption class="docs-figcaption">The same trunk in snow, without and with MeshMelt.</figcaption></figure>
+<ul>
+<li><a href="setup/#objects">Right-click and pick a preset</a>: the mesh blends with the ground and with every other marked mesh it touches.</li>
+<li><a href="setup/#area">One volume for a whole area</a>: every mesh that touches the box is blended, with filters for foliage, size and tags.</li>
+<li><a href="settings/#presets">10 presets</a> for rocks, walls, sand, snow and moss, and your own as data assets.</li>
+<li><a href="settings/#settings">Breakup, Detail and Bias</a>: the line wanders in patches, the two textures interlock, and one surface can creep up on the other.</li>
+<li>Static, instanced, skeletal and Nanite meshes, also while they move. A tree in one mesh is blended at the trunk only.</li>
+<li><a href="blueprint/#functions">Blueprint and C++ functions</a> and <a href="blueprint/#console">console variables</a> for scalability.</li>
+</ul>
+<p>You do not have to change any material. The plugin needs no other plugin and contains no Blueprints.</p>
+<figure class="docs-figure pk-shot"><img src="/img/docs/meshmelt/forest.jpg?v=20261225" alt="Roots on the forest floor, without and with MeshMelt." loading="lazy" width="1600" height="900"><figcaption class="docs-figcaption">Roots on the forest floor, without and with MeshMelt.</figcaption></figure>
+<figure class="docs-figure pk-shot"><img src="/img/docs/meshmelt/rocks.jpg?v=20261225" alt="Cliffs in a meadow, blended by one volume." loading="lazy" width="1600" height="900"><figcaption class="docs-figcaption">Cliffs in a meadow, blended by one volume.</figcaption></figure>
+<h2 id="quick-start">Quick start</h2>
+<ol class="pk-steps">
+<li><b>Get it on Fab.</b> Add MeshMelt from our <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer">Fab store</a> and install it to your engine.</li>
+<li><b>Enable the plugin.</b> Turn on MeshMelt in <code>Edit → Plugins</code> and restart the editor. If it asks to rebuild the module, answer Yes.</li>
+<li><b>Select a mesh that stands on the ground.</b></li>
+<li><b>Right-click, open MeshMelt and pick a preset.</b></li>
+</ol>
+<figure class="docs-figure pk-shot"><img src="/img/docs/meshmelt/steps.jpg?v=20261225" alt="Select, pick a preset, done." loading="lazy" width="1600" height="900"><figcaption class="docs-figcaption">Select, pick a preset, done.</figcaption></figure>
+<h2 id="levels">Example levels</h2>
+<p>Turn on <i>Show Plugin Content</i> in the settings of the Content Browser. The levels are in <code>/MeshMelt/Demo</code>:</p>
+<ul>
+<li><code>L_MeshMelt_Overview</code>: start here. The same objects with and without MeshMelt, and one row for each setting.</li>
+<li><code>L_MeshMelt_Rocks</code>: cliffs in a meadow. One volume does everything.</li>
+<li><code>L_MeshMelt_Forest</code>: pine trunks and roots grow out of the forest floor. Needles and grass stay out of the blend.</li>
+<li><code>L_MeshMelt_Ruins</code>: old masonry with ivy that sinks into the soil.</li>
+<li><code>L_MeshMelt_Snow</code>: snow that creeps up on stones and trunks.</li>
+<li><code>L_MeshMelt_Motion</code>: press Play. Objects move through each other and the blend follows.</li>
+</ul>
+<figure class="docs-figure pk-shot"><img src="/img/docs/meshmelt/motion.jpg?v=20261225" alt="One rock at three moments. The seam is found again in every frame." loading="lazy" width="1600" height="900"><figcaption class="docs-figcaption">One rock at three moments. The seam is found again in every frame.</figcaption></figure>
+<h2 id="license">License</h2>
+<ul>
+<li>Sold under the Fab license you choose (Standard or Professional) and the Han Studio Plugin License (<code>LICENSE.md</code> in the plugin folder). Where they differ, the Fab terms apply.</li>
+<li>You may use it and change it in your own projects and ship it compiled inside your own games and apps, with no royalty.</li>
+<li>A company with USD 1,000,000 or more in gross annual revenue needs the Professional license.</li>
+<li>Not allowed: sharing, reselling or uploading the plugin or its code, removing its file marks, using it to train AI systems, or having AI tools re-create its design.</li>
+<li>When the plugin loads it writes one line with its name and release identifier to the log. It reads nothing from your project and uses no network.</li>
+</ul>
+<p>The example levels use surface photographs from <a href="https://polyhaven.com" target="_blank" rel="noopener noreferrer">Poly Haven</a> under CC0 (public domain). The plugin itself uses none of them: delete the <code>Demo</code> folder if you do not need it.</p>
+<h2 id="support">Support</h2>
+<p>If you have questions, suggestions or run into issues, write to us: <a href="mailto:han23studio@gmail.com">han23studio@gmail.com</a>. See the <a href="/docs/support/">Support</a> page for other channels.</p>
+                </div>
+                <div class="docs-pagination"><span></span><a href="/docs/fab/meshmelt/setup/" class="docs-page-nav-card" style="text-align: right;"><span class="docs-page-nav-sub">Next</span><span class="docs-page-nav-title">Setup &amp; use →</span></a></div>
+            </article>
+        </main>
+
+        <!-- Table of Contents -->
+        <aside class="docs-toc">
+            <div class="docs-toc-title">On this page</div>
+            <ul class="docs-toc-list">
+                <li><a href="#features" class="docs-toc-link active">With MeshMelt</a></li>
+                <li><a href="#quick-start" class="docs-toc-link">Quick start</a></li>
+                <li><a href="#levels" class="docs-toc-link">Example levels</a></li>
+                <li><a href="#license" class="docs-toc-link">License</a></li>
+                <li><a href="#support" class="docs-toc-link">Support</a></li>
+            </ul>
+            <div class="docs-toc-actions">
+                <button type="button" class="docs-copy-page-btn" aria-label="Copy Page Link">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <span>Copy Page Link</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <script src="/docs/docs.js?v=13.4"></script>
+    <!-- Search Modal -->
+    <div class="docs-modal-backdrop" id="docs-search-modal">
+        <div class="docs-search-modal">
+            <div class="docs-modal-input-wrap">
+                <svg class="docs-modal-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" class="docs-modal-input" placeholder="Search documentation..." aria-label="Search query">
+                <span class="docs-kbd">ESC</span>
+            </div>
+            <div class="docs-modal-results">
+                <!-- Injected by docs.js -->
+            </div>
+        </div>
+    </div>
+</body>
+</html>

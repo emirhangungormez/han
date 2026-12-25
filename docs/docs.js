@@ -146,6 +146,16 @@ document.addEventListener('DOMContentLoaded', () => {
                         ]
                     },
                     {
+                        title: 'MeshMelt',
+                        items: [
+                            { title: 'Overview', href: '/docs/fab/meshmelt/' },
+                            { title: 'Setup & Use', href: '/docs/fab/meshmelt/setup/' },
+                            { title: 'Settings & Limits', href: '/docs/fab/meshmelt/settings/' },
+                            { title: 'Blueprint & Console', href: '/docs/fab/meshmelt/blueprint/' },
+                            { title: 'Changelog', href: '/docs/fab/meshmelt/changelog/' }
+                        ]
+                    },
+                    {
                         title: 'Verdant Ivy',
                         items: [
                             { title: 'Overview', href: '/docs/fab/verdantivy/' },
@@ -253,6 +263,16 @@ document.addEventListener('DOMContentLoaded', () => {
                             { title: 'Kontroller', href: '/docs/tr/fab/moverbodycam/controls/' },
                             { title: 'Sınıflar ve Konsol', href: '/docs/tr/fab/moverbodycam/classes/' },
                             { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/moverbodycam/changelog/' }
+                        ]
+                    },
+                    {
+                        title: 'MeshMelt',
+                        items: [
+                            { title: 'Genel Bakış', href: '/docs/tr/fab/meshmelt/' },
+                            { title: 'Kurulum ve Kullanım', href: '/docs/tr/fab/meshmelt/setup/' },
+                            { title: 'Ayarlar ve Sınırlar', href: '/docs/tr/fab/meshmelt/settings/' },
+                            { title: 'Blueprint ve Konsol', href: '/docs/tr/fab/meshmelt/blueprint/' },
+                            { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/meshmelt/changelog/' }
                         ]
                     },
                     {
@@ -462,6 +482,11 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'BodycamKit: Ayarlar ve Uyumluluk', desc: 'Bileşen ayarları, proje ayarları, UE 5.8, Windows.', href: '/docs/tr/fab/bodycamkit/settings/' },
         { title: 'BodycamKit: Blueprint ve Konsol', desc: 'Blueprint fonksiyonları, olaylar ve konsol komutları.', href: '/docs/tr/fab/bodycamkit/blueprint/' },
         { title: 'BodycamKit: Değişiklik Günlüğü', desc: 'BodycamKit sürüm geçmişi ve güncellemeler.', href: '/docs/tr/fab/bodycamkit/changelog/' },
+        { title: 'MeshMelt', desc: 'MeshMelt, mesh\'leri landscape ile ve birbirleriyle kaynaştıran bir Unreal Engine plugin\'idir. Materyal değiştirmek gerekmez.', href: '/docs/tr/fab/meshmelt/' },
+        { title: 'MeshMelt: Kurulum ve Kullanım', desc: 'MeshMelt kurulumu, tek nesneleri ve bütün alanları kaynaştırma, açık/kapalı karşılaştırma ve sorun çözme.', href: '/docs/tr/fab/meshmelt/setup/' },
+        { title: 'MeshMelt: Ayarlar ve Sınırlar', desc: 'MeshMelt\'in karışım ayarları, preset\'leri, bileşen, volume ve proje ayarları, Substrate ve sınırlar.', href: '/docs/tr/fab/meshmelt/settings/' },
+        { title: 'MeshMelt: Blueprint ve Konsol', desc: 'MeshMelt\'in Blueprint ve C++ fonksiyonları, konsol değişkenleri, çalışma biçimi ve maliyeti.', href: '/docs/tr/fab/meshmelt/blueprint/' },
+        { title: 'MeshMelt: Değişiklik Günlüğü', desc: 'MeshMelt sürüm geçmişi ve güncellemeler.', href: '/docs/tr/fab/meshmelt/changelog/' },
         { title: 'Verdant Ivy', desc: 'Verdant Ivy, level\'ınızdaki geometriye sarmaşık, çiçek ve liana boyayan bir Unreal Engine editör modudur.', href: '/docs/tr/fab/verdantivy/' },
         { title: 'Verdant Ivy: Kurulum ve Araçlar', desc: 'Verdant Ivy kurulumu, ilk bitki, beş araç, Overgrow ve diğer işlemler.', href: '/docs/tr/fab/verdantivy/setup/' },
         { title: 'Verdant Ivy: Preset\'ler ve Ayarlar', desc: 'Verdant Ivy\'nin 16 preset\'i, büyüme ayarları, kendi yapraklarınız, mevsimler, rüzgâr, performans ve bake.', href: '/docs/tr/fab/verdantivy/settings/' },
@@ -508,6 +533,11 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'BodycamKit: Settings & Compatibility', desc: 'Component settings, project settings, UE 5.8, Windows.', href: '/docs/fab/bodycamkit/settings/' },
         { title: 'BodycamKit: Blueprint & Console', desc: 'Blueprint functions, events and console commands.', href: '/docs/fab/bodycamkit/blueprint/' },
         { title: 'BodycamKit: Changelog', desc: 'BodycamKit release history and updates.', href: '/docs/fab/bodycamkit/changelog/' },
+        { title: 'MeshMelt', desc: 'MeshMelt is an Unreal Engine plugin that blends meshes with the landscape and with each other, without changing any material.', href: '/docs/fab/meshmelt/' },
+        { title: 'MeshMelt: Setup & Use', desc: 'Installing MeshMelt, blending single objects and whole areas, comparing on and off, and solving problems.', href: '/docs/fab/meshmelt/setup/' },
+        { title: 'MeshMelt: Settings & Limits', desc: 'Blend settings, presets, component, volume and project settings of MeshMelt, Substrate and the limits.', href: '/docs/fab/meshmelt/settings/' },
+        { title: 'MeshMelt: Blueprint & Console', desc: 'Blueprint and C++ functions and console variables of MeshMelt, how the blend works and what it costs.', href: '/docs/fab/meshmelt/blueprint/' },
+        { title: 'MeshMelt: Changelog', desc: 'MeshMelt release history and updates.', href: '/docs/fab/meshmelt/changelog/' },
         { title: 'Verdant Ivy', desc: 'Verdant Ivy is an Unreal Engine editor mode that paints ivy, creepers, blossoms and lianas onto the geometry in your level.', href: '/docs/fab/verdantivy/' },
         { title: 'Verdant Ivy: Setup & Tools', desc: 'Installing Verdant Ivy, painting the first plant, the five tools, Overgrow and the other actions.', href: '/docs/fab/verdantivy/setup/' },
         { title: 'Verdant Ivy: Presets & Settings', desc: 'The 16 presets of Verdant Ivy, growth settings, your own leaves, seasons, wind, performance and baking.', href: '/docs/fab/verdantivy/settings/' },
