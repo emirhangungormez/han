@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Wetness — HAN Documentation</title>
+    <meta name="description" content="Dynamic Wetness is an Unreal Engine plugin that makes characters, clothing and props wet where they touch water, and dries them again.">
+    <meta name="author" content="HAN">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://han.emirhangungormez.com.tr/docs/fab/dynamicwetness/">
+    <link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/dynamicwetness/">
+    <link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/dynamicwetness/">
+    <link rel="alternate" hreflang="x-default" href="https://han.emirhangungormez.com.tr/docs/fab/dynamicwetness/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="HAN">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://han.emirhangungormez.com.tr/docs/fab/dynamicwetness/">
+    <meta property="og:title" content="Dynamic Wetness — HAN Documentation">
+    <meta property="og:description" content="Dynamic Wetness is an Unreal Engine plugin that makes characters, clothing and props wet where they touch water, and dries them again.">
+    <meta property="og:image" content="https://han.emirhangungormez.com.tr/img/docs/dynamicwetness/cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@emirhangngrmz">
+    <meta name="twitter:title" content="Dynamic Wetness — HAN Documentation">
+    <meta name="twitter:description" content="Dynamic Wetness is an Unreal Engine plugin that makes characters, clothing and props wet where they touch water, and dries them again.">
+    <meta name="twitter:image" content="https://han.emirhangungormez.com.tr/img/docs/dynamicwetness/cover.jpg">
+    <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+    <link rel="stylesheet" href="/docs/style.css?v=13.3">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "TechArticle", "headline": "Dynamic Wetness — HAN Documentation", "description": "Dynamic Wetness is an Unreal Engine plugin that makes characters, clothing and props wet where they touch water, and dries them again.", "inLanguage": "en", "url": "https://han.emirhangungormez.com.tr/docs/fab/dynamicwetness/", "about": {"@type": "SoftwareApplication", "name": "Dynamic Wetness", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows", "url": "https://www.fab.com/sellers/Han%20Interactive%20Entertaiment"}, "publisher": {"@type": "Organization", "name": "HAN", "url": "https://han.emirhangungormez.com.tr/"}}
+    </script>
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="docs-header">
+        <div class="docs-header-left">
+            <a href="/" class="docs-brand" aria-label="HAN Interactive Entertainment">
+                <img src="/img/logo.svg" alt="HAN" class="docs-brand-logo">
+            </a>
+
+            <nav class="docs-nav-links">
+                <a href="/docs/" class="docs-nav-link active">Documentation</a>
+                <a href="/en/fab.html" class="docs-nav-link">Fab Products</a>
+                <a href="/docs/support/" class="docs-nav-link">Support</a>
+            </nav>
+        </div>
+
+        <div class="docs-header-center">
+            <button type="button" class="docs-search-btn" aria-label="Search documentation">
+                <div class="docs-search-btn-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <span>Search documentation...</span>
+                </div>
+                <span class="docs-kbd">⌘K</span>
+            </button>
+        </div>
+
+        <div class="docs-header-right">
+            <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-btn-fab">
+                <span>Fab Store</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+            </a>
+            <button type="button" class="docs-menu-toggle" aria-label="Toggle Menu">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Shell -->
+    <div class="docs-shell">
+        <!-- Sidebar Navigation -->
+        <aside class="docs-sidebar">
+                                    <div class="docs-sidebar-top">
+                <!-- Section 1: Documentation -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">Documentation</div>
+                    <a href="/docs/" class="docs-sidebar-link">Welcome</a>
+                    <a href="/docs/intro/" class="docs-sidebar-link">Studio &amp; Vision</a>
+                    <a href="/docs/support/" class="docs-sidebar-link active">Support &amp; Inquiries</a>
+                </div>
+
+                <!-- Section 2: YouTube Series -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">YouTube Series</div>
+                    <div class="docs-sidebar-folder">
+                        <div class="docs-sidebar-folder-title">
+                            <span>100 Essential Blueprint Nodes</span>
+                            <span class="docs-sidebar-chevron"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+                        </div>
+                        <div class="docs-sidebar-nested">
+                            <a href="/docs/blueprint/" class="docs-sidebar-link">Overview (Index)</a>
+                            <a href="/docs/blueprint/flow-control/branch/" class="docs-sidebar-link">01. Branch</a>
+                            <a href="/docs/blueprint/flow-control/sequence/" class="docs-sidebar-link">02. Sequence</a>
+                            <a href="/docs/blueprint/flow-control/do-once/" class="docs-sidebar-link">03. Do Once</a>
+                            <a href="/docs/blueprint/timers/delay/" class="docs-sidebar-link">04. Delay</a>
+                            <a href="/docs/blueprint/flow-control/do-n/" class="docs-sidebar-link">05. Do N</a>
+                            <a href="/docs/blueprint/flow-control/gate/" class="docs-sidebar-link">06. Gate</a>
+                            <a href="/docs/blueprint/sandbox/" class="docs-sidebar-link">Blueprint Encoder</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Fab Products -->
+                <div class="docs-sidebar-section">
+                    <div class="docs-sidebar-section-title">Fab Products</div>
+                    <div class="docs-sidebar-folder">
+                        <div class="docs-sidebar-folder-title">
+                            <span>Guides &amp; Integration</span>
+                            <span class="docs-sidebar-chevron"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+                        </div>
+                        <div class="docs-sidebar-nested">
+                            <a href="/docs/fab/getting-started/" class="docs-sidebar-link">Download &amp; Setup</a>
+                            <a href="/docs/fab/unreal-engine/" class="docs-sidebar-link">Unreal Engine 5</a>
+                            <a href="/docs/fab/unity/" class="docs-sidebar-link">Unity Engine</a>
+                            <a href="/docs/fab/optimization/" class="docs-sidebar-link">Optimization Guide</a>
+                        </div>
+                    </div>
+                    <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-sidebar-link" style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>Fab Store</span>
+                        <span style="font-size: 0.72rem; color: var(--text-muted); background: var(--bg-muted); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border-color);">Store</span>
+                    </a>
+                </div>
+            </div>
+
+
+<!-- Sidebar Footer -->
+                        <!-- Sidebar Footer -->
+            <div class="docs-sidebar-footer">
+                <div class="docs-theme-toggle-pill" role="radiogroup" aria-label="Theme selector">
+                    <button type="button" class="docs-theme-btn" data-theme="system" title="System">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </button>
+                    <button type="button" class="docs-theme-btn active" data-theme="light" title="Light">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    </button>
+                    <button type="button" class="docs-theme-btn" data-theme="dark" title="Dark">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </button>
+                </div>
+
+                <div class="docs-lang-wrap">
+                    <div class="docs-lang-pill" role="button" aria-haspopup="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        <span>English</span>
+                    </div>
+                    <div class="docs-lang-dropdown">
+                        <a href="/docs/fab/dynamicwetness/" class="docs-lang-option active"><span>English</span></a>
+                        <a href="/docs/tr/fab/dynamicwetness/" class="docs-lang-option"><span>Türkçe</span></a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="docs-main">
+            <article class="docs-article">
+                <div class="docs-breadcrumb">
+                    <a href="/en/">Home</a>
+                    <span>/</span>
+                    <a href="/docs/">Docs</a>
+                    <span>/</span>
+                    <span>Fab Products</span>
+                    <span>/</span>
+                    <span>Dynamic Wetness</span>
+                </div>
+                <div class="pk-bar">
+                    <div class="pk-id"><span class="pk-logo">DW</span><div><b>Dynamic Wetness</b><small>Unreal Engine 5.8 · Windows · Code plugin</small></div></div>
+                    <a class="pk-buy" href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer">Get on Fab ↗</a>
+                </div>
+                <h1 id="top" class="docs-title">Dynamic Wetness</h1>
+                <p class="docs-lead">Characters, clothing (MetaHuman outfits included) and props get wet where they touch water, then dry.</p>
+                <div class="docs-content">
+<h2 id="feat">Features</h2>
+<ul>
+<li>Works at once: pawns and physics props get a Wetness component by themselves.</li>
+<li>The wet line stays on the body when it crouches, swims or lies down.</li>
+<li>Cloth stays dark for longer, the glossy water film dries fast.</li>
+<li>Rain wets from the top; snow gathers on surfaces that face up and melts.</li>
+<li>Static and skeletal meshes, MetaHuman body and clothing.</li>
+</ul>
+<h2 id="need">Requirements</h2>
+<ul>
+<li>Unreal Engine 5.8. Tested on Windows 64-bit with DirectX 12; other platforms are not tested.</li>
+<li>Needs no other plugin.</li>
+<li>C++ source is included. A Blueprint project works too.</li>
+</ul>
+<h2 id="quick">Quick start</h2>
+<ol class="pk-steps">
+<li><b>Install and enable.</b> Turn on Dynamic Wetness in <code>Edit → Plugins</code> and restart the editor.</li>
+<li><b>Press Play and walk into water.</b> Water is any physics volume marked <i>Water Volume</i>, or <a href="/docs/fab/livingwater/">Living Water</a>.</li>
+<li><b>Leave a mesh out.</b> Give it the component tag <code>NoWetness</code>.</li>
+</ol>
+<h2 id="look">Best look</h2>
+<p>Wet meshes get the overlay <code>M_DW_WetOverlay</code> while they are wet. It costs nothing extra when they are dry.</p>
+<p>For your own characters, put Base Color and Roughness of the material through <code>MF_DW_Wetness</code> and set <i>Display</i> of the Wetness component to <b>Material Only</b>. Porosity is 1 for cloth, skin, sand and wood, and about 0.2 for metal and plastic.</p>
+<ul>
+<li>Use this for anything seen through water: from above, the overlay is hidden behind a Single Layer Water surface.</li>
+<li>For MetaHumans, duplicate the shared fabric material into your project instead of editing Epic's.</li>
+<li>The overlay cannot draw on hair. Use <code>MF_DW_WetMask</code> in the groom material.</li>
+</ul>
+<h2 id="settings">Settings</h2>
+<p>In <code>Project Settings → Plugins → Dynamic Wetness</code>:</p>
+<table class="pk-table"><thead><tr><th>Setting</th><th>Default</th><th>Effect</th></tr></thead><tbody>
+<tr><td>Auto Add To Pawns</td><td>on</td><td>Every pawn gets the component</td></tr>
+<tr><td>Auto Add To Physics Props</td><td>on</td><td>Every actor with a physics mesh gets it at level start</td></tr>
+<tr><td>Soak Time</td><td>1.5</td><td>Seconds in water to soak fully</td></tr>
+<tr><td>Dry Time</td><td>90</td><td>Seconds until soaked cloth is dry</td></tr>
+<tr><td>Film Dry Time</td><td>12</td><td>Seconds until the glossy film is dry</td></tr>
+<tr><td>Wick Height</td><td>4</td><td>How far the wet line creeps above the water, cm</td></tr>
+<tr><td>Rain Soak Time</td><td>25</td><td>Seconds of full rain to wet a body all over</td></tr>
+<tr><td>Snow Build Time</td><td>60</td><td>Seconds of full snowfall for a full layer</td></tr>
+<tr><td>Snow Melt Time</td><td>150</td><td>Seconds for a full layer to melt</td></tr>
+<tr><td>Update Rate</td><td>10</td><td>Updates per second</td></tr>
+</tbody></table>
+<h2 id="bp">Blueprint</h2>
+<table class="pk-table"><thead><tr><th>Function</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>Add Wetness</code>, <code>Wet Actor</code></td><td>Wets the whole actor, for example a splash</td></tr>
+<tr><td><code>Expose To Rain</code>, <code>Expose To Snow</code></td><td>Call it while it rains or snows on the actor</td></tr>
+<tr><td><code>Touch Wet</code></td><td>Wets the legs, for example in wet grass</td></tr>
+<tr><td><code>Dry Instantly</code>, <code>Clear Snow</code></td><td>Dries it or removes the snow at once</td></tr>
+<tr><td><code>Get Wetness</code>, <code>Get Snow</code>, <code>Is In Water</code></td><td>State of the actor</td></tr>
+<tr><td><code>Refresh Meshes</code></td><td>Call it after changing an outfit</td></tr>
+<tr><td><code>Get Water Surface At</code></td><td>Height of the water at a place</td></tr>
+</tbody></table>
+<p>In C++, <code>FDWWaterQueries::Register(Name, Fn)</code> adds your own water system.</p>
+<h2 id="tog">Together with other Living Nature plugins</h2>
+<p>None of them is needed. When one is installed, they find each other by themselves:</p>
+<ul>
+<li><a href="/docs/fab/livingwater/">Living Water</a>: its lakes, rivers and sea wet characters and props.</li>
+<li><a href="/docs/fab/livingweather/">Living Weather</a>: rain wets them from the top, snow gathers on them and melts.</li>
+</ul>
+<h2 id="license">License</h2>
+<ul>
+<li>Sold under the Fab license you choose (Standard or Professional) and the Han Studio Plugin License (<code>LICENSE.md</code> in the plugin folder). Where they differ, the Fab terms apply.</li>
+<li>You may use it and change it in your own projects and ship it compiled inside your own games and apps, with no royalty.</li>
+<li>A company with USD 1,000,000 or more in gross annual revenue needs the Professional license.</li>
+<li>Not allowed: sharing, reselling or uploading the plugin or its code, removing its file marks, using it to train AI systems, or having AI tools re-create its design.</li>
+<li>When the plugin loads it writes one line with its name and release identifier to the log. It reads nothing from your project and uses no network.</li>
+</ul>
+<h2 id="support">Support</h2>
+<p>If you have questions, suggestions or run into issues, see the <a href="/docs/support/">Support</a> page.</p>
+                </div>
+                <div class="docs-pagination"><a href="/docs/fab/livingground/" class="docs-page-nav-card"><span class="docs-page-nav-sub">Previous</span><span class="docs-page-nav-title">← Living Ground</span></a></div>
+            </article>
+        </main>
+
+        <!-- Table of Contents -->
+        <aside class="docs-toc">
+            <div class="docs-toc-title">On this page</div>
+            <ul class="docs-toc-list">
+                <li><a href="#feat" class="docs-toc-link active">Features</a></li>
+                <li><a href="#need" class="docs-toc-link">Requirements</a></li>
+                <li><a href="#quick" class="docs-toc-link">Quick start</a></li>
+                <li><a href="#look" class="docs-toc-link">Best look</a></li>
+                <li><a href="#settings" class="docs-toc-link">Settings</a></li>
+                <li><a href="#bp" class="docs-toc-link">Blueprint</a></li>
+                <li><a href="#tog" class="docs-toc-link">Together with other Living Nature plugins</a></li>
+                <li><a href="#license" class="docs-toc-link">License</a></li>
+                <li><a href="#support" class="docs-toc-link">Support</a></li>
+            </ul>
+            <div class="docs-toc-actions">
+                <button type="button" class="docs-copy-page-btn" aria-label="Copy Page Link">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <span>Copy Page Link</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <script src="/docs/docs.js?v=13.5"></script>
+    <!-- Search Modal -->
+    <div class="docs-modal-backdrop" id="docs-search-modal">
+        <div class="docs-search-modal">
+            <div class="docs-modal-input-wrap">
+                <svg class="docs-modal-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" class="docs-modal-input" placeholder="Search documentation..." aria-label="Search query">
+                <span class="docs-kbd">ESC</span>
+            </div>
+            <div class="docs-modal-results">
+                <!-- Injected by docs.js -->
+            </div>
+        </div>
+    </div>
+</body>
+</html>

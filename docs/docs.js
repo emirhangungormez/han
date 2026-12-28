@@ -146,6 +146,17 @@ document.addEventListener('DOMContentLoaded', () => {
                         ]
                     },
                     {
+                        title: 'Living Nature',
+                        items: [
+                            { title: 'Living Nature', href: '/docs/fab/livingnature/' },
+                            { title: 'Living Water', href: '/docs/fab/livingwater/' },
+                            { title: 'Living Weather', href: '/docs/fab/livingweather/' },
+                            { title: 'Living Foliage', href: '/docs/fab/livingfoliage/' },
+                            { title: 'Living Ground', href: '/docs/fab/livingground/' },
+                            { title: 'Dynamic Wetness', href: '/docs/fab/dynamicwetness/' }
+                        ]
+                    },
+                    {
                         title: 'MeshMelt',
                         items: [
                             { title: 'Overview', href: '/docs/fab/meshmelt/' },
@@ -263,6 +274,17 @@ document.addEventListener('DOMContentLoaded', () => {
                             { title: 'Kontroller', href: '/docs/tr/fab/moverbodycam/controls/' },
                             { title: 'Sınıflar ve Konsol', href: '/docs/tr/fab/moverbodycam/classes/' },
                             { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/moverbodycam/changelog/' }
+                        ]
+                    },
+                    {
+                        title: 'Living Nature',
+                        items: [
+                            { title: 'Living Nature', href: '/docs/tr/fab/livingnature/' },
+                            { title: 'Living Water', href: '/docs/tr/fab/livingwater/' },
+                            { title: 'Living Weather', href: '/docs/tr/fab/livingweather/' },
+                            { title: 'Living Foliage', href: '/docs/tr/fab/livingfoliage/' },
+                            { title: 'Living Ground', href: '/docs/tr/fab/livingground/' },
+                            { title: 'Dynamic Wetness', href: '/docs/tr/fab/dynamicwetness/' }
                         ]
                     },
                     {
@@ -482,6 +504,12 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'BodycamKit: Ayarlar ve Uyumluluk', desc: 'Bileşen ayarları, proje ayarları, UE 5.8, Windows.', href: '/docs/tr/fab/bodycamkit/settings/' },
         { title: 'BodycamKit: Blueprint ve Konsol', desc: 'Blueprint fonksiyonları, olaylar ve konsol komutları.', href: '/docs/tr/fab/bodycamkit/blueprint/' },
         { title: 'BodycamKit: Değişiklik Günlüğü', desc: 'BodycamKit sürüm geçmişi ve güncellemeler.', href: '/docs/tr/fab/bodycamkit/changelog/' },
+        { title: 'Living Nature', desc: 'Living Nature; suyu, havayı, bitki örtüsünü, zemini ve ıslanmayı tek plugin\'de toplayan bir Unreal Engine plugin\'idir.', href: '/docs/tr/fab/livingnature/' },
+        { title: 'Living Water', desc: 'Living Water; göl, gölet, nehir, dere, şelale ve deniz getiren, oyun sırasında tepki veren bir Unreal Engine plugin\'idir.', href: '/docs/tr/fab/livingwater/' },
+        { title: 'Living Weather', desc: 'Living Weather; yağmur, kar, dolu, sis, fırtına ve gece gündüz döngülü gökyüzü getiren bir Unreal Engine plugin\'idir.', href: '/docs/tr/fab/livingweather/' },
+        { title: 'Living Foliage', desc: 'Living Foliage; karakterlerin çevresinde eğilen çimen ve çiçekler, fizikli ağaçlar ve rüzgâr getiren bir Unreal Engine plugin\'idir.', href: '/docs/tr/fab/livingfoliage/' },
+        { title: 'Living Ground', desc: 'Living Ground; otomatik landscape materyali, zemin doku setleri, çamur, ayak izleri ve gerçek derinlikli kar getiren bir Unreal Engine plugin\'idir.', href: '/docs/tr/fab/livingground/' },
+        { title: 'Dynamic Wetness', desc: 'Dynamic Wetness; karakterleri, kıyafetleri ve nesneleri suya değdikleri yerden ıslatan ve yeniden kurutan bir Unreal Engine plugin\'idir.', href: '/docs/tr/fab/dynamicwetness/' },
         { title: 'MeshMelt', desc: 'MeshMelt, mesh\'leri landscape ile ve birbirleriyle kaynaştıran bir Unreal Engine plugin\'idir. Materyal değiştirmek gerekmez.', href: '/docs/tr/fab/meshmelt/' },
         { title: 'MeshMelt: Kurulum ve Kullanım', desc: 'MeshMelt kurulumu, tek nesneleri ve bütün alanları kaynaştırma, açık/kapalı karşılaştırma ve sorun çözme.', href: '/docs/tr/fab/meshmelt/setup/' },
         { title: 'MeshMelt: Ayarlar ve Sınırlar', desc: 'MeshMelt\'in karışım ayarları, preset\'leri, bileşen, volume ve proje ayarları, Substrate ve sınırlar.', href: '/docs/tr/fab/meshmelt/settings/' },
@@ -533,6 +561,12 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'BodycamKit: Settings & Compatibility', desc: 'Component settings, project settings, UE 5.8, Windows.', href: '/docs/fab/bodycamkit/settings/' },
         { title: 'BodycamKit: Blueprint & Console', desc: 'Blueprint functions, events and console commands.', href: '/docs/fab/bodycamkit/blueprint/' },
         { title: 'BodycamKit: Changelog', desc: 'BodycamKit release history and updates.', href: '/docs/fab/bodycamkit/changelog/' },
+        { title: 'Living Nature', desc: 'Living Nature is an Unreal Engine plugin that brings water, weather, foliage, ground and wetness together in one plugin.', href: '/docs/fab/livingnature/' },
+        { title: 'Living Water', desc: 'Living Water is an Unreal Engine plugin with lakes, ponds, rivers, creeks, waterfalls and sea that react while you play.', href: '/docs/fab/livingwater/' },
+        { title: 'Living Weather', desc: 'Living Weather is an Unreal Engine plugin with rain, snow, hail, fog, storms and a sky with day and night.', href: '/docs/fab/livingweather/' },
+        { title: 'Living Foliage', desc: 'Living Foliage is an Unreal Engine plugin with grass and flowers that bend around characters, trees with physics, and wind.', href: '/docs/fab/livingfoliage/' },
+        { title: 'Living Ground', desc: 'Living Ground is an Unreal Engine plugin with an automatic landscape material, ground texture sets, mud, footprints and snow with real depth.', href: '/docs/fab/livingground/' },
+        { title: 'Dynamic Wetness', desc: 'Dynamic Wetness is an Unreal Engine plugin that makes characters, clothing and props wet where they touch water, and dries them again.', href: '/docs/fab/dynamicwetness/' },
         { title: 'MeshMelt', desc: 'MeshMelt is an Unreal Engine plugin that blends meshes with the landscape and with each other, without changing any material.', href: '/docs/fab/meshmelt/' },
         { title: 'MeshMelt: Setup & Use', desc: 'Installing MeshMelt, blending single objects and whole areas, comparing on and off, and solving problems.', href: '/docs/fab/meshmelt/setup/' },
         { title: 'MeshMelt: Settings & Limits', desc: 'Blend settings, presets, component, volume and project settings of MeshMelt, Substrate and the limits.', href: '/docs/fab/meshmelt/settings/' },

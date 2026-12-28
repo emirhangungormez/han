@@ -16,6 +16,54 @@
         },
         {
             uids: [],
+            match: /living nature/i,
+            docsSlug: "livingnature",
+            localCover: "/img/docs/livingnature/cover.jpg?v=20261228",
+            descTr: "Su, hava, bitki örtüsü, zemin ve ıslanma tek plugin'de, birlikte yaşayan tek bir dünya olarak.",
+            descEn: "Water, weather, foliage, ground and wetness in one plugin that works as one living world."
+        },
+        {
+            uids: [],
+            match: /living water/i,
+            docsSlug: "livingwater",
+            localCover: "/img/docs/livingwater/cover.jpg?v=20261228",
+            descTr: "Karakterlere ve nesnelere tepki veren göller, nehirler, şelaleler ve deniz. 23 preset, yüzme, yüzen nesneler ve buz.",
+            descEn: "Lakes, rivers, waterfalls and sea that react to characters and objects. 23 presets, swimming, floating objects and ice."
+        },
+        {
+            uids: [],
+            match: /living weather/i,
+            docsSlug: "livingweather",
+            localCover: "/img/docs/livingweather/cover.jpg?v=20261228",
+            descTr: "Gece gündüz döngüsüyle yağmur, kar, dolu, sis ve fırtına. 11 preset, hava bölgeleri, ıslanan ve karlanan zemin.",
+            descEn: "Rain, snow, hail, fog and storms with day and night. 11 presets, weather zones and a wet or snowy ground."
+        },
+        {
+            uids: [],
+            match: /living foliage/i,
+            docsSlug: "livingfoliage",
+            localCover: "/img/docs/livingfoliage/cover.jpg?v=20261228",
+            descTr: "Karakterlerin çevresinde eğilen çimen ve çiçekler, dal dal hareket eden ağaçlar ve 5 preset'li rüzgâr.",
+            descEn: "Grass and flowers that bend around characters, trees that move branch by branch, and wind with 5 presets."
+        },
+        {
+            uids: [],
+            match: /living ground/i,
+            docsSlug: "livingground",
+            localCover: "/img/docs/livingground/cover.jpg?v=20261228",
+            descTr: "10 zemin setli otomatik landscape materyali, iz tutan çamur ve gerçek derinlikli kar.",
+            descEn: "An automatic landscape material with 10 ground sets, mud that takes prints and snow with real depth."
+        },
+        {
+            uids: [],
+            match: /dynamic wetness/i,
+            docsSlug: "dynamicwetness",
+            localCover: "/img/docs/dynamicwetness/cover.jpg?v=20261228",
+            descTr: "Karakterler, kıyafetler ve nesneler suya değdikleri yerden ıslanır, sonra kurur. Kurulum ve materyal değişikliği gerekmez.",
+            descEn: "Characters, clothing and props get wet where they touch water, then dry. No setup and no material changes needed."
+        },
+        {
+            uids: [],
             match: /meshmelt/i,
             docsSlug: "meshmelt",
             localCover: "/img/docs/meshmelt/cover.jpg?v=20261225",
