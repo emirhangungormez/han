@@ -244,48 +244,44 @@
 
                 <h1 id="unreal-engine" class="docs-title">Unreal Engine 5 Entegrasyonu</h1>
                 <p class="docs-lead">
-                    UE5 projelerinde Nanite mikro-poligon geometrisi, Lumen dinamik küresel aydınlatma, Virtual Texturing ve Master Material parametrelerinin teknik yapılandırması.
+                    Unreal Engine 5.8 ve 5.9 projelerinde Nanite ve 4 kademeli LOD0–LOD3 iş akışları, ana materyaller, Custom Primitive Data, soket yakalama ve hareketli Blueprint sistemleri.
                 </p>
 
                 <div class="docs-content">
-                    <h2 id="nanite-setup">1. Nanite Geometri Yapılandırması</h2>
+                    <h2 id="nanite-setup">1. Nanite ve 4 Kademeli LOD (LOD0–LOD3) Mimarisi</h2>
                     <p>
-                        Paketlerimizdeki tüm katı statik modeller varsayılan olarak Nanite etkin şekilde teslim edilir. Bu sayede performans kaybı yaşamadan sınırsız poligon detayı elde edilir.
-                    </p>
-                    <p>
-                        Nanite durumunu doğrulamak için:
+                        HAN 3D paketleri, UE 5.8 ve 5.9'da her varlık grubunun teknik ihtiyacına en uygun geometri hattıyla teslim edilir:
                     </p>
                     <ul>
-                        <li>İçerik çekmecesinde (Content Drawer) modelleri seçip sağ tıklayın > <strong>Nanite > Enable Nanite</strong>.</li>
-                        <li>Görünüm modu olarak <strong>View Mode > Nanite > Triangles</strong> seçerek gerçek zamanlı geometri kümelemesini inceleyebilirsiniz.</li>
+                        <li><strong>Nanite Etkin (Organik ve Yoğun Detaylı Modeller):</strong> <strong>Farm to Market</strong> paketi; 378 meyve, sebze, fidan, süt ürünü ve baharat modeli genelinde (~3,07 milyon toplam üçgen) varsayılan olarak Nanite açık gelir ve Lumen ile Virtual Shadow Maps altında yüksek organik detay sunar.</li>
+                        <li><strong>4 Kademeli Özel LOD (<code>LOD0–LOD3</code>) (Mekanik, Modüler ve Saydam Paketler):</strong> <strong>Modular Rockets and Satellites</strong>, <strong>Toy Engineering Bricks</strong>, <strong>Modular Toy Bricks</strong>, <strong>Gym Weights Props</strong> ve <strong>Water Bottles Props</strong> paketleri temiz topolojili 4 LOD kademesiyle (~%100 / %50 / %25 / %12) gelir. Bu yapı; yarı saydam cam/su/PET materyallerle tam uyumluluk, binlerce hareketli fiziksel parçada öngörülebilir kare süreleri ve uzak mesafede temiz siluet sağlar. Dilerseniz opak statik modellerde sağ tıklayıp <em>Nanite → Enable Nanite</em> ile tek tıkla Nanite'ı açabilirsiniz.</li>
                     </ul>
 
-                    <h2 id="master-materials">2. Master Material Mimarisi</h2>
+                    <h2 id="master-materials">2. Ana Materyaller, OpenGL Normal ve Custom Primitive Data</h2>
                     <p>
-                        Modüler Master Materyallerimiz (<code>M_Master_Opaque</code>, <code>M_Master_Masked</code>, <code>M_Master_Glass</code>) geniş parametrik özelleştirme sunar:
+                        Her paket; <code>BaseColor</code>, OpenGL <code>Normal</code> (UE içinde <code>bFlipGreenChannel = true</code> ayarlı) ve paketlenmiş <code>ORM</code> dokularını kullanan sade ana materyaller (<code>M_MR_Master</code>, <code>M_FoodMaster</code>, <code>M_TranslucentMaster</code>, <code>M_TE_Plastic</code>, <code>M_TB_Plastic</code>, <code>M_GW_Base</code>, <code>M_WS_Opaque</code> / <code>M_WS_Translucent</code>) üzerine kuruludur:
                     </p>
 
                     <div class="docs-code-block">
                         <div class="docs-code-header">
-                            <span>Temel Materyal Parametreleri</span>
+                            <span>Temel Materyal ve Örnek (Instance) Parametreleri</span>
                         </div>
-                        <pre class="docs-code-pre"><code>Base Color Tint       : [Renk ve Tonlama Vektörü]
-Roughness Min / Max   : [0.0 - 1.0 Pürüzlülük Eğrisi]
-Metallic Multiplier   : [0.0 - 1.0 Metalik Çarpanı]
-Normal Intensity      : [0.0 - 3.0 Normal Haritası Şiddeti]
-World Space Dust/Dirt : [Yukarıdan aşağıya toz/kir katmanı]
-UV Tiling &amp; Offset    : [Ölçek ve döşeme koordinatları]</code></pre>
+                        <pre class="docs-code-pre"><code>Tint / BaseColor           : [Paylaşımlı dokular üzerinde RGB renk tonlama]
+RoughnessScale / Metallic  : [Yüzey pürüzlülük ve metalik tepki çarpanları]
+DetailNormalStrength       : [Bar tırtığı ve mikro yüzey şiddeti — ör. M_GW_Base]
+Glow &amp; ColorVariation      : [M_TB_Plastic içinde fosforlu ışıma ve örnek bazlı renk farkı]
+Custom Primitive Data [0]  : [Modular Rockets aktörlerinde ek draw call olmadan Wear (0..1) aşınması]</code></pre>
                     </div>
 
-                    <h2 id="virtual-texturing">3. Virtual Texturing &amp; Akış</h2>
+                    <h2 id="virtual-texturing">3. Soket Sistemi, Riglenmiş Parçalar ve Blueprint'ler</h2>
                     <p>
-                        Yüksek çözünürlüklü 4K kaplamalar <strong>Virtual Texturing (VT)</strong> uyumludur. Doku dosyalarına sağ tıklayıp <em>Convert to Virtual Texture</em> seçerek GPU VRAM kullanımını minimuma indirebilirsiniz.
+                        Modüler paketlerimiz hizalamayı kolaylaştıran hazır soketlerle gelir (<strong>Modular Rockets</strong> içinde 131 kademe/yük/booster soketi, <strong>Gym Weights Props</strong> içinde Ø50 mm <code>Sleeve_L/R</code> ve <code>Stack</code> soketleri, <strong>Toy Engineering Bricks</strong> içinde 470 pim/aks soketi ve <strong>Modular Toy Bricks</strong> içinde 415 <code>Stud_*</code> / <code>Top</code> soketi). Hareketli parçalar (Rockets'ta 63, Water Bottles'da 21, Gym Weights'te 3 Lock-Jaw klips) standart <code>Use</code> animasyon sekansını paylaşır; <code>BP_TE_Machine</code> ise 17 çalışan dişli, piston, vinç ve kayış düzeneğini ekran dışındayken tick harcamadan (<code>OnlyWhenSeen</code>) çalıştırır.
                     </p>
 
                     <div class="docs-callout">
-                        <strong>Performans Notu</strong>
+                        <strong>Sahne Birleştirme İpucu</strong>
                         <p>
-                            Geniş açık dünya sahnelerinde uzak kamera açılarında siluetlerin incelmesini önlemek için küçük modellerde <em>Nanite Preserve Area</em> seçeneğini açık tutun.
+                            3D modellerimizi UE 5.8 ve 5.9'da materyal değiştirmeden arazi kaynaştırma sağlayan <strong>MeshMelt</strong> ve yüzeye sarmaşık/liana boyayan <strong>Verdant Ivy</strong> eklentilerimizle birlikte kullanabilirsiniz.
                         </p>
                     </div>
                 </div>
@@ -322,7 +318,7 @@ UV Tiling &amp; Offset    : [Ölçek ve döşeme koordinatları]</code></pre>
         </aside>
     </div>
 
-    <script src="/docs/docs.js?v=13.2"></script>
+    <script src="/docs/docs.js?v=14.0"></script>
     <!-- Search Modal -->
     <div class="docs-modal-backdrop" id="docs-search-modal">
         <div class="docs-search-modal">

@@ -89,6 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 folders: [
                     {
                         title: '100 Essential Blueprint Nodes',
+                        defaultCollapsed: false,
                         items: [
                             { title: 'Overview (Index)', href: '/docs/blueprint/' },
                             { title: '01. Branch', href: '/docs/blueprint/flow-control/branch/' },
@@ -103,10 +104,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 ]
             },
             {
-                title: 'Fab Products',
+                title: 'Fab Plugins & Kits',
                 folders: [
                     {
                         title: 'Guides & Integration',
+                        defaultCollapsed: false,
                         items: [
                             { title: 'Download & Setup', href: '/docs/fab/getting-started/' },
                             { title: 'Unreal Engine 5', href: '/docs/fab/unreal-engine/' },
@@ -116,6 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     },
                     {
                         title: 'GraphKit',
+                        defaultCollapsed: true,
                         items: [
                             { title: 'Overview', href: '/docs/fab/graphkit/' },
                             { title: 'Cables', href: '/docs/fab/graphkit/cables/' },
@@ -126,7 +129,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         ]
                     },
                     {
-                        title: 'BodycamKit',
+                        title: 'BodycamKit (Free for GASP)',
+                        defaultCollapsed: true,
                         items: [
                             { title: 'Overview', href: '/docs/fab/bodycamkit/' },
                             { title: 'Setup', href: '/docs/fab/bodycamkit/setup/' },
@@ -137,6 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     },
                     {
                         title: 'Mover Bodycam Shooter Kit',
+                        defaultCollapsed: true,
                         items: [
                             { title: 'Overview', href: '/docs/fab/moverbodycam/' },
                             { title: 'Setup', href: '/docs/fab/moverbodycam/setup/' },
@@ -146,6 +151,17 @@ document.addEventListener('DOMContentLoaded', () => {
                         ]
                     },
                     {
+                        title: 'Blood for GASP',
+                        defaultCollapsed: true,
+                        items: [
+                            { title: 'Overview', href: '/docs/fab/bloodforgasp/' },
+                            { title: 'Setup', href: '/docs/fab/bloodforgasp/setup/' },
+                            { title: 'Settings & Console', href: '/docs/fab/bloodforgasp/settings/' },
+                            { title: 'Changelog', href: '/docs/fab/bloodforgasp/changelog/' }
+                        ]
+                    },
+                    {
+                        defaultCollapsed: true,
                         title: 'Living Nature',
                         items: [
                             { title: 'Living Nature', href: '/docs/fab/livingnature/' },
@@ -158,6 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     },
                     {
                         title: 'MeshMelt',
+                        defaultCollapsed: true,
                         items: [
                             { title: 'Overview', href: '/docs/fab/meshmelt/' },
                             { title: 'Setup & Use', href: '/docs/fab/meshmelt/setup/' },
@@ -168,6 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     },
                     {
                         title: 'Verdant Ivy',
+                        defaultCollapsed: true,
                         items: [
                             { title: 'Overview', href: '/docs/fab/verdantivy/' },
                             { title: 'Setup & Tools', href: '/docs/fab/verdantivy/setup/' },
@@ -177,16 +195,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         ]
                     },
                     {
-                        title: 'Blood for GASP',
-                        items: [
-                            { title: 'Overview', href: '/docs/fab/bloodforgasp/' },
-                            { title: 'Setup', href: '/docs/fab/bloodforgasp/setup/' },
-                            { title: 'Settings & Console', href: '/docs/fab/bloodforgasp/settings/' },
-                            { title: 'Changelog', href: '/docs/fab/bloodforgasp/changelog/' }
-                        ]
-                    },
-                    {
                         title: 'Tiny Mover Kit (Unity)',
+                        defaultCollapsed: true,
                         items: [
                             { title: 'Overview', href: '/docs/fab/tinymoverkit/' },
                             { title: 'Setup & Install', href: '/docs/fab/tinymoverkit/setup/' },
@@ -195,8 +205,79 @@ document.addEventListener('DOMContentLoaded', () => {
                             { title: 'Changelog', href: '/docs/fab/tinymoverkit/changelog/' }
                         ]
                     }
+                ]
+            },
+            {
+                title: 'Fab 3D & Blueprint Packs',
+                folders: [
+                    {
+                        title: 'Modular Rockets & Satellites',
+                        defaultCollapsed: true,
+                        items: [
+                            { title: 'Overview', href: '/docs/fab/modularrockets/' },
+                            { title: 'Contents', href: '/docs/fab/modularrockets/contents/' },
+                            { title: 'Setup & Specs', href: '/docs/fab/modularrockets/setup/' },
+                            { title: 'Changelog', href: '/docs/fab/modularrockets/changelog/' }
+                        ]
+                    },
+                    {
+                        title: 'Farm to Market',
+                        defaultCollapsed: true,
+                        items: [
+                            { title: 'Overview', href: '/docs/fab/farmtomarket/' },
+                            { title: 'Contents', href: '/docs/fab/farmtomarket/contents/' },
+                            { title: 'Setup & Specs', href: '/docs/fab/farmtomarket/setup/' },
+                            { title: 'Changelog', href: '/docs/fab/farmtomarket/changelog/' }
+                        ]
+                    },
+                    {
+                        title: 'Toy Engineering Bricks',
+                        defaultCollapsed: true,
+                        items: [
+                            { title: 'Overview', href: '/docs/fab/toyengineeringbricks/' },
+                            { title: 'Contents', href: '/docs/fab/toyengineeringbricks/contents/' },
+                            { title: 'Setup & Specs', href: '/docs/fab/toyengineeringbricks/setup/' },
+                            { title: 'Changelog', href: '/docs/fab/toyengineeringbricks/changelog/' }
+                        ]
+                    },
+                    {
+                        title: 'Modular Toy Bricks',
+                        defaultCollapsed: true,
+                        items: [
+                            { title: 'Overview', href: '/docs/fab/modulartoybricks/' },
+                            { title: 'Contents', href: '/docs/fab/modulartoybricks/contents/' },
+                            { title: 'Setup & Specs', href: '/docs/fab/modulartoybricks/setup/' },
+                            { title: 'Changelog', href: '/docs/fab/modulartoybricks/changelog/' }
+                        ]
+                    },
+                    {
+                        title: 'Gym Weights Props',
+                        defaultCollapsed: true,
+                        items: [
+                            { title: 'Overview', href: '/docs/fab/gymweights/' },
+                            { title: 'Contents', href: '/docs/fab/gymweights/contents/' },
+                            { title: 'Setup & Specs', href: '/docs/fab/gymweights/setup/' },
+                            { title: 'Changelog', href: '/docs/fab/gymweights/changelog/' }
+                        ]
+                    },
+                    {
+                        title: 'Water Bottles Props',
+                        defaultCollapsed: true,
+                        items: [
+                            { title: 'Overview', href: '/docs/fab/waterbottles/' },
+                            { title: 'Contents', href: '/docs/fab/waterbottles/contents/' },
+                            { title: 'Setup & Specs', href: '/docs/fab/waterbottles/setup/' },
+                            { title: 'Changelog', href: '/docs/fab/waterbottles/changelog/' }
+                        ]
+                    }
                 ],
                 customLinks: [
+                    {
+                        title: 'Live Fab Catalog',
+                        href: '/en/fab.html',
+                        badge: '10 Live',
+                        external: false
+                    },
                     {
                         title: 'Fab Store',
                         href: 'https://www.fab.com/sellers/Han%20Interactive%20Entertaiment',
@@ -220,6 +301,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 folders: [
                     {
                         title: '100 Temel Blueprint Node',
+                        defaultCollapsed: false,
                         items: [
                             { title: 'Genel Bakış (İndeks)', href: '/docs/tr/blueprint/' },
                             { title: '01. Branch', href: '/docs/tr/blueprint/flow-control/branch/' },
@@ -234,10 +316,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 ]
             },
             {
-                title: 'Fab Ürünleri',
+                title: 'Fab Eklenti & Kitleri',
                 folders: [
                     {
                         title: 'Kılavuzlar & Entegrasyon',
+                        defaultCollapsed: false,
                         items: [
                             { title: 'İndirme ve Kurulum', href: '/docs/tr/fab/getting-started/' },
                             { title: 'Unreal Engine 5', href: '/docs/tr/fab/unreal-engine/' },
@@ -247,6 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     },
                     {
                         title: 'GraphKit',
+                        defaultCollapsed: true,
                         items: [
                             { title: 'Genel Bakış', href: '/docs/tr/fab/graphkit/' },
                             { title: 'Kablolar', href: '/docs/tr/fab/graphkit/cables/' },
@@ -257,7 +341,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         ]
                     },
                     {
-                        title: 'BodycamKit',
+                        title: 'BodycamKit (Free for GASP)',
+                        defaultCollapsed: true,
                         items: [
                             { title: 'Genel Bakış', href: '/docs/tr/fab/bodycamkit/' },
                             { title: 'Kurulum', href: '/docs/tr/fab/bodycamkit/setup/' },
@@ -268,6 +353,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     },
                     {
                         title: 'Mover Bodycam Shooter Kit',
+                        defaultCollapsed: true,
                         items: [
                             { title: 'Genel Bakış', href: '/docs/tr/fab/moverbodycam/' },
                             { title: 'Kurulum', href: '/docs/tr/fab/moverbodycam/setup/' },
@@ -277,6 +363,17 @@ document.addEventListener('DOMContentLoaded', () => {
                         ]
                     },
                     {
+                        title: 'Blood for GASP',
+                        defaultCollapsed: true,
+                        items: [
+                            { title: 'Genel Bakış', href: '/docs/tr/fab/bloodforgasp/' },
+                            { title: 'Kurulum', href: '/docs/tr/fab/bloodforgasp/setup/' },
+                            { title: 'Ayarlar ve Konsol', href: '/docs/tr/fab/bloodforgasp/settings/' },
+                            { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/bloodforgasp/changelog/' }
+                        ]
+                    },
+                    {
+                        defaultCollapsed: true,
                         title: 'Living Nature',
                         items: [
                             { title: 'Living Nature', href: '/docs/tr/fab/livingnature/' },
@@ -289,6 +386,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     },
                     {
                         title: 'MeshMelt',
+                        defaultCollapsed: true,
                         items: [
                             { title: 'Genel Bakış', href: '/docs/tr/fab/meshmelt/' },
                             { title: 'Kurulum ve Kullanım', href: '/docs/tr/fab/meshmelt/setup/' },
@@ -299,6 +397,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     },
                     {
                         title: 'Verdant Ivy',
+                        defaultCollapsed: true,
                         items: [
                             { title: 'Genel Bakış', href: '/docs/tr/fab/verdantivy/' },
                             { title: 'Kurulum ve Araçlar', href: '/docs/tr/fab/verdantivy/setup/' },
@@ -308,16 +407,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         ]
                     },
                     {
-                        title: 'Blood for GASP',
-                        items: [
-                            { title: 'Genel Bakış', href: '/docs/tr/fab/bloodforgasp/' },
-                            { title: 'Kurulum', href: '/docs/tr/fab/bloodforgasp/setup/' },
-                            { title: 'Ayarlar ve Konsol', href: '/docs/tr/fab/bloodforgasp/settings/' },
-                            { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/bloodforgasp/changelog/' }
-                        ]
-                    },
-                    {
                         title: 'Tiny Mover Kit (Unity)',
+                        defaultCollapsed: true,
                         items: [
                             { title: 'Genel Bakış', href: '/docs/tr/fab/tinymoverkit/' },
                             { title: 'Yükleme ve Kurulum', href: '/docs/tr/fab/tinymoverkit/setup/' },
@@ -326,8 +417,79 @@ document.addEventListener('DOMContentLoaded', () => {
                             { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/tinymoverkit/changelog/' }
                         ]
                     }
+                ]
+            },
+            {
+                title: 'Fab 3D & Blueprint Paketleri',
+                folders: [
+                    {
+                        title: 'Modular Rockets & Satellites',
+                        defaultCollapsed: true,
+                        items: [
+                            { title: 'Genel Bakış', href: '/docs/tr/fab/modularrockets/' },
+                            { title: 'İçerik', href: '/docs/tr/fab/modularrockets/contents/' },
+                            { title: 'Kurulum ve Teknik', href: '/docs/tr/fab/modularrockets/setup/' },
+                            { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/modularrockets/changelog/' }
+                        ]
+                    },
+                    {
+                        title: 'Farm to Market',
+                        defaultCollapsed: true,
+                        items: [
+                            { title: 'Genel Bakış', href: '/docs/tr/fab/farmtomarket/' },
+                            { title: 'İçerik', href: '/docs/tr/fab/farmtomarket/contents/' },
+                            { title: 'Kurulum ve Teknik', href: '/docs/tr/fab/farmtomarket/setup/' },
+                            { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/farmtomarket/changelog/' }
+                        ]
+                    },
+                    {
+                        title: 'Toy Engineering Bricks',
+                        defaultCollapsed: true,
+                        items: [
+                            { title: 'Genel Bakış', href: '/docs/tr/fab/toyengineeringbricks/' },
+                            { title: 'İçerik', href: '/docs/tr/fab/toyengineeringbricks/contents/' },
+                            { title: 'Kurulum ve Teknik', href: '/docs/tr/fab/toyengineeringbricks/setup/' },
+                            { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/toyengineeringbricks/changelog/' }
+                        ]
+                    },
+                    {
+                        title: 'Modular Toy Bricks',
+                        defaultCollapsed: true,
+                        items: [
+                            { title: 'Genel Bakış', href: '/docs/tr/fab/modulartoybricks/' },
+                            { title: 'İçerik', href: '/docs/tr/fab/modulartoybricks/contents/' },
+                            { title: 'Kurulum ve Teknik', href: '/docs/tr/fab/modulartoybricks/setup/' },
+                            { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/modulartoybricks/changelog/' }
+                        ]
+                    },
+                    {
+                        title: 'Gym Weights Props',
+                        defaultCollapsed: true,
+                        items: [
+                            { title: 'Genel Bakış', href: '/docs/tr/fab/gymweights/' },
+                            { title: 'İçerik', href: '/docs/tr/fab/gymweights/contents/' },
+                            { title: 'Kurulum ve Teknik', href: '/docs/tr/fab/gymweights/setup/' },
+                            { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/gymweights/changelog/' }
+                        ]
+                    },
+                    {
+                        title: 'Water Bottles Props',
+                        defaultCollapsed: true,
+                        items: [
+                            { title: 'Genel Bakış', href: '/docs/tr/fab/waterbottles/' },
+                            { title: 'İçerik', href: '/docs/tr/fab/waterbottles/contents/' },
+                            { title: 'Kurulum ve Teknik', href: '/docs/tr/fab/waterbottles/setup/' },
+                            { title: 'Değişiklik Günlüğü', href: '/docs/tr/fab/waterbottles/changelog/' }
+                        ]
+                    }
                 ],
                 customLinks: [
+                    {
+                        title: 'Canlı Fab Kataloğu',
+                        href: '/fab.html',
+                        badge: '10 Ürün',
+                        external: false
+                    },
                     {
                         title: 'Fab Mağazası',
                         href: 'https://www.fab.com/sellers/Han%20Interactive%20Entertaiment',
@@ -361,7 +523,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (section.folders) {
                 section.folders.forEach(folder => {
-                    html += `<div class="docs-sidebar-folder">`;
+                    const hasActiveChild = folder.items.some(item => {
+                        const itemPath = item.href.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
+                        return currentPath === itemPath;
+                    });
+                    const isCollapsed = Boolean(folder.defaultCollapsed && !hasActiveChild);
+                    html += `<div class="docs-sidebar-folder${isCollapsed ? ' collapsed' : ''}">`;
                     html += `  <div class="docs-sidebar-folder-title">`;
                     html += `    <span>${folder.title}</span>`;
                     html += `    <span class="docs-sidebar-chevron"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>`;
@@ -384,7 +551,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     html += `<a href="${link.href}" ${link.external ? 'target="_blank" rel="noopener noreferrer"' : ''} class="docs-sidebar-link">`;
                     html += `  <span>${link.title}</span>`;
                     if (link.badge) {
-                        html += `  <span class="docs-sidebar-badge">${link.badge} ↗</span>`;
+                        html += `  <span class="docs-sidebar-badge">${link.badge}${link.external ? ' ↗' : ' →'}</span>`;
                     }
                     html += `</a>`;
                 });
@@ -499,9 +666,9 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'GraphKit: Format Graph', desc: 'Shift + F ile grafı soldan sağa düzenleme.', href: '/docs/tr/fab/graphkit/format-graph/' },
         { title: 'GraphKit: Ayarlar ve Uyumluluk', desc: 'Editor Preferences ayarları, UE 5.8, Windows.', href: '/docs/tr/fab/graphkit/settings/' },
         { title: 'GraphKit: Değişiklik Günlüğü', desc: 'GraphKit sürüm geçmişi ve güncellemeler.', href: '/docs/tr/fab/graphkit/changelog/' },
-        { title: 'BodycamKit', desc: 'Game Animation Sample için ücretsiz gerçek birinci şahıs bodycam plugin\'i.', href: '/docs/tr/fab/bodycamkit/' },
+        { title: 'BodycamKit (Free Bodycam for GASP)', desc: 'Game Animation Sample için ücretsiz gerçek birinci şahıs bodycam plugin\'i (UE 5.8 ve 5.9).', href: '/docs/tr/fab/bodycamkit/' },
         { title: 'BodycamKit: Kurulum', desc: 'Projeye eklenenler, görüş çözücü, kendi karakteriniz ve paketleme.', href: '/docs/tr/fab/bodycamkit/setup/' },
-        { title: 'BodycamKit: Ayarlar ve Uyumluluk', desc: 'Bileşen ayarları, proje ayarları, UE 5.8, Windows.', href: '/docs/tr/fab/bodycamkit/settings/' },
+        { title: 'BodycamKit: Ayarlar ve Uyumluluk', desc: 'Bileşen ayarları, proje ayarları, UE 5.8 ve 5.9, Windows.', href: '/docs/tr/fab/bodycamkit/settings/' },
         { title: 'BodycamKit: Blueprint ve Konsol', desc: 'Blueprint fonksiyonları, olaylar ve konsol komutları.', href: '/docs/tr/fab/bodycamkit/blueprint/' },
         { title: 'BodycamKit: Değişiklik Günlüğü', desc: 'BodycamKit sürüm geçmişi ve güncellemeler.', href: '/docs/tr/fab/bodycamkit/changelog/' },
         { title: 'Living Nature', desc: 'Living Nature; suyu, havayı, bitki örtüsünü, zemini ve ıslanmayı tek plugin\'de toplayan bir Unreal Engine plugin\'idir.', href: '/docs/tr/fab/livingnature/' },
@@ -533,7 +700,31 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'Tiny Mover Kit: Yükleme ve Kurulum', desc: 'Unity Hub kurulumu, kendi URP projenize yükleme, klasör yapısı ve sorun giderme.', href: '/docs/tr/fab/tinymoverkit/setup/' },
         { title: 'Tiny Mover Kit: Nasıl Oynanır ve Kontroller', desc: 'Klavye/fare ve gamepad kontrolleri, sol/sağ el tutma, arkadaş fırlatma, tırmanma ve oyun alanı.', href: '/docs/tr/fab/tinymoverkit/controls/' },
         { title: 'Tiny Mover Kit: Co-op ve Bileşenler', desc: 'Host yönetimli Netcode for GameObjects co-op, komut satırı testleri ve C# bileşenleri.', href: '/docs/tr/fab/tinymoverkit/coop/' },
-        { title: 'Tiny Mover Kit: Değişiklik Günlüğü', desc: 'Tiny Mover Kit sürüm geçmişi ve güncellemeler.', href: '/docs/tr/fab/tinymoverkit/changelog/' }
+        { title: 'Tiny Mover Kit: Değişiklik Günlüğü', desc: 'Tiny Mover Kit sürüm geçmişi ve güncellemeler.', href: '/docs/tr/fab/tinymoverkit/changelog/' },
+        { title: 'Modular Rockets and Satellites', desc: '226 modüler uzay parçası, 14 hazır roket, 18 uydu, 63 riglenmiş hareketli mekanizma, hangar ve fırlatma rampası (UE 5.8 & Blender 5.3).', href: '/docs/tr/fab/modularrockets/' },
+        { title: 'Modular Rockets and Satellites: İçerik', desc: 'Roket kademeleri, motorlar, kapaklar, uydular, 387 parçalık hangar ve 26 parçalık fırlatma rampası listesi.', href: '/docs/tr/fab/modularrockets/contents/' },
+        { title: 'Modular Rockets and Satellites: Kurulum ve Teknik', desc: '131 soket sistemi, 63 SK_* Use animasyonu, M_MR_Master CPD Wear aşınması ve LOD0–LOD3 detayları.', href: '/docs/tr/fab/modularrockets/setup/' },
+        { title: 'Modular Rockets and Satellites: Değişiklik Günlüğü', desc: 'Modular Rockets and Satellites sürüm geçmişi.', href: '/docs/tr/fab/modularrockets/changelog/' },
+        { title: 'Farm to Market', desc: 'Çiftlikten pazara 378 Nanite 3D model: meyve, sebze, fidan, sera, kasa, cam kavanoz, süt ürünleri ve baharat çarşısı (UE 5.8–5.9 & Blender 5.3).', href: '/docs/tr/fab/farmtomarket/' },
+        { title: 'Farm to Market: İçerik', desc: '66 meyve, 71 sebze/mantar, 78 meyve bahçesi, 100 fidanlık/tohum, 25 pazar tezgâhı, kavanoz, süt ve baharat grubu.', href: '/docs/tr/fab/farmtomarket/contents/' },
+        { title: 'Farm to Market: Kurulum ve Teknik', desc: 'Nanite geometri (3,07M üçgen), yarı saydam cam/sıvı materyalleri, vitrin sahnesi ve Blender 5.3 kullanımı.', href: '/docs/tr/fab/farmtomarket/setup/' },
+        { title: 'Farm to Market: Değişiklik Günlüğü', desc: 'Farm to Market sürüm geçmişi ve güncellemeler.', href: '/docs/tr/fab/farmtomarket/changelog/' },
+        { title: 'Toy Engineering Bricks', desc: '208 mekanik teknik yapım parçası, 37 kablo, 470 soket ve BP_TE_Machine ile çalışan 17 hareketli makine (UE 5.8 & Blender 5.3).', href: '/docs/tr/fab/toyengineeringbricks/' },
+        { title: 'Toy Engineering Bricks: İçerik', desc: 'Kirişler, dişliler, akslar, kasnaklar, tekerlekler ve 18 hazır Blueprint makine/yapı listesi.', href: '/docs/tr/fab/toyengineeringbricks/contents/' },
+        { title: 'Toy Engineering Bricks: Kurulum ve Teknik', desc: 'BP_TE_Machine parametreleri (Running, MachineSpeed, OnlyWhenSeen), 470 soket ve L_ToyEngineeringBricks_Loose.', href: '/docs/tr/fab/toyengineeringbricks/setup/' },
+        { title: 'Toy Engineering Bricks: Değişiklik Günlüğü', desc: 'Toy Engineering Bricks sürüm geçmişi.', href: '/docs/tr/fab/toyengineeringbricks/changelog/' },
+        { title: 'Modular Toy Bricks', desc: '1 cm / 0,5 cm ızgarada 135 modüler oyuncak yapım bloğu, 415 soket, 32 materyal ve 24 ISM Blueprint yapısı (UE 5.8–5.9 & Blender 5.3).', href: '/docs/tr/fab/modulartoybricks/' },
+        { title: 'Modular Toy Bricks: İçerik', desc: 'Tuğlalar, plakalar, eğimler, kemerler, pencereler, tekerlekler, 20 hazır yapı ve 4 parça yığını.', href: '/docs/tr/fab/modulartoybricks/contents/' },
+        { title: 'Modular Toy Bricks: Kurulum ve Teknik', desc: 'Stud_* ve Top soket yakalama, M_TB_Plastic Glow/ColorVariation ve 2.455 hareketli parçalı Loose sahnesi.', href: '/docs/tr/fab/modulartoybricks/setup/' },
+        { title: 'Modular Toy Bricks: Değişiklik Günlüğü', desc: 'Modular Toy Bricks sürüm geçmişi.', href: '/docs/tr/fab/modulartoybricks/changelog/' },
+        { title: 'Gym Weights Props', desc: 'Ø50 mm olimpik soket sistemli 109 spor salonu ağırlık modeli, 327 varyasyon, riglenmiş klipsler ve 6 dolu raf/bar Blueprint\'i (UE 5.8 & Blender 5.3).', href: '/docs/tr/fab/gymweights/' },
+        { title: 'Gym Weights Props: İçerik', desc: 'Olimpik barlar, bumper ve döküm plakalar, dambıllar, kettlebell\'ler, sehpalar, raflar ve 6 hazır Blueprint.', href: '/docs/tr/fab/gymweights/contents/' },
+        { title: 'Gym Weights Props: Kurulum ve Teknik', desc: 'Sleeve_L/R ve Stack soketleri, açık delikli plaka çarpışması, SK_LockJawCollar Use animasyonu ve M_GW_Base.', href: '/docs/tr/fab/gymweights/setup/' },
+        { title: 'Gym Weights Props: Değişiklik Günlüğü', desc: 'Gym Weights Props sürüm geçmişi.', href: '/docs/tr/fab/gymweights/changelog/' },
+        { title: 'Water Bottles Props', desc: '107 su şişesi, termos, matara, damacana ve sebil modeli; 263 varyasyon ve 21 riglenmiş kapak/pompa animasyonu (UE 5.8–5.9 & Blender 5.3).', href: '/docs/tr/fab/waterbottles/' },
+        { title: 'Water Bottles Props: İçerik', desc: 'PET şişeler, çelik termoslar, spor mataralar, cam sürahiler, damacanalar, sebiller ve 2 dolu raf Blueprint\'i.', href: '/docs/tr/fab/waterbottles/contents/' },
+        { title: 'Water Bottles Props: Kurulum ve Teknik', desc: '21 SK_* Use animasyonu, çıkarılabilir askı ipleri, 9 yarı saydam cam/su/PET materyali ve LOD0–LOD3 yapısı.', href: '/docs/tr/fab/waterbottles/setup/' },
+        { title: 'Water Bottles Props: Değişiklik Günlüğü', desc: 'Water Bottles Props sürüm geçmişi.', href: '/docs/tr/fab/waterbottles/changelog/' }
     ] : [
         { title: 'Welcome', desc: 'Main hub for HAN Interactive Entertainment official documentation.', href: '/docs/' },
         { title: '100 Essential Blueprint Nodes (UE5)', desc: 'YouTube series: Unreal Engine 5 core blueprint nodes index and reference.', href: '/docs/blueprint/' },
@@ -556,9 +747,9 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'GraphKit: Format Graph', desc: 'Arrange a graph from left to right with Shift + F.', href: '/docs/fab/graphkit/format-graph/' },
         { title: 'GraphKit: Settings & Compatibility', desc: 'Editor Preferences settings, UE 5.8, Windows.', href: '/docs/fab/graphkit/settings/' },
         { title: 'GraphKit: Changelog', desc: 'GraphKit release history and updates.', href: '/docs/fab/graphkit/changelog/' },
-        { title: 'BodycamKit', desc: 'Free true first person bodycam plugin for the Game Animation Sample.', href: '/docs/fab/bodycamkit/' },
+        { title: 'BodycamKit (Free Bodycam for GASP)', desc: 'Free true first person bodycam plugin for the Game Animation Sample (UE 5.8 & 5.9).', href: '/docs/fab/bodycamkit/' },
         { title: 'BodycamKit: Setup', desc: 'What it adds, the view solver, your own character and packaging.', href: '/docs/fab/bodycamkit/setup/' },
-        { title: 'BodycamKit: Settings & Compatibility', desc: 'Component settings, project settings, UE 5.8, Windows.', href: '/docs/fab/bodycamkit/settings/' },
+        { title: 'BodycamKit: Settings & Compatibility', desc: 'Component settings, project settings, UE 5.8 & 5.9, Windows.', href: '/docs/fab/bodycamkit/settings/' },
         { title: 'BodycamKit: Blueprint & Console', desc: 'Blueprint functions, events and console commands.', href: '/docs/fab/bodycamkit/blueprint/' },
         { title: 'BodycamKit: Changelog', desc: 'BodycamKit release history and updates.', href: '/docs/fab/bodycamkit/changelog/' },
         { title: 'Living Nature', desc: 'Living Nature is an Unreal Engine plugin that brings water, weather, foliage, ground and wetness together in one plugin.', href: '/docs/fab/livingnature/' },
@@ -590,7 +781,31 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'Tiny Mover Kit: Setup & Install', desc: 'Unity Hub setup, installing into your own URP project, folder structure and troubleshooting.', href: '/docs/fab/tinymoverkit/setup/' },
         { title: 'Tiny Mover Kit: How to Play & Controls', desc: 'Keyboard/mouse & gamepad controls, left/right hand grabbing, tossing friends, climbing and playground.', href: '/docs/fab/tinymoverkit/controls/' },
         { title: 'Tiny Mover Kit: Co-op & Components', desc: 'Host-authoritative Netcode for GameObjects co-op, CLI test flags and C# components.', href: '/docs/fab/tinymoverkit/coop/' },
-        { title: 'Tiny Mover Kit: Changelog', desc: 'Tiny Mover Kit release history and updates.', href: '/docs/fab/tinymoverkit/changelog/' }
+        { title: 'Tiny Mover Kit: Changelog', desc: 'Tiny Mover Kit release history and updates.', href: '/docs/fab/tinymoverkit/changelog/' },
+        { title: 'Modular Rockets and Satellites', desc: '226 modular spacecraft models, 14 rockets, 18 satellites, 63 rigged parts with Use animations, hangar & launch pad (UE 5.8 & Blender 5.3).', href: '/docs/fab/modularrockets/' },
+        { title: 'Modular Rockets and Satellites: Contents', desc: 'Rocket stages, engines, fairings, satellites, 387-piece hangar and 26-piece launch mount inventory.', href: '/docs/fab/modularrockets/contents/' },
+        { title: 'Modular Rockets and Satellites: Setup & Specs', desc: '131-socket assembly system, 63 SK_* Use animations, M_MR_Master CPD Wear slider and LOD0–LOD3 specs.', href: '/docs/fab/modularrockets/setup/' },
+        { title: 'Modular Rockets and Satellites: Changelog', desc: 'Modular Rockets and Satellites release history.', href: '/docs/fab/modularrockets/changelog/' },
+        { title: 'Farm to Market', desc: '378 Nanite 3D models from orchard & nursery to market stall: produce, crates, glass jars, dairy and spice bazaar (UE 5.8–5.9 & Blender 5.3).', href: '/docs/fab/farmtomarket/' },
+        { title: 'Farm to Market: Contents', desc: '66 fruits, 71 vegetables/mushrooms, 78 orchard, 100 nursery/seeds, 25 market stalls, jars, dairy and spices.', href: '/docs/fab/farmtomarket/contents/' },
+        { title: 'Farm to Market: Setup & Specs', desc: 'Nanite geometry (3.07M tris), translucent glass/liquid materials, showcase level and Blender 5.3 workflow.', href: '/docs/fab/farmtomarket/setup/' },
+        { title: 'Farm to Market: Changelog', desc: 'Farm to Market release history and updates.', href: '/docs/fab/farmtomarket/changelog/' },
+        { title: 'Toy Engineering Bricks', desc: '208 technical construction parts, 37 cords, 470 sockets and 17 animated working machines via BP_TE_Machine (UE 5.8 & Blender 5.3).', href: '/docs/fab/toyengineeringbricks/' },
+        { title: 'Toy Engineering Bricks: Contents', desc: 'Beams, gears, axles, pulleys, wheels and 18 pre-built Blueprint machines and assemblies.', href: '/docs/fab/toyengineeringbricks/contents/' },
+        { title: 'Toy Engineering Bricks: Setup & Specs', desc: 'BP_TE_Machine controls (Running, MachineSpeed, OnlyWhenSeen), 470 sockets and L_ToyEngineeringBricks_Loose.', href: '/docs/fab/toyengineeringbricks/setup/' },
+        { title: 'Toy Engineering Bricks: Changelog', desc: 'Toy Engineering Bricks release history.', href: '/docs/fab/toyengineeringbricks/changelog/' },
+        { title: 'Modular Toy Bricks', desc: '135 modular toy bricks on a 1 cm / 0.5 cm grid, 415 sockets, 32 materials and 24 ISM Blueprint builds (UE 5.8–5.9 & Blender 5.3).', href: '/docs/fab/modulartoybricks/' },
+        { title: 'Modular Toy Bricks: Contents', desc: 'Bricks, plates, slopes, arches, windows, wheels, 20 ready builds and 4 loose brick piles.', href: '/docs/fab/modulartoybricks/contents/' },
+        { title: 'Modular Toy Bricks: Setup & Specs', desc: 'Stud_* & Top socket snapping, M_TB_Plastic Glow/ColorVariation and 2,455-actor Loose level.', href: '/docs/fab/modulartoybricks/setup/' },
+        { title: 'Modular Toy Bricks: Changelog', desc: 'Modular Toy Bricks release history.', href: '/docs/fab/modulartoybricks/changelog/' },
+        { title: 'Gym Weights Props', desc: '109 gym weight models & 327 variants with Ø50 mm Olympic socket snapping, rigged collars and 6 loaded Blueprints (UE 5.8 & Blender 5.3).', href: '/docs/fab/gymweights/' },
+        { title: 'Gym Weights Props: Contents', desc: 'Olympic barbells, bumper & cast plates, dumbbells, kettlebells, benches, racks and 6 loaded Blueprints.', href: '/docs/fab/gymweights/contents/' },
+        { title: 'Gym Weights Props: Setup & Specs', desc: 'Sleeve_L/R & Stack sockets, open-bore plate collision, SK_LockJawCollar Use animation and M_GW_Base knurling.', href: '/docs/fab/gymweights/setup/' },
+        { title: 'Gym Weights Props: Changelog', desc: 'Gym Weights Props release history.', href: '/docs/fab/gymweights/changelog/' },
+        { title: 'Water Bottles Props', desc: '107 water bottle, flask, canteen, jug and dispenser models; 263 variants and 21 rigged cap/pump animations (UE 5.8–5.9 & Blender 5.3).', href: '/docs/fab/waterbottles/' },
+        { title: 'Water Bottles Props: Contents', desc: 'PET bottles, insulated flasks, sports shakers, glass carafes, 19L jugs, dispensers and 2 stocked shelf Blueprints.', href: '/docs/fab/waterbottles/contents/' },
+        { title: 'Water Bottles Props: Setup & Specs', desc: '21 SK_* Use animations, detachable shared-pivot cords, 9 translucent glass/water/PET MIs and LOD0–LOD3.', href: '/docs/fab/waterbottles/setup/' },
+        { title: 'Water Bottles Props: Changelog', desc: 'Water Bottles Props release history.', href: '/docs/fab/waterbottles/changelog/' }
     ];
 
     function normText(s) {

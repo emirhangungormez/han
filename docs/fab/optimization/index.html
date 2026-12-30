@@ -243,34 +243,34 @@
 
                 <h1 id="optimization" class="docs-title">Optimization Standards &amp; Budgets</h1>
                 <p class="docs-lead">
-                    Quality assurance standards, Texel density guidelines, draw call limits, and collision geometry specifications.
+                    Real-time rendering budgets, packed ORM texture architecture, instanced assemblies, LOD chains, and collision geometry across HAN Fab packages.
                 </p>
 
                 <div class="docs-content">
-                    <h2 id="texel-density">1. Consistent Texel Density</h2>
+                    <h2 id="texel-density">1. Packed ORM Maps &amp; Shared Master Shaders</h2>
                     <p>
-                        All assets within the HAN ecosystem are calibrated to a uniform <strong>Texel Density of 10.24 px/cm (1024 px/m)</strong>. This ensures visual coherence when combining modular pieces from different packages in the same level.
+                        Every HAN 3D package packs <strong>Ambient Occlusion (R)</strong>, <strong>Roughness (G)</strong>, and <strong>Metallic (B)</strong> into a single linear <code>ORM</code> texture alongside sRGB <code>BaseColor</code> and OpenGL <code>Normal</code> maps. Color and finish variants are driven via lightweight Material Instances (for example, 52 instances across 226 space models in <strong>Modular Rockets</strong>, 39 instances in <strong>Toy Engineering Bricks</strong>, and 32 instances in <strong>Modular Toy Bricks</strong>) and per-actor <strong>Custom Primitive Data</strong> (<code>Wear</code> slider without breaking batching).
                     </p>
 
-                    <h2 id="draw-call-reduction">2. Material Slot &amp; Draw Call Budgets</h2>
+                    <h2 id="draw-call-reduction">2. Instancing (ISM), Visibility Culling &amp; C++ Runtime</h2>
                     <p>
-                        To maximize performance in dense scenes:
+                        To sustain high frame rates in dense scenes:
                     </p>
                     <ul>
-                        <li><strong>Single Material per Mesh:</strong> 95% of individual props use a single master material ID to minimize draw calls.</li>
-                        <li><strong>Packed Texture Sets:</strong> Roughness, Metallic, and Ambient Occlusion are packed into a single texture map to reduce sampler counts.</li>
-                        <li><strong>Instanced Static Meshes (ISM / HISM):</strong> All modular architectural pieces are designed for hierarchical foliage / instance painting.</li>
+                        <li><strong>Instanced Static Mesh (ISM) Assemblies:</strong> Pre-built multi-part props (such as the 24 brick builds and piles in <strong>Modular Toy Bricks</strong>) batch identical parts through ISM components to keep draw calls minimal.</li>
+                        <li><strong><code>OnlyWhenSeen</code> Mechanism Culling:</strong> Animated machines built on <code>BP_TE_Machine</code> in <strong>Toy Engineering Bricks</strong> automatically pause rotation/oscillation updates when off-screen.</li>
+                        <li><strong>Zero-Niagara C++ Effects:</strong> Runtime gameplay plugins like <strong>Blood for GASP</strong> and <strong>Mover Bodycam Shooter Kit</strong> simulate droplets via pooled C++ instanced meshes and decal pools with configurable upper caps.</li>
                     </ul>
 
-                    <h2 id="collision-standards">3. Custom Convex Collision Geometry</h2>
+                    <h2 id="collision-standards">3. Authored LOD0–LOD3 &amp; Custom Collision Geometry</h2>
                     <p>
-                        Every prop and architectural wall includes hand-crafted simplified collision hulls (<code>UCX_</code>) ensuring accurate player movement without expensive complex triangle collision overhead.
+                        Mechanical, modular, and translucent packs include four authored LOD steps (<code>LOD0–LOD3</code>, stepping ~100% → 50% → 25% → 12% triangles), while dense organic sets (<strong>Farm to Market</strong>) leverage Nanite cluster streaming. Props ship with simplified convex/box collision hulls (<code>UCX_</code>) tailored to gameplay—including compound open-bore collision on Olympic weight plates in <strong>Gym Weights Props</strong> so plates slide physically onto Ø50 mm barbell sleeves.
                     </p>
 
                     <div class="docs-callout">
-                        <strong>Quality Assurance Guarantee</strong>
+                        <strong>Verified Real-Time Targets</strong>
                         <p>
-                            All assets are thoroughly tested in 60+ FPS target benchmark levels on contemporary GPU hardware (RTX 3060 / 4060 and equivalent console profiles).
+                            Every showcase level and plugin demo is profiled in Unreal Engine 5.8 &amp; 5.9 (and Unity 6 URP for Tiny Mover Kit) on mid-range desktop GPUs with clean log output and zero missing references.
                         </p>
                     </div>
                 </div>
@@ -307,7 +307,7 @@
         </aside>
     </div>
 
-    <script src="/docs/docs.js?v=13.2"></script>
+    <script src="/docs/docs.js?v=14.0"></script>
     <!-- Search Modal -->
     <div class="docs-modal-backdrop" id="docs-search-modal">
         <div class="docs-search-modal">

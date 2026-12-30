@@ -8,11 +8,28 @@
     // Bilinen HAN dokümantasyon sayfaları ve kısa açıklamalar (yeni ürünler dokümansız da otomatik çalışır)
     var KNOWN_META = [
         {
+            uids: ["c4bff843-cc56-48a3-b6b0-90a496e175c9"],
+            match: /modular rockets/i,
+            docsSlug: "modularrockets",
+            localCover: "/img/docs/modularrockets/cover.jpg?v=20261226",
+            descTr: "226 modüler uzay aracı parçası, 14 hazır roket, 18 uydu, Use animasyonlu 63 riglenmiş mekanizma, 387 parçalık hangar, fırlatma rampası ve 131 soket.",
+            descEn: "226 modular spacecraft models, 14 ready rockets, 18 satellites, 63 rigged parts with Use animations, 387-piece hangar, launch pad and 131 sockets."
+        },
+        {
             uids: ["d2ed3e9c-1bcd-4002-9f46-46b7c1b0d3e0"],
             match: /provisions|farm to market/i,
-            docsSlug: "",
-            descTr: "Çiftlikten pazara uzanan gerçekçi gıda, sebze, meyve, kasa, kavanoz, baharat ve pazar tezgâhı 3D varlık paketi (Nanite & Blender uyumlu).",
-            descEn: "Realistic farm-to-market 3D asset pack featuring produce, crates, jars, baskets, spices, saplings and market props for Unreal Engine Nanite & Blender."
+            docsSlug: "farmtomarket",
+            localCover: "/img/docs/farmtomarket/cover.jpg?v=20261226",
+            descTr: "Çiftlikten pazara uzanan 378 Nanite 3D model: meyve, sebze, fidan, sera, kasa, yarı saydam kavanoz, süt ürünleri ve baharat çarşısı (UE 5.8–5.9 & Blender 5.3).",
+            descEn: "378 Nanite 3D models from orchard and nursery to market stall: produce, crates, translucent glass jars, dairy and spice bazaar props (UE 5.8–5.9 & Blender 5.3)."
+        },
+        {
+            uids: ["0ce086ee-9308-4042-aeda-b8c7e5eb3066"],
+            match: /toy engineering bricks/i,
+            docsSlug: "toyengineeringbricks",
+            localCover: "/img/docs/toyengineeringbricks/cover.jpg?v=20261226",
+            descTr: "208 mekanik yapım parçası, 37 kablo, 470 pim/aks soketi ve BP_TE_Machine ile çalışan 17 hareketli makine dahil 18 Blueprint yapı (UE 5.8 & Blender 5.3).",
+            descEn: "208 technical construction parts, 37 cords, 470 pin/axle sockets and 18 Blueprint builds including 17 animated working machines via BP_TE_Machine."
         },
         {
             uids: [],
@@ -63,20 +80,28 @@
             descEn: "Characters, clothing and props get wet where they touch water, then dry. No setup and no material changes needed."
         },
         {
-            uids: [],
-            match: /meshmelt/i,
-            docsSlug: "meshmelt",
-            localCover: "/img/docs/meshmelt/cover.jpg?v=20261225",
-            descTr: "Kayaları, gövdeleri ve duvarları araziyle ve birbirleriyle kaynaştırır: materyal değişikliği yok, 10 preset, tek volume ile bütün alan.",
-            descEn: "Blends rocks, trunks and walls with the terrain and with each other: no material changes, 10 presets, one volume for a whole area."
+            uids: ["49701096-c67c-468e-851a-79afb589512b"],
+            match: /modular toy bricks/i,
+            docsSlug: "modulartoybricks",
+            localCover: "/img/docs/modulartoybricks/cover.jpg?v=20261226",
+            descTr: "1 cm / 0,5 cm ızgarada 135 modüler oyuncak yapım bloğu, 415 Stud/Top soketi, 32 materyal (opak, şeffaf, fosforlu) ve 24 ISM Blueprint yapısı.",
+            descEn: "135 modular toy bricks on a 1 cm / 0.5 cm grid with 415 Stud/Top sockets, 32 materials (opaque, clear, glow) and 24 ISM Blueprint builds."
         },
         {
-            uids: [],
-            match: /verdant ivy/i,
-            docsSlug: "verdantivy",
-            localCover: "/img/docs/verdantivy/cover.jpg?v=20261225",
-            descTr: "Level'ınıza sarmaşık, çiçek ve liana boyayan editör modu: 16 preset, büyüme, mevsimler ve ip fizikli lianalar.",
-            descEn: "Editor mode that paints ivy, creepers, blossoms and lianas onto your level: 16 presets, growth, seasons and lianas with rope physics."
+            uids: ["c2d0cdeb-625e-4b4c-9987-2f6da32c70e8"],
+            match: /gym weights/i,
+            docsSlug: "gymweights",
+            localCover: "/img/docs/gymweights/cover.jpg?v=20261226",
+            descTr: "Ø50 mm olimpik soket sistemli 109 ağırlık ve spor ekipmanı modeli (327 varyasyon), açık delikli plakalar, riglenmiş klipsler ve 6 dolu Blueprint.",
+            descEn: "109 strength-training models and 327 variants with Ø50 mm Olympic socket snapping, open-bore weight plates, rigged collars and 6 loaded Blueprints."
+        },
+        {
+            uids: ["4d78e79f-c171-4615-8938-3ea91db026cb"],
+            match: /water bottles/i,
+            docsSlug: "waterbottles",
+            localCover: "/img/docs/waterbottles/cover.jpg?v=20261226",
+            descTr: "107 su şişesi, çelik termos, spor matara, sürahi, 19 L damacana ve sebil (263 varyasyon); 21 riglenmiş Use animasyonu ve 9 yarı saydam materyal.",
+            descEn: "107 water bottles, insulated flasks, shakers, carafes, 19 L jugs and dispensers (263 variants) with 21 rigged Use animations and 9 translucent MIs."
         },
         {
             uids: ["21f9e887-00f5-4c15-97a3-d709819dcda3"],
@@ -112,6 +137,22 @@
         },
         {
             uids: [],
+            match: /meshmelt/i,
+            docsSlug: "meshmelt",
+            localCover: "/img/docs/meshmelt/cover.jpg?v=20261225",
+            descTr: "Kayaları, gövdeleri ve duvarları araziyle ve birbirleriyle kaynaştırır: materyal değişikliği yok, 10 preset, tek volume ile bütün alan.",
+            descEn: "Blends rocks, trunks and walls with the terrain and with each other: no material changes, 10 presets, one volume for a whole area."
+        },
+        {
+            uids: [],
+            match: /verdant ivy/i,
+            docsSlug: "verdantivy",
+            localCover: "/img/docs/verdantivy/cover.jpg?v=20261225",
+            descTr: "Level'ınıza sarmaşık, çiçek ve liana boyayan editör modu: 16 preset, büyüme, mevsimler ve ip fizikli lianalar.",
+            descEn: "Editor mode that paints ivy, creepers, blossoms and lianas onto your level: 16 presets, growth, seasons and lianas with rope physics."
+        },
+        {
+            uids: [],
             match: /tiny mover/i,
             docsSlug: "tinymoverkit",
             localCover: "/img/docs/tinymoverkit/cover.jpg?v=20261220",
@@ -132,14 +173,26 @@
             typeAsset: "Varlık",
             methodPlugin: "Kod Eklentisi",
             methodProject: "Tam Proje",
+            methodPack: "Varlık Paketi",
             liveStatus: "Fab mağazasıyla senkronize",
             snapshotStatus: "Fab katalog verisi",
             countUnit: "ürün yayında",
             empty: "Aramanızla eşleşen Fab ürünü bulunamadı.",
             catMap: {
+                "Spacecraft": "Uzay Araçları",
+                "Uzay Gemileri": "Uzay Araçları",
                 "Food & Drink": "Gıda & Pazar",
+                "Yiyecek ve İçecek": "Gıda & Pazar",
+                "Beverages": "İçecek & Su",
+                "İçecekler": "İçecek & Su",
+                "Toys": "Oyuncak & Mekanik",
+                "Oyuncaklar": "Oyuncak & Mekanik",
+                "Sports": "Spor & Ekipman",
+                "Spor": "Spor & Ekipman",
                 "Game Mechanics": "Oyun Mekaniği",
-                "Engine Tools": "Motor Araçları"
+                "Oyun Mekanikleri": "Oyun Mekaniği",
+                "Engine Tools": "Motor Araçları",
+                "Motor Araçları": "Motor Araçları"
             }
         },
         en: {
@@ -153,11 +206,20 @@
             typeAsset: "Asset",
             methodPlugin: "Code Plugin",
             methodProject: "Complete Project",
+            methodPack: "Asset Pack",
             liveStatus: "Synced with Fab store",
             snapshotStatus: "Fab catalog feed",
             countUnit: "products live",
             empty: "No Fab products match your filter.",
-            catMap: {}
+            catMap: {
+                "Uzay Gemileri": "Spacecraft",
+                "Yiyecek ve İçecek": "Food & Drink",
+                "İçecekler": "Beverages",
+                "Oyuncaklar": "Toys",
+                "Spor": "Sports",
+                "Oyun Mekanikleri": "Game Mechanics",
+                "Motor Araçları": "Engine Tools"
+            }
         }
     };
 
@@ -215,11 +277,11 @@
             badges.push(label);
             if (f.method === "code_plugin") badges.push(c.methodPlugin);
             else if (f.method === "complete_project") badges.push(c.methodProject);
+            else if (f.method === "asset_pack") badges.push(c.methodPack);
         });
         if (item.category && item.category.name) {
             badges.push(c.catMap[item.category.name] || item.category.name);
         }
-        // Tekrarları kaldır
         return badges.filter(function (b, idx) { return b && badges.indexOf(b) === idx; });
     }
 
@@ -255,7 +317,7 @@
         if (strip) {
             strip.innerHTML = items.slice(0, 4).map(function (it) {
                 var meta = findMeta(it);
-                var img = it.thumb640 || it.thumb || (meta && meta.localCover) || "";
+                var img = (meta && meta.localCover) || it.thumb640 || it.thumb || "";
                 var priceTxt = it.isFree ? (getLang() === "tr" ? "Ücretsiz" : "Free") : formatPrice(it.price);
                 return '<a class="fab-mini" href="' + esc(it.url || STORE_URL) + '" target="_blank" rel="noopener noreferrer">' +
                     '<span class="fab-mini-thumb"><img src="' + esc(img) + '" alt="' + esc(it.title) + '" loading="lazy"></span>' +
@@ -285,10 +347,24 @@
         var sortSelect = root.querySelector("[data-fab-sort]");
         var filterBtns = [].slice.call(root.querySelectorAll("[data-fab-filter]"));
 
-        // Tiny Mover Kit Fab'da yayınlandığı an yakında kartını otomatik gizle
+        // Yakında bölümündeki herhangi bir ürün Fab'da yayına girerse kartını otomatik gizle
         if (upcomingEl) {
-            var hasTinyLive = items.some(function (it) { return /tiny mover/i.test(it.title || ""); });
-            upcomingEl.hidden = hasTinyLive;
+            var liveSlugs = {};
+            items.forEach(function (it) {
+                var m = findMeta(it);
+                if (m && m.docsSlug) liveSlugs[m.docsSlug] = true;
+            });
+            var upCards = [].slice.call(upcomingEl.querySelectorAll("[data-upcoming-slug]"));
+            var visibleCount = 0;
+            upCards.forEach(function (card) {
+                var slug = card.getAttribute("data-upcoming-slug");
+                var isLive = Boolean(slug && liveSlugs[slug]);
+                card.hidden = isLive;
+                if (!isLive) visibleCount++;
+            });
+            if (upCards.length > 0) {
+                upcomingEl.hidden = (visibleCount === 0);
+            }
         }
 
         function updateCounts() {
@@ -322,8 +398,10 @@
                 if (state.filter === "model" && it.listingType === "tool-and-plugin") return false;
                 if (state.filter === "free" && !it.isFree) return false;
                 if (!q) return true;
+                var meta = findMeta(it);
                 var hay = [
                     it.title,
+                    meta ? (lang === "tr" ? meta.descTr : meta.descEn) : "",
                     it.category && it.category.name,
                     (it.tags || []).join(" "),
                     (it.formats || []).map(function (f) { return f.name + " " + (f.versions || []).join(" "); }).join(" ")
@@ -346,8 +424,8 @@
 
             gridEl.innerHTML = filtered.map(function (it) {
                 var meta = findMeta(it);
-                var img = it.thumb || it.mediaUrl || (meta && meta.localCover) || "";
-                var fallbackAttr = (meta && meta.localCover) ? ' onerror="this.onerror=null;this.src=\'' + esc(meta.localCover) + '\'"' : "";
+                var img = (meta && meta.localCover) || it.thumb || it.mediaUrl || "";
+                var fallbackAttr = (it.thumb && meta && meta.localCover) ? ' onerror="this.onerror=null;this.src=\'' + esc(it.thumb) + '\'"' : "";
                 var accent = it.isFree ? "#a3c96f" : (it.listingType === "3d-model" ? "#8fd3ff" : "#b39cff");
                 var typeLabel = it.listingType === "tool-and-plugin" ? c.typePlugin : (it.listingType === "3d-model" ? c.type3d : c.typeAsset);
                 var priceLabel = it.isFree ? c.free : formatPrice(it.price);

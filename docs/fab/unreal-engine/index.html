@@ -243,48 +243,44 @@
 
                 <h1 id="unreal-engine" class="docs-title">Unreal Engine 5 Integration</h1>
                 <p class="docs-lead">
-                    Technical configuration guide for Nanite geometry, Lumen dynamic global illumination, Virtual Shadow Maps, and Master Material instances in UE5.
+                    Technical guide for Nanite vs. authored LOD0–LOD3 workflows, master shaders, Custom Primitive Data, socket snapping, and animated Blueprints in Unreal Engine 5.8 and 5.9.
                 </p>
 
                 <div class="docs-content">
-                    <h2 id="nanite-setup">1. Nanite Geometry Configuration</h2>
+                    <h2 id="nanite-setup">1. Nanite vs. Authored 4-Level LODs (LOD0–LOD3)</h2>
                     <p>
-                        All solid static meshes in our packages come with Nanite enabled by default. This delivers sub-pixel geometric detail with zero runtime polygon budget penalties.
-                    </p>
-                    <p>
-                        To verify Nanite status across all imported assets:
+                        HAN 3D packages choose the geometry pipeline that best fits each asset category in UE 5.8 &amp; 5.9:
                     </p>
                     <ul>
-                        <li>Select assets in Content Drawer > Right Click > <strong>Nanite > Enable Nanite</strong>.</li>
-                        <li>Use the Viewport Visualization Mode: <strong>View Mode > Nanite > Triangles</strong> to observe real-time cluster tessellation.</li>
+                        <li><strong>Nanite Pre-Enabled (Organic &amp; Dense Props):</strong> <strong>Farm to Market</strong> ships with Nanite active across its 378 produce, orchard, dairy, and spice bazaar meshes (~3.07M triangles total) for sub-pixel organic detail under Lumen and Virtual Shadow Maps.</li>
+                        <li><strong>4 Authored LODs (<code>LOD0–LOD3</code>) for Mechanical, Modular &amp; Translucent Packs:</strong> <strong>Modular Rockets and Satellites</strong>, <strong>Toy Engineering Bricks</strong>, <strong>Modular Toy Bricks</strong>, <strong>Gym Weights Props</strong>, and <strong>Water Bottles Props</strong> ship with four clean-topology LOD steps (~100% / 50% / 25% / 12%). This guarantees full compatibility with translucent glass/water/PET shaders, predictable frame times on thousands of movable/physics parts, and clean silhouettes at distance. Opaque Static Meshes can still have Nanite enabled in one click (<em>Right-Click → Nanite → Enable Nanite</em>) if your project is Nanite-only.</li>
                     </ul>
 
-                    <h2 id="master-materials">2. Master Material Framework</h2>
+                    <h2 id="master-materials">2. Master Shaders, OpenGL Normals &amp; Custom Primitive Data</h2>
                     <p>
-                        Our modular Master Materials (<code>M_Master_Opaque</code>, <code>M_Master_Masked</code>, <code>M_Master_Glass</code>) provide extensive parameterized controls:
+                        Every pack uses a compact set of parameterized master materials (such as <code>M_MR_Master</code>, <code>M_FoodMaster</code>, <code>M_TranslucentMaster</code>, <code>M_TE_Plastic</code>, <code>M_TB_Plastic</code>, <code>M_GW_Base</code>, and <code>M_WS_Opaque</code> / <code>M_WS_Translucent</code>) backed by <code>BaseColor</code>, OpenGL <code>Normal</code> (configured with <code>bFlipGreenChannel = true</code> in UE), and packed <code>ORM</code> textures:
                     </p>
 
                     <div class="docs-code-block">
                         <div class="docs-code-header">
-                            <span>Key Material Instance Parameters</span>
+                            <span>Common Material &amp; Instance Controls</span>
                         </div>
-                        <pre class="docs-code-pre"><code>Base Color Tint       : [Vector4 RGB Tinting]
-Roughness Min / Max   : [0.0 - 1.0 Remapping Curves]
-Metallic Multiplier   : [0.0 - 1.0 Scalar]
-Normal Intensity      : [0.0 - 3.0 Normal Map Strength]
-World Space Dirt/Dust : [Top-down vertex projection toggle]
-UV Tiling &amp; Offset    : [Individual UV coordinate scalar]</code></pre>
+                        <pre class="docs-code-pre"><code>Tint / BaseColor           : [RGB surface tinting across shared textures]
+RoughnessScale / Metallic  : [Scalar surface response tuning]
+DetailNormalStrength       : [Micro-surface knurling &amp; finish control, e.g. M_GW_Base]
+Glow &amp; ColorVariation      : [Emissive &amp; per-instance brick variation in M_TB_Plastic]
+Custom Primitive Data [0]  : [Per-actor Wear slider (0..1) on Modular Rockets — zero extra draw calls]</code></pre>
                     </div>
 
-                    <h2 id="virtual-texturing">3. Virtual Texturing &amp; Streaming</h2>
+                    <h2 id="virtual-texturing">3. Sockets, Rigged Parts &amp; Blueprints</h2>
                     <p>
-                        All high-resolution 4K textures support <strong>Virtual Texturing (VT)</strong>. If enabled in your project, convert texture assets by right-clicking on them and choosing <em>Convert to Virtual Texture</em> to dramatically reduce GPU VRAM overhead.
+                        Modular packs include authored Static/Skeletal Mesh sockets (such as 131 stage/payload/booster sockets in <strong>Modular Rockets</strong>, Ø50 mm <code>Sleeve_L/R</code> and <code>Stack</code> sockets in <strong>Gym Weights Props</strong>, 470 pin/axle sockets in <strong>Toy Engineering Bricks</strong>, and 415 <code>Stud_*</code> / <code>Top</code> sockets in <strong>Modular Toy Bricks</strong>). Rigged parts (63 in Rockets, 21 in Water Bottles, 3 Lock-Jaw collars in Gym Weights) share a standardized <code>Use</code> animation sequence, while <code>BP_TE_Machine</code> drives 17 working gear, piston, crane, and belt mechanisms procedurally in C++/Blueprint without tick waste when off-screen (<code>OnlyWhenSeen</code>).
                     </p>
 
                     <div class="docs-callout">
-                        <strong>Performance Tip</strong>
+                        <strong>Lumen &amp; Mesh Blending Tip</strong>
                         <p>
-                            For open-world levels with large draw distances, keep <em>Nanite Preserve Area</em> enabled on foliage and micro-props to prevent silhouette thinning at distant camera angles.
+                            Pair HAN environment props with our <strong>MeshMelt</strong> (terrain/mesh seam blending without material edits) and <strong>Verdant Ivy</strong> (procedural ivy, blossoms, and rope-physics lianas) plugins in UE 5.8 and 5.9.
                         </p>
                     </div>
                 </div>
@@ -321,7 +317,7 @@ UV Tiling &amp; Offset    : [Individual UV coordinate scalar]</code></pre>
         </aside>
     </div>
 
-    <script src="/docs/docs.js?v=13.2"></script>
+    <script src="/docs/docs.js?v=14.0"></script>
     <!-- Search Modal -->
     <div class="docs-modal-backdrop" id="docs-search-modal">
         <div class="docs-search-modal">

@@ -6,8 +6,10 @@ const API_BASE = "https://www.fab.com/i/listings/search";
 const TTL = 900;
 
 function parseTierUsd(tier) {
-    if (!tier || typeof tier !== "string") return null;
-    const m = tier.match(/_USD_(\d+)_/);
+    if (!tier) return null;
+    const raw = typeof tier === "string" ? tier : (tier.priceTierId || "");
+    if (!raw || typeof raw !== "string") return null;
+    const m = raw.match(/_USD_(\d+)_/);
     return m ? Number(m[1]) / 100 : null;
 }
 
@@ -27,7 +29,11 @@ function pickThumb(thumbnails, minWidth) {
 
 function normalizeItem(it) {
     const sp = it.startingPrice || {};
-    const basePrice = typeof sp.price === "number" ? sp.price : null;
+    const tierUsd = parseTierUsd(sp.priceTierId || sp);
+    const rawPrice = typeof sp.price === "number" ? sp.price : null;
+    const basePrice = (sp.currencyCode && sp.currencyCode !== "USD" && tierUsd !== null)
+        ? tierUsd
+        : (rawPrice !== null ? rawPrice : tierUsd);
     const isFree = Boolean(it.isFree || basePrice === 0);
 
     let proPrice = null;

@@ -244,34 +244,34 @@
 
                 <h1 id="optimization" class="docs-title">Optimizasyon Standartları</h1>
                 <p class="docs-lead">
-                    Kalite güvencesi, Texel Density standartları, draw call bütçeleri ve basitleştirilmiş çarpışma geometrileri.
+                    HAN Fab paketlerinde gerçek zamanlı çizim bütçeleri, paketlenmiş ORM doku mimarisi, ISM örneklemeleri, LOD zincirleri ve fizik çarpışma geometrileri.
                 </p>
 
                 <div class="docs-content">
-                    <h2 id="texel-density">1. Tutarlı Texel Yoğunluğu (Texel Density)</h2>
+                    <h2 id="texel-density">1. Paketlenmiş ORM Dokular ve Paylaşımlı Ana Shader'lar</h2>
                     <p>
-                        HAN ekosistemindeki tüm varlıklar standart <strong>10.24 px/cm (1024 px/m) Texel Yoğunluğuna</strong> göre kalibre edilir. Bu sayede farklı paketlerdeki modüler parçalar aynı sahnede birleştiğinde görsel doku uyumu kusursuz kalır.
+                        Tüm HAN 3D paketlerinde <strong>Ambient Occlusion (R)</strong>, <strong>Roughness (G)</strong> ve <strong>Metallic (B)</strong> kanalları tek bir doğrusal <code>ORM</code> dokusunda birleştirilir; sRGB <code>BaseColor</code> ve OpenGL <code>Normal</code> haritalarıyla eşleşir. Renk ve yüzey varyasyonları hafif Materyal Örnekleriyle (örneğin <strong>Modular Rockets</strong>'ta 226 model için 52 MI, <strong>Toy Engineering Bricks</strong>'te 39 MI, <strong>Modular Toy Bricks</strong>'te 32 MI) ve ek draw call üretmeyen <strong>Custom Primitive Data</strong> (<code>Wear</code> aşınma kaydırıcısı) üzerinden yönetilir.
                     </p>
 
-                    <h2 id="draw-call-reduction">2. Materyal Slotu &amp; Draw Call Bütçesi</h2>
+                    <h2 id="draw-call-reduction">2. ISM Örnekleme, Görünürlük Kırpma ve C++ Çalışma Zamanı</h2>
                     <p>
-                        Yoğun sahnelerde kare hızını (FPS) en üst seviyede tutmak için:
+                        Yoğun sahnelerde kare hızını (FPS) yüksek tutmak için:
                     </p>
                     <ul>
-                        <li><strong>Model Başına Tek Materyal:</strong> Nesnelerin %95'i tek bir materyal ID'si kullanacak şekilde optimize edilmiştir.</li>
-                        <li><strong>Paketlenmiş Dokular (ORM):</strong> Pürüzlülük, metalik ve ortam kapatma haritaları tek bir doku dosyasında birleştirilerek doku örnekleyici yükü düşürülür.</li>
-                        <li><strong>Instanced Static Meshes (ISM / HISM):</strong> Modüler mimari blokları örnekli çoğaltmaya tam uyumludur.</li>
+                        <li><strong>Instanced Static Mesh (ISM) Montajları:</strong> Çok parçalı hazır yapılar (ör. <strong>Modular Toy Bricks</strong> içindeki 24 hazır yapı ve yığın Blueprint'i) aynı parçaları ISM bileşenleriyle gruplayarak draw call sayısını minimumda tutar.</li>
+                        <li><strong><code>OnlyWhenSeen</code> Mekanizma Kırpması:</strong> <strong>Toy Engineering Bricks</strong> içindeki <code>BP_TE_Machine</code> tabanlı çalışan makineler ekran dışına çıktığında dönüş ve salınım hesaplarını otomatik duraklatır.</li>
+                        <li><strong>Niagara Gerektirmeyen C++ Efektler:</strong> <strong>Blood for GASP</strong> ve <strong>Mover Bodycam Shooter Kit</strong> gibi çalışma zamanı eklentilerimiz damla ve leke simülasyonunu üst sınırları ayarlanabilir C++ instanced mesh ve decal havuzlarıyla yürütür.</li>
                     </ul>
 
-                    <h2 id="collision-standards">3. Özel Dışbükey (Convex) Çarpışma Geometrisi</h2>
+                    <h2 id="collision-standards">3. 4 Kademeli LOD0–LOD3 ve Özel Çarpışma Geometrisi</h2>
                     <p>
-                        Tüm modeller elle hazırlanmış basitleştirilmiş çarpışma gövdeleriyle (<code>UCX_</code>) teslim edilir. Ağır poligonlu karmaşık çarpışma hesaplamaları engellenir.
+                        Mekanik, modüler ve yarı saydam paketler 4 özel LOD adımıyla (<code>LOD0–LOD3</code>; ~%100 → %50 → %25 → %12 üçgen oranı) teslim edilirken, yoğun organik modeller (<strong>Farm to Market</strong>) Nanite küme akışını kullanır. Tüm modeller oynanışa uygun basitleştirilmiş çarpışma gövdeleriyle (<code>UCX_</code>) gelir; örneğin <strong>Gym Weights Props</strong> olimpik plakaları Ø50 mm bar manşonlarına fiziksel olarak geçebilen açık delikli (open-bore) bileşik çarpışma geometrisine sahiptir.
                     </p>
 
                     <div class="docs-callout">
-                        <strong>Kalite Güvence Taahhüdü</strong>
+                        <strong>Doğrulanmış Gerçek Zamanlı Hedefler</strong>
                         <p>
-                            Tüm paketlerimiz modern GPU donanımlarında (RTX 3060 / 4060 ve konsol profilleri) 60+ FPS hedefli vitrin sahnelerinde test edilmektedir.
+                            Tüm vitrin sahneleri ve eklenti demoları orta sınıf masaüstü GPU'larda Unreal Engine 5.8 &amp; 5.9 (ve Tiny Mover Kit için Unity 6 URP) üzerinde eksik referans veya log hatası olmadan test edilerek yayınlanır.
                         </p>
                     </div>
                 </div>
@@ -308,7 +308,7 @@
         </aside>
     </div>
 
-    <script src="/docs/docs.js?v=13.2"></script>
+    <script src="/docs/docs.js?v=14.0"></script>
     <!-- Search Modal -->
     <div class="docs-modal-backdrop" id="docs-search-modal">
         <div class="docs-search-modal">

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modular Rockets and Satellites — Setup, Materials &amp; Specs — HAN Documentation</title>
+    <meta name="description" content="Socket assembly system (S/M/L/XL hulls), Custom Primitive Data Wear slider, LOD budgets, Blender 5.3 structure and FAQ.">
+    <meta name="author" content="HAN">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://han.emirhangungormez.com.tr/docs/fab/modularrockets/setup/">
+    <link rel="alternate" hreflang="en" href="https://han.emirhangungormez.com.tr/docs/fab/modularrockets/setup/">
+    <link rel="alternate" hreflang="tr" href="https://han.emirhangungormez.com.tr/docs/tr/fab/modularrockets/setup/">
+    <link rel="alternate" hreflang="x-default" href="https://han.emirhangungormez.com.tr/docs/fab/modularrockets/setup/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="HAN">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://han.emirhangungormez.com.tr/docs/fab/modularrockets/setup/">
+    <meta property="og:title" content="Modular Rockets and Satellites — Setup, Materials &amp; Specs — HAN Documentation">
+    <meta property="og:description" content="Socket assembly system (S/M/L/XL hulls), Custom Primitive Data Wear slider, LOD budgets, Blender 5.3 structure and FAQ.">
+    <meta property="og:image" content="https://han.emirhangungormez.com.tr/img/docs/modularrockets/cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@emirhangngrmz">
+    <meta name="twitter:title" content="Modular Rockets and Satellites — Setup, Materials &amp; Specs — HAN Documentation">
+    <meta name="twitter:description" content="Socket assembly system (S/M/L/XL hulls), Custom Primitive Data Wear slider, LOD budgets, Blender 5.3 structure and FAQ.">
+    <meta name="twitter:image" content="https://han.emirhangungormez.com.tr/img/docs/modularrockets/cover.jpg">
+    <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+    <link rel="stylesheet" href="/docs/style.css?v=13.3">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "TechArticle", "headline": "Modular Rockets and Satellites — Setup, Materials & Specs — HAN Documentation", "description": "Socket assembly system (S/M/L/XL hulls), Custom Primitive Data Wear slider, LOD budgets, Blender 5.3 structure and FAQ.", "inLanguage": "en", "url": "https://han.emirhangungormez.com.tr/docs/fab/modularrockets/setup/", "about": {"@type": "Product", "name": "Modular Rockets and Satellites", "url": "https://www.fab.com/listings/c4bff843-cc56-48a3-b6b0-90a496e175c9", "brand": {"@type": "Organization", "name": "HAN Interactive Entertainment"}}, "publisher": {"@type": "Organization", "name": "HAN", "url": "https://han.emirhangungormez.com.tr/"}}
+    </script>
+</head>
+<body>
+    <header class="docs-header">
+        <div class="docs-header-left">
+            <a href="/en/" class="docs-brand" aria-label="HAN Interactive Entertainment">
+                <img src="/img/logo.svg" alt="HAN" class="docs-brand-logo">
+            </a>
+            <nav class="docs-nav-links">
+                <a href="/docs/" class="docs-nav-link active">Documentation</a>
+                <a href="/en/fab.html" class="docs-nav-link">Fab Products</a>
+                <a href="/docs/support/" class="docs-nav-link">Support</a>
+            </nav>
+        </div>
+        <div class="docs-header-center">
+            <button type="button" class="docs-search-btn" aria-label="Search documentation">
+                <div class="docs-search-btn-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Search documentation...</span>
+                </div>
+                <span class="docs-kbd">⌘K</span>
+            </button>
+        </div>
+        <div class="docs-header-right">
+            <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer" class="docs-btn-fab">
+                <span>Fab Store</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            </a>
+            <button type="button" class="docs-menu-toggle" aria-label="Toggle Menu">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="docs-shell">
+        <aside class="docs-sidebar">
+            <div class="docs-sidebar-top"></div>
+            <div class="docs-sidebar-footer">
+                <div class="docs-theme-toggle-pill" role="radiogroup" aria-label="Theme selector">
+                    <button type="button" class="docs-theme-btn" data-theme="system" title="System"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></button>
+                    <button type="button" class="docs-theme-btn active" data-theme="light" title="Light"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+                    <button type="button" class="docs-theme-btn" data-theme="dark" title="Dark"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+                </div>
+                <div class="docs-lang-wrap">
+                    <div class="docs-lang-pill" role="button" aria-haspopup="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        <span>English</span>
+                    </div>
+                    <div class="docs-lang-dropdown">
+                        <a href="/docs/fab/modularrockets/setup/" class="docs-lang-option active"><span>English</span></a>
+                        <a href="/docs/tr/fab/modularrockets/setup/" class="docs-lang-option"><span>Türkçe</span></a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="docs-main">
+            <article class="docs-article">
+                <div class="docs-breadcrumb">
+                    <a href="/en/">Home</a>
+                    <span>/</span>
+                    <a href="/docs/">Docs</a>
+                    <span>/</span>
+                    <span>Fab Products</span>
+                    <span>/</span>
+                    <a href="/docs/fab/modularrockets/">Modular Rockets and Satellites</a><span>/</span><span>Setup, materials &amp; specs</span>
+                </div>
+                <div class="pk-bar">
+                    <div class="pk-id"><span class="pk-logo">MR</span><div><b>Modular Rockets and Satellites</b><small>Unreal Engine 5.8 · Blender 5.3 · 226 Models · 63 Rigged</small></div></div>
+                    <a class="pk-buy" href="https://www.fab.com/listings/c4bff843-cc56-48a3-b6b0-90a496e175c9" target="_blank" rel="noopener noreferrer">Get on Fab ↗</a>
+                </div>
+                <nav class="pk-tabs"><a href="/docs/fab/modularrockets/">Overview</a><a href="/docs/fab/modularrockets/contents/">Contents &amp; assemblies</a><a href="/docs/fab/modularrockets/setup/" class="active">Setup, materials &amp; specs</a><a href="/docs/fab/modularrockets/changelog/">Changelog</a></nav>
+                <h1 id="top" class="docs-title">Modular Rockets and Satellites — Setup, Materials &amp; Specs</h1>
+                <p class="docs-lead">Assemble multi-stage rockets with snap sockets, dial flight soot and weathering per instance without duplicating materials, or edit rigs directly in Blender 5.3.</p>
+                <div class="docs-content">
+<h2 id="sockets">Socket snapping &amp; hull sizes</h2>
+<ul>
+<li><strong>Four standardized hull diameters (<code>S</code>, <code>M</code>, <code>L</code>, <code>XL</code>):</strong> All tanks, bays and fairings of the same size share an exact diameter; tapered interstage adapters connect one size to the next.</li>
+<li><strong>131 snap sockets:</strong> Hull sections expose a <code>Top</code> socket for stacking the next stage; engine mount plates expose individual sockets for 1, 3, 5, 9 or 21 engines; 11 of the 17 satellite buses expose symmetric solar-wing sockets.</li>
+<li><strong>Walkable hangar &amp; pad collision:</strong> Every model includes collision; hangar doorways, work platforms and launch pad flame trenches use real-shape collision so characters can walk through them.</li>
+</ul>
+<h2 id="materials">Materials &amp; per-object Wear slider</h2>
+<p>The pack includes <strong>52 Material Instances</strong> with <code>Tint</code>, <code>Roughness</code>, <code>Bump</code> and <code>Tiling</code> controls, plus 6 spare hull and paint color presets (orange foam, blue, red, silver hull, orange &amp; green accents).</p>
+<ul>
+<li><strong><code>Wear</code> parameter (<code>0.0</code> – <code>1.0</code>):</strong> <code>0.0</code> renders factory-clean livery, <code>0.3</code> adds subtle pad weathering, and <code>1.0</code> renders re-entry soot and flight scorch marks.</li>
+<li><strong>Custom Primitive Data (Index <code>0</code>):</strong> Set Custom Primitive Data slot <code>0</code> on any placed Static/Skeletal Mesh Component in your level to give two rockets side by side different flight wear while sharing the exact same Material Instance.</li>
+</ul>
+<h2 id="specs">Technical specifications</h2>
+<table class="pk-table">
+<thead><tr><th>Specification</th><th>Details</th></tr></thead>
+<tbody>
+<tr><th>Supported Engines</th><td>Unreal Engine 5.8 (Complete Project, Windows) &amp; Blender 5.3 (<code>.blend</code>)</td></tr>
+<tr><th>Scale</th><td>Real-world scale (<code>1 Unreal unit = 1 cm</code>)</td></tr>
+<tr><th>LODs &amp; Nanite</th><td>4 authored clean-topology LODs (<code>LOD0–LOD3</code>) on every mesh; Nanite disabled by default</td></tr>
+<tr><th>Part Triangle Range</th><td><code>188</code> to <code>184,144</code> triangles at LOD0 (up to 15 material slots on complex parts)</td></tr>
+<tr><th>Assembled Rocket Budget</th><td><code>172,268 – 2,692,704</code> tris at LOD0 → <code>14,440 – 148,708</code> tris at LOD2</td></tr>
+<tr><th>Assembled Hangar Budget</th><td><code>2,502,640</code> tris at LOD0 → <code>326,504</code> tris at LOD2</td></tr>
+<tr><th>Blender 5.3 Contents</th><td>All 226 models, LOD0–LOD3, PBR materials, armatures, <code>Use</code> animations and 34 assemblies</td></tr>
+</tbody>
+</table>
+<h2 id="faq">Frequently asked questions</h2>
+<h3>How do I animate a part inside one of the 34 Blueprint assemblies?</h3>
+<p>The pre-built Blueprints use Static Mesh components so parked rockets stay lightweight. Select any component you want to move (e.g., landing legs or payload fairing), swap it for the Skeletal Mesh with the matching name, and trigger its <code>Use</code> animation.</p>
+<h3>Are any designs copied from real space agencies?</h3>
+<p>No. Every rocket, engine, capsule and satellite is an original HAN design with zero agency names, company marks, text or numbers.</p>
+                </div>
+                <div class="docs-pagination"><a href="/docs/fab/modularrockets/contents/" class="docs-page-nav-card"><span class="docs-page-nav-sub">Previous</span><span class="docs-page-nav-title">← Contents &amp; assemblies</span></a><a href="/docs/fab/modularrockets/changelog/" class="docs-page-nav-card" style="text-align: right;"><span class="docs-page-nav-sub">Next</span><span class="docs-page-nav-title">Changelog →</span></a></div>
+            </article>
+        </main>
+
+        <aside class="docs-toc">
+            <div class="docs-toc-title">On this page</div>
+            <ul class="docs-toc-list">
+                <li><a href="#sockets" class="docs-toc-link active">Socket snapping &amp; hull sizes</a></li>
+                <li><a href="#materials" class="docs-toc-link">Materials &amp; Wear slider</a></li>
+                <li><a href="#specs" class="docs-toc-link">Technical specifications</a></li>
+                <li><a href="#faq" class="docs-toc-link">Frequently asked questions</a></li>
+            </ul>
+            <div class="docs-toc-actions">
+                <button type="button" class="docs-copy-page-btn" aria-label="Copy Page Link">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <span>Copy Page Link</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <script src="/docs/docs.js?v=14.0"></script>
+    <div class="docs-modal-backdrop" id="docs-search-modal" aria-hidden="true">
+        <div class="docs-search-modal" role="dialog" aria-modal="true">
+            <div class="docs-modal-input-wrap">
+                <svg class="docs-modal-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" class="docs-modal-input" placeholder="Search documentation..." aria-label="Search query">
+                <span class="docs-kbd">ESC</span>
+            </div>
+            <div class="docs-modal-results"></div>
+        </div>
+    </div>
+</body>
+</html>

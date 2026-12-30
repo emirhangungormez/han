@@ -243,54 +243,53 @@
 
                 <h1 id="getting-started" class="docs-title">Download &amp; Setup Guide</h1>
                 <p class="docs-lead">
-                    Learn how to purchase, download, and seamlessly add HAN products into your game engine workspace from Epic Games Fab.
+                    How to acquire, install, and open HAN code plugins, Unreal Engine 5.8 &amp; 5.9 asset packs, Blender 5.3 source files, and Unity projects from Epic Games Fab.
                 </p>
 
                 <div class="docs-content">
-                    <h2 id="acquiring-assets">1. Acquiring Assets on Fab</h2>
+                    <h2 id="acquiring-assets">1. Acquiring Products on Fab</h2>
                     <p>
-                        Visit the official <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer">HAN Interactive Entertainment Fab Seller Profile</a>. Browse our modular environment packs, shader suites, and prop collections. Once purchased or claimed, assets are instantly tied to your Epic Games account.
+                        Visit the official <a href="https://www.fab.com/sellers/Han%20Interactive%20Entertaiment" target="_blank" rel="noopener noreferrer">HAN Interactive Entertainment Fab Store</a> (or browse our live <a href="/en/fab.html">Fab Catalog</a>). Every free or purchased listing is tied to your Epic Games account immediately and appears in your <strong>Epic Games Launcher → Unreal Engine → Library → Fab Library</strong> as well as the Fab web downloads page.
                     </p>
 
-                    <h2 id="import-process">2. Step-by-Step Import Workflow</h2>
+                    <h2 id="import-process">2. Setup by Product Type</h2>
                     <ul class="docs-steps">
                         <li class="docs-step">
-                            <h4 class="docs-step-title">Open the Epic Games Launcher or Fab In-Engine Plugin</h4>
-                            <p>Navigate to your Unreal Engine Library or launch Unreal Engine 5 directly and open the Fab Content browser window (`Window > Fab`).</p>
+                            <h4 class="docs-step-title">Unreal Engine Code &amp; Editor Plugins (UE 5.8 &amp; 5.9)</h4>
+                            <p>For <strong>GraphKit</strong>, <strong>BodycamKit (Free Bodycam for GASP)</strong>, <strong>Mover Bodycam Shooter Kit</strong>, <strong>Blood for GASP</strong>, <strong>MeshMelt</strong>, and <strong>Verdant Ivy</strong>: click <strong>Install to Engine</strong> in Epic Games Launcher (or extract the plugin folder into <code>YourProject/Plugins/</code>), open your project, enable the plugin under <code>Edit → Plugins</code>, and restart the editor.</p>
                         </li>
                         <li class="docs-step">
-                            <h4 class="docs-step-title">Select Asset and Target Project</h4>
-                            <p>Choose the target version of your package (e.g. UE 5.4+) and click <strong>Add to Project</strong>.</p>
+                            <h4 class="docs-step-title">Unreal Engine 5.8 &amp; 5.9 3D &amp; Blueprint Packs</h4>
+                            <p>For <strong>Modular Rockets and Satellites</strong>, <strong>Farm to Market</strong>, <strong>Toy Engineering Bricks</strong>, <strong>Modular Toy Bricks</strong>, <strong>Gym Weights Props</strong>, and <strong>Water Bottles Props</strong>: either open the downloaded <code>.uproject</code> directly in UE 5.8 / 5.9 or use <strong>Add to Project / Migrate</strong> so its pack folder sits cleanly inside your project's <code>Content/</code> root.</p>
                         </li>
                         <li class="docs-step">
-                            <h4 class="docs-step-title">Verify Content Directory Structure</h4>
-                            <p>Our packages install directly under a structured root folder inside your project's `Content/` directory:</p>
+                            <h4 class="docs-step-title">Blender 5.3 Source Files &amp; PBR Textures</h4>
+                            <p>Every HAN 3D asset pack on Fab includes an additional <strong>Blender 5.3</strong> archive containing the organized <code>.blend</code> file (collections, socket/empty helpers, rigged armatures with <code>Use</code> actions) and standalone <code>BaseColor</code>, OpenGL <code>Normal</code>, and packed <code>ORM</code> textures.</p>
                         </li>
                     </ul>
 
                     <div class="docs-code-block">
                         <div class="docs-code-header">
-                            <span>Project Directory Structure</span>
+                            <span>Typical Unreal Engine Pack Layout</span>
                         </div>
                         <pre class="docs-code-pre"><code>Content/
-└── Han_Studio/
-    └── [Package_Name]/
-        ├── Blueprints/
-        ├── Maps/           (Overview &amp; Demo Levels)
-        ├── Materials/      (Master &amp; Instances)
-        ├── Meshes/         (Nanite-Ready Static Meshes)
-        └── Textures/       (Packed 4K/2K PBR Maps)</code></pre>
+└── [PackRoot]/                 (e.g. ModularRockets, FarmToMarket, ToyEngineeringBricks, WaterSupply)
+    ├── Maps/                   (L_*_Showcase &amp; L_*_Loose levels)
+    ├── Blueprints/             (Pre-assembled builds, shelves, or BP_TE_Machine actors)
+    ├── Meshes/                 (SM_* Static Meshes &amp; SK_* Skeletal Meshes + Anim_*_Use)
+    ├── Materials/              (Master shaders &amp; MI_* Material Instances)
+    └── Textures/               (BaseColor, OpenGL Normal, and packed ORM maps)</code></pre>
                     </div>
 
-                    <h2 id="demo-level">3. Exploring the Demonstration Level</h2>
+                    <h2 id="demo-level">3. Showcase Levels &amp; Demo Projects</h2>
                     <p>
-                        Every asset pack comes with a curated showcase scene located in <code>Maps/Overview_Level.umap</code>. Open this level to inspect lighting setups, collision presets, and modular assembly examples.
+                        Each 3D pack includes a curated <code>Maps/L_*_Showcase</code> map where every mesh, material variant, and Blueprint assembly is laid out for inspection; modular brick packs also include a <code>L_*_Loose</code> map with thousands of movable physics/snapping parts. For plugins that ship built-in demo levels (such as <strong>MeshMelt</strong> and <strong>Verdant Ivy</strong>), enable <em>Settings → Show Plugin Content</em> in the Content Browser. Pre-built Game Animation Sample (GASP) demo projects for <strong>BodycamKit</strong>, <strong>Blood for GASP</strong>, and <strong>Mover Bodycam Shooter Kit</strong> (UE 5.8 &amp; 5.9) are linked on each product's Overview page.
                     </p>
 
                     <div class="docs-callout">
-                        <strong>Lumen &amp; Virtual Shadow Maps Note</strong>
+                        <strong>Per-Product Documentation</strong>
                         <p>
-                            Ensure your Project Settings have <em>Generate Mesh Distance Fields</em> and <em>Virtual Texturing</em> enabled for optimal fidelity.
+                            Every published package has its own dedicated guide under <strong>Fab Products</strong> in the left sidebar covering exact asset counts, socket names, Blueprint variables, and engine settings.
                         </p>
                     </div>
                 </div>
@@ -327,7 +326,7 @@
         </aside>
     </div>
 
-    <script src="/docs/docs.js?v=13.2"></script>
+    <script src="/docs/docs.js?v=14.0"></script>
     <!-- Search Modal -->
     <div class="docs-modal-backdrop" id="docs-search-modal">
         <div class="docs-search-modal">
